@@ -155,7 +155,7 @@ export default function Home() {
                 onClick={() => setCurrentView("ingredients")}
                 className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
               >
-                Bar Inventory
+                Stock My Bar
               </Button>
             </div>
 
