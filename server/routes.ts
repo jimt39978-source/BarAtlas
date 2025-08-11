@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertIngredientSchema } from "@shared/schema";
+import { generateCocktails } from "./openai";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -65,6 +66,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(inventory);
     } catch (error) {
       res.status(500).json({ message: "Failed to update bar inventory" });
+    }
+  });
+
+  // Generate cocktails based on bar inventory
+  app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const inventory = await storage.getBarInventory(sessionId);
+      
+      if (!inventory || inventory.ingredients.length === 0) {
+        return res.status(400).json({ message: "No ingredients found in bar inventory" });
+      }
+
+      const cocktails = await generateCocktails(inventory.ingredients);
+      res.json(cocktails);
+    } catch (error) {
+      console.error("Error generating cocktails:", error);
+      res.status(500).json({ 
+        message: "Failed to generate cocktails",
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
     }
   });
 

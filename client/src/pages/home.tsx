@@ -5,9 +5,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronDown, ChevronUp } from "lucide-react";
-import type { Ingredient } from "@shared/schema";
+import type { Ingredient, CocktailCategories } from "@shared/schema";
 
-type View = "landing" | "ingredients" | "subtype-selection" | "item-selection";
+type View = "landing" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
 type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
 
 export default function Home() {
@@ -16,6 +16,7 @@ export default function Home() {
   const [selectedType, setSelectedType] = useState<string>("");
   const [selectedSubType, setSelectedSubType] = useState<string>("");
   const [expandedSubTypes, setExpandedSubTypes] = useState<Record<string, boolean>>({});
+  const [cocktails, setCocktails] = useState<CocktailCategories | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -76,6 +77,29 @@ export default function Home() {
       toast({
         title: "Error",
         description: "Failed to remove ingredient",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Generate cocktails mutation
+  const generateCocktailsMutation = useMutation({
+    mutationFn: async (): Promise<CocktailCategories> => {
+      const response = await apiRequest("POST", `/api/cocktails/generate/${sessionId}`, {});
+      return response.json() as Promise<CocktailCategories>;
+    },
+    onSuccess: (data: CocktailCategories) => {
+      setCocktails(data);
+      setCurrentView("cocktails");
+      toast({
+        title: "Cocktails Generated!",
+        description: "Found cocktails you can make with your ingredients",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to generate cocktails",
         variant: "destructive",
       });
     },
@@ -386,19 +410,193 @@ export default function Home() {
                 {/* Generate Cocktails Button */}
                 <div className="text-center">
                   <Button
-                    onClick={() => {
-                      toast({
-                        title: "Coming soon",
-                        description: "Cocktail generation will be implemented next",
-                      });
-                    }}
-                    className="bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-8 rounded-2xl transition-colors duration-200 text-lg h-auto"
+                    onClick={() => generateCocktailsMutation.mutate()}
+                    disabled={generateCocktailsMutation.isPending}
+                    className="bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-8 rounded-2xl transition-colors duration-200 text-lg h-auto disabled:opacity-50"
                   >
-                    Generate Cocktails
+                    {generateCocktailsMutation.isPending ? "Generating..." : "Generate Cocktails"}
                   </Button>
                 </div>
               </div>
             )}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Cocktails Display View
+  if (currentView === "cocktails" && cocktails) {
+    return (
+      <div className="min-h-screen flex flex-col bg-white">
+        {/* Header */}
+        <header className="pt-8 pb-4 border-b border-gray-100">
+          <div className="max-w-4xl mx-auto px-6 flex items-center justify-between">
+            <Button
+              variant="ghost"
+              onClick={() => setCurrentView("ingredients")}
+              className="text-ios-blue font-medium p-0 h-auto hover:bg-transparent"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" />
+              Back to Inventory
+            </Button>
+            <h1 className="text-xl font-semibold">Your Cocktails</h1>
+            <div className="text-sm text-gray-500">
+              {cocktails.readyToPour.length + cocktails.twistIt.length + cocktails.almostThere.length} recipes
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 px-6 py-6">
+          <div className="max-w-4xl mx-auto space-y-8">
+            
+            {/* Ready to Pour */}
+            {cocktails.readyToPour.length > 0 && (
+              <div>
+                <h2 className="text-2xl font-bold text-green-600 mb-4">Ready to Pour ({cocktails.readyToPour.length})</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {cocktails.readyToPour.map((cocktail, index) => (
+                    <Card key={index} className="border-green-200">
+                      <CardHeader>
+                        <CardTitle className="text-lg">{cocktail.name}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h4 className="font-medium mb-2">Ingredients:</h4>
+                          <ul className="text-sm space-y-1">
+                            {cocktail.ingredients.map((ing, i) => (
+                              <li key={i}>
+                                {ing.amount} {ing.unit} {ing.ingredient}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-medium mb-2">Instructions:</h4>
+                          <ol className="text-sm space-y-1 list-decimal list-inside">
+                            {cocktail.instructions.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ol>
+                        </div>
+                        {cocktail.glassware && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Glass:</strong> {cocktail.glassware}
+                          </p>
+                        )}
+                        {cocktail.garnish && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Garnish:</strong> {cocktail.garnish}
+                          </p>
+                        )}
+                        {cocktail.notes && (
+                          <p className="text-sm text-orange-600 font-medium">{cocktail.notes}</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Twist It */}
+            {cocktails.twistIt.length > 0 && (
+              <div>
+                <h2 className="text-2xl font-bold text-blue-600 mb-4">Twist It ({cocktails.twistIt.length})</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {cocktails.twistIt.map((cocktail, index) => (
+                    <Card key={index} className="border-blue-200">
+                      <CardHeader>
+                        <CardTitle className="text-lg">{cocktail.name}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h4 className="font-medium mb-2">Ingredients:</h4>
+                          <ul className="text-sm space-y-1">
+                            {cocktail.ingredients.map((ing, i) => (
+                              <li key={i}>
+                                {ing.amount} {ing.unit} {ing.ingredient}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-medium mb-2">Instructions:</h4>
+                          <ol className="text-sm space-y-1 list-decimal list-inside">
+                            {cocktail.instructions.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ol>
+                        </div>
+                        {cocktail.glassware && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Glass:</strong> {cocktail.glassware}
+                          </p>
+                        )}
+                        {cocktail.garnish && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Garnish:</strong> {cocktail.garnish}
+                          </p>
+                        )}
+                        {cocktail.notes && (
+                          <p className="text-sm text-orange-600 font-medium">{cocktail.notes}</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Almost There */}
+            {cocktails.almostThere.length > 0 && (
+              <div>
+                <h2 className="text-2xl font-bold text-orange-600 mb-4">Almost There ({cocktails.almostThere.length})</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {cocktails.almostThere.map((cocktail, index) => (
+                    <Card key={index} className="border-orange-200">
+                      <CardHeader>
+                        <CardTitle className="text-lg">{cocktail.name}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h4 className="font-medium mb-2">Ingredients:</h4>
+                          <ul className="text-sm space-y-1">
+                            {cocktail.ingredients.map((ing, i) => (
+                              <li key={i}>
+                                {ing.amount} {ing.unit} {ing.ingredient}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-medium mb-2">Instructions:</h4>
+                          <ol className="text-sm space-y-1 list-decimal list-inside">
+                            {cocktail.instructions.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ol>
+                        </div>
+                        {cocktail.glassware && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Glass:</strong> {cocktail.glassware}
+                          </p>
+                        )}
+                        {cocktail.garnish && (
+                          <p className="text-sm text-gray-600">
+                            <strong>Garnish:</strong> {cocktail.garnish}
+                          </p>
+                        )}
+                        {cocktail.notes && (
+                          <p className="text-sm text-orange-600 font-medium">{cocktail.notes}</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
         </main>
       </div>
