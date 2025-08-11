@@ -1,0 +1,29 @@
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const ingredients = pgTable("ingredients", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  category: text("category"),
+});
+
+export const barInventory = pgTable("bar_inventory", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: text("session_id").notNull(),
+  ingredients: jsonb("ingredients").$type<string[]>().notNull().default([]),
+});
+
+export const insertIngredientSchema = createInsertSchema(ingredients).omit({
+  id: true,
+});
+
+export const insertBarInventorySchema = createInsertSchema(barInventory).omit({
+  id: true,
+});
+
+export type InsertIngredient = z.infer<typeof insertIngredientSchema>;
+export type Ingredient = typeof ingredients.$inferSelect;
+export type InsertBarInventory = z.infer<typeof insertBarInventorySchema>;
+export type BarInventory = typeof barInventory.$inferSelect;

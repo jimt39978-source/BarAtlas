@@ -1,0 +1,63 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertIngredientSchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Get all ingredients
+  app.get("/api/ingredients", async (req, res) => {
+    try {
+      const ingredients = await storage.getIngredients();
+      res.json(ingredients);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch ingredients" });
+    }
+  });
+
+  // Create new ingredient
+  app.post("/api/ingredients", async (req, res) => {
+    try {
+      const validatedData = insertIngredientSchema.parse(req.body);
+      const ingredient = await storage.createIngredient(validatedData);
+      res.json(ingredient);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid ingredient data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create ingredient" });
+      }
+    }
+  });
+
+  // Get bar inventory for session
+  app.get("/api/bar-inventory/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const inventory = await storage.getBarInventory(sessionId);
+      res.json(inventory || { sessionId, ingredients: [] });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch bar inventory" });
+    }
+  });
+
+  // Update bar inventory for session
+  app.put("/api/bar-inventory/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const { ingredients } = req.body;
+      
+      if (!Array.isArray(ingredients)) {
+        return res.status(400).json({ message: "Ingredients must be an array" });
+      }
+
+      const inventory = await storage.updateBarInventory(sessionId, ingredients);
+      res.json(inventory);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update bar inventory" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
