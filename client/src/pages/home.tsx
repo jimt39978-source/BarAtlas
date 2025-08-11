@@ -364,7 +364,7 @@ export default function Home() {
             
             {/* Selected Ingredients Summary */}
             {userIngredients.length > 0 && (
-              <div className="mt-8 max-w-2xl mx-auto">
+              <div className="mt-8 max-w-2xl mx-auto space-y-6">
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-center">Your Bar Inventory ({userIngredients.length} items)</CardTitle>
@@ -382,6 +382,21 @@ export default function Home() {
                     </div>
                   </CardContent>
                 </Card>
+
+                {/* Generate Cocktails Button */}
+                <div className="text-center">
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "Coming soon",
+                        description: "Cocktail generation will be implemented next",
+                      });
+                    }}
+                    className="bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-8 rounded-2xl transition-colors duration-200 text-lg h-auto"
+                  >
+                    Generate Cocktails
+                  </Button>
+                </div>
               </div>
             )}
           </div>
