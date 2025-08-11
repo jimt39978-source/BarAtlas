@@ -6,7 +6,8 @@ import { z } from "zod";
 export const ingredients = pgTable("ingredients", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
-  category: text("category"),
+  type: text("type").notNull(), // Spirits, Liqueurs, Bar Pantry
+  subType: text("sub_type").notNull(), // Gin, Vodka, etc.
 });
 
 export const barInventory = pgTable("bar_inventory", {

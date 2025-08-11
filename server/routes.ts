@@ -15,6 +15,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get ingredients grouped by type and subtype
+  app.get("/api/ingredients/grouped", async (req, res) => {
+    try {
+      const grouped = await storage.getIngredientsByType();
+      res.json(grouped);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch grouped ingredients" });
+    }
+  });
+
   // Create new ingredient
   app.post("/api/ingredients", async (req, res) => {
     try {

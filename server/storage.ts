@@ -1,9 +1,12 @@
 import { type Ingredient, type InsertIngredient, type BarInventory, type InsertBarInventory } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { readFileSync } from "fs";
+import { join } from "path";
 
 export interface IStorage {
   // Ingredient methods
   getIngredients(): Promise<Ingredient[]>;
+  getIngredientsByType(): Promise<Record<string, Record<string, Ingredient[]>>>;
   createIngredient(ingredient: InsertIngredient): Promise<Ingredient>;
   
   // Bar inventory methods
@@ -24,31 +27,58 @@ export class MemStorage implements IStorage {
   }
 
   private async seedIngredients() {
-    const commonIngredients = [
-      { name: "Vodka", category: "Spirit" },
-      { name: "Gin", category: "Spirit" },
-      { name: "Rum", category: "Spirit" },
-      { name: "Whiskey", category: "Spirit" },
-      { name: "Tequila", category: "Spirit" },
-      { name: "Lime juice", category: "Citrus" },
-      { name: "Lemon juice", category: "Citrus" },
-      { name: "Simple syrup", category: "Sweetener" },
-      { name: "Triple sec", category: "Liqueur" },
-      { name: "Angostura bitters", category: "Bitters" },
-      { name: "Club soda", category: "Mixer" },
-      { name: "Tonic water", category: "Mixer" },
-      { name: "Cranberry juice", category: "Mixer" },
-      { name: "Orange juice", category: "Mixer" },
-      { name: "Grenadine", category: "Sweetener" },
-    ];
-
-    for (const ingredient of commonIngredients) {
-      await this.createIngredient(ingredient);
+    try {
+      const csvPath = join(process.cwd(), "attached_assets", "bar_inventory_catalog_1754940249400.csv");
+      const csvContent = readFileSync(csvPath, "utf-8");
+      const lines = csvContent.split("\n").slice(1); // Skip header
+      
+      for (const line of lines) {
+        if (line.trim()) {
+          const [type, subType, name] = line.split(",");
+          if (type && subType && name) {
+            await this.createIngredient({
+              name: name.trim(),
+              type: type.trim(),
+              subType: subType.trim(),
+            });
+          }
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load CSV data, using fallback ingredients:", error);
+      // Fallback to basic ingredients if CSV fails
+      const basicIngredients = [
+        { name: "Vodka", type: "Spirits", subType: "Vodka" },
+        { name: "Gin", type: "Spirits", subType: "Gin" },
+        { name: "Simple Syrup", type: "Bar Pantry", subType: "Syrups / Sweeteners" },
+        { name: "Club Soda", type: "Bar Pantry", subType: "Mixers" },
+      ];
+      
+      for (const ingredient of basicIngredients) {
+        await this.createIngredient(ingredient);
+      }
     }
   }
 
   async getIngredients(): Promise<Ingredient[]> {
     return Array.from(this.ingredients.values());
+  }
+
+  async getIngredientsByType(): Promise<Record<string, Record<string, Ingredient[]>>> {
+    const ingredients = Array.from(this.ingredients.values());
+    const grouped: Record<string, Record<string, Ingredient[]>> = {};
+    
+    for (const ingredient of ingredients) {
+      if (!grouped[ingredient.type]) {
+        grouped[ingredient.type] = {};
+      }
+      if (!grouped[ingredient.type][ingredient.subType]) {
+        grouped[ingredient.type][ingredient.subType] = [];
+      }
+      grouped[ingredient.type][ingredient.subType].push(ingredient);
+    }
+    
+    return grouped;
   }
 
   async createIngredient(insertIngredient: InsertIngredient): Promise<Ingredient> {

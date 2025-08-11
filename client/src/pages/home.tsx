@@ -1,26 +1,28 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Plus, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp } from "lucide-react";
 import type { Ingredient } from "@shared/schema";
 
-type View = "landing" | "ingredients" | "recipes";
+type View = "landing" | "ingredients" | "subtype-selection" | "item-selection";
+type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<View>("landing");
   const [sessionId] = useState(() => Math.random().toString(36).substring(7));
-  const [newIngredient, setNewIngredient] = useState("");
-  const [recipeQuery, setRecipeQuery] = useState("");
+  const [selectedType, setSelectedType] = useState<string>("");
+  const [selectedSubType, setSelectedSubType] = useState<string>("");
+  const [expandedSubTypes, setExpandedSubTypes] = useState<Record<string, boolean>>({});
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Fetch available ingredients
-  const { data: availableIngredients = [] } = useQuery<Ingredient[]>({
-    queryKey: ["/api/ingredients"],
+  // Fetch grouped ingredients by type
+  const { data: ingredientsByType } = useQuery<IngredientsByType>({
+    queryKey: ["/api/ingredients/grouped"],
+    enabled: currentView === "ingredients",
   });
 
   // Fetch user's bar inventory
@@ -29,7 +31,7 @@ export default function Home() {
     enabled: currentView === "ingredients",
   });
 
-  const userIngredients = barInventory?.ingredients || [];
+  const userIngredients = (barInventory as { ingredients: string[] })?.ingredients || [];
 
   // Add ingredient mutation
   const addIngredientMutation = useMutation({
@@ -41,7 +43,6 @@ export default function Home() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/bar-inventory", sessionId] });
-      setNewIngredient("");
       toast({
         title: "Ingredient added",
         description: "Successfully added to your bar",
@@ -59,7 +60,7 @@ export default function Home() {
   // Remove ingredient mutation
   const removeIngredientMutation = useMutation({
     mutationFn: async (ingredientName: string) => {
-      const updatedIngredients = userIngredients.filter(name => name !== ingredientName);
+      const updatedIngredients = userIngredients.filter((name: string) => name !== ingredientName);
       return apiRequest("PUT", `/api/bar-inventory/${sessionId}`, {
         ingredients: updatedIngredients,
       });
@@ -80,9 +81,8 @@ export default function Home() {
     },
   });
 
-  const handleAddIngredient = () => {
-    if (!newIngredient.trim()) return;
-    if (userIngredients.includes(newIngredient.trim())) {
+  const handleAddIngredient = (ingredientName: string) => {
+    if (userIngredients.includes(ingredientName)) {
       toast({
         title: "Already added",
         description: "This ingredient is already in your bar",
@@ -90,24 +90,18 @@ export default function Home() {
       });
       return;
     }
-    addIngredientMutation.mutate(newIngredient.trim());
+    addIngredientMutation.mutate(ingredientName);
   };
 
   const handleRemoveIngredient = (ingredientName: string) => {
     removeIngredientMutation.mutate(ingredientName);
   };
 
-  const handleQuickQuery = (query: string) => {
-    setRecipeQuery(query);
-  };
-
-  const handleSearchRecipes = () => {
-    if (!recipeQuery.trim()) return;
-    // TODO: Implement OpenAI integration
-    toast({
-      title: "Coming soon",
-      description: "Recipe search with OpenAI will be implemented next",
-    });
+  const toggleSubType = (subType: string) => {
+    setExpandedSubTypes(prev => ({
+      ...prev,
+      [subType]: !prev[subType]
+    }));
   };
 
   // Landing Page View
@@ -160,13 +154,23 @@ export default function Home() {
     );
   }
 
-  // Ingredient Manager View
+  // Three-Column Ingredient Selection View
   if (currentView === "ingredients") {
+    if (!ingredientsByType) {
+      return (
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <p className="text-gray-500">Loading ingredients...</p>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="min-h-screen flex flex-col bg-white">
         {/* Header with Back Button */}
         <header className="pt-8 pb-4 border-b border-gray-100">
-          <div className="max-w-md mx-auto px-6 flex items-center justify-between">
+          <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
             <Button
               variant="ghost"
               onClick={() => setCurrentView("landing")}
@@ -175,76 +179,173 @@ export default function Home() {
               <ArrowLeft className="w-4 h-4 mr-1" />
               Home
             </Button>
-            <h1 className="text-xl font-semibold">My Bar</h1>
-            <div className="w-12"></div>
+            <h1 className="text-xl font-semibold">Stock My Bar</h1>
+            <div className="text-sm text-gray-500">{userIngredients.length} items</div>
           </div>
         </header>
 
-        {/* Main Content */}
+        {/* Three Column Layout */}
         <main className="flex-1 px-6 py-6">
-          <div className="max-w-md mx-auto space-y-6">
-            
-            {/* Add Ingredient Form */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-medium">Add Ingredient</h2>
-              <div className="flex space-x-3">
-                <Input 
-                  value={newIngredient}
-                  onChange={(e) => setNewIngredient(e.target.value)}
-                  placeholder="e.g., Vodka, Lime juice..."
-                  className="flex-1 px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-ios-blue focus:border-transparent"
-                  onKeyPress={(e) => e.key === "Enter" && handleAddIngredient()}
-                />
-                <Button 
-                  onClick={handleAddIngredient}
-                  disabled={addIngredientMutation.isPending}
-                  className="bg-ios-blue hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-medium h-auto"
-                >
-                  <Plus className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Current Ingredients */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-medium">Current Stock</h2>
-                <span className="text-sm text-gray-500">{userIngredients.length} items</span>
-              </div>
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
-              <div className="space-y-2">
-                {userIngredients.length === 0 ? (
-                  <div className="text-center py-8">
-                    <p className="text-gray-500">No ingredients added yet</p>
-                    <p className="text-sm text-gray-400 mt-1">Start by adding your first ingredient above</p>
-                  </div>
-                ) : (
-                  userIngredients.map((ingredient) => (
-                    <Card key={ingredient} className="flex items-center justify-between py-3 px-4 bg-light-gray rounded-xl border-0">
-                      <span className="font-medium">{ingredient}</span>
+              {/* Spirits Column */}
+              <Card className="h-fit">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold text-center">Spirits</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {ingredientsByType.Spirits && Object.entries(ingredientsByType.Spirits).map(([subType, ingredients]) => (
+                    <div key={subType} className="space-y-2">
                       <Button
-                        onClick={() => handleRemoveIngredient(ingredient)}
-                        disabled={removeIngredientMutation.isPending}
                         variant="ghost"
-                        className="text-red-500 hover:text-red-600 font-medium text-sm h-auto p-0 hover:bg-transparent"
+                        onClick={() => toggleSubType(subType)}
+                        className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
                       >
-                        <X className="w-4 h-4" />
+                        <span className="font-medium">{subType}</span>
+                        {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </Button>
-                    </Card>
-                  ))
-                )}
-              </div>
-            </div>
+                      
+                      {expandedSubTypes[subType] && (
+                        <div className="pl-4 space-y-1">
+                          {ingredients.map((ingredient) => (
+                            <div key={ingredient.id} className="flex items-center justify-between">
+                              <span className="text-sm">{ingredient.name}</span>
+                              <Button
+                                size="sm"
+                                variant={userIngredients.includes(ingredient.name) ? "default" : "outline"}
+                                onClick={() => {
+                                  if (userIngredients.includes(ingredient.name)) {
+                                    handleRemoveIngredient(ingredient.name);
+                                  } else {
+                                    handleAddIngredient(ingredient.name);
+                                  }
+                                }}
+                                className="h-6 w-6 p-0"
+                              >
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
 
-            {/* Action Button */}
+              {/* Liqueurs Column */}
+              <Card className="h-fit">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold text-center">Liqueurs</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {ingredientsByType.Liqueurs && Object.entries(ingredientsByType.Liqueurs).map(([subType, ingredients]) => (
+                    <div key={subType} className="space-y-2">
+                      <Button
+                        variant="ghost"
+                        onClick={() => toggleSubType(subType)}
+                        className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
+                      >
+                        <span className="font-medium">{subType}</span>
+                        {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </Button>
+                      
+                      {expandedSubTypes[subType] && (
+                        <div className="pl-4 space-y-1">
+                          {ingredients.map((ingredient) => (
+                            <div key={ingredient.id} className="flex items-center justify-between">
+                              <span className="text-sm">{ingredient.name}</span>
+                              <Button
+                                size="sm"
+                                variant={userIngredients.includes(ingredient.name) ? "default" : "outline"}
+                                onClick={() => {
+                                  if (userIngredients.includes(ingredient.name)) {
+                                    handleRemoveIngredient(ingredient.name);
+                                  } else {
+                                    handleAddIngredient(ingredient.name);
+                                  }
+                                }}
+                                className="h-6 w-6 p-0"
+                              >
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* Bar Pantry Column */}
+              <Card className="h-fit">
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold text-center">Bar Pantry</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {ingredientsByType["Bar Pantry"] && Object.entries(ingredientsByType["Bar Pantry"]).map(([subType, ingredients]) => (
+                    <div key={subType} className="space-y-2">
+                      <Button
+                        variant="ghost"
+                        onClick={() => toggleSubType(subType)}
+                        className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
+                      >
+                        <span className="font-medium">{subType}</span>
+                        {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </Button>
+                      
+                      {expandedSubTypes[subType] && (
+                        <div className="pl-4 space-y-1">
+                          {ingredients.map((ingredient) => (
+                            <div key={ingredient.id} className="flex items-center justify-between">
+                              <span className="text-sm">{ingredient.name}</span>
+                              <Button
+                                size="sm"
+                                variant={userIngredients.includes(ingredient.name) ? "default" : "outline"}
+                                onClick={() => {
+                                  if (userIngredients.includes(ingredient.name)) {
+                                    handleRemoveIngredient(ingredient.name);
+                                  } else {
+                                    handleAddIngredient(ingredient.name);
+                                  }
+                                }}
+                                className="h-6 w-6 p-0"
+                              >
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+            </div>
+            
+            {/* Selected Ingredients Summary */}
             {userIngredients.length > 0 && (
-              <div className="pt-4">
-                <Button 
-                  onClick={() => setCurrentView("recipes")}
-                  className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
-                >
-                  Find Recipes with My Ingredients
-                </Button>
+              <div className="mt-8 max-w-2xl mx-auto">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-center">Your Bar Inventory ({userIngredients.length} items)</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {userIngredients.map((ingredient: string) => (
+                        <span
+                          key={ingredient}
+                          className="px-3 py-1 bg-ios-blue text-white text-sm rounded-full"
+                        >
+                          {ingredient}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             )}
           </div>
@@ -253,102 +354,12 @@ export default function Home() {
     );
   }
 
-  // Recipe Query View
+  // Default fallback
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      {/* Header with Back Button */}
-      <header className="pt-8 pb-4 border-b border-gray-100">
-        <div className="max-w-md mx-auto px-6 flex items-center justify-between">
-          <Button
-            variant="ghost"
-            onClick={() => setCurrentView("landing")}
-            className="text-ios-blue font-medium p-0 h-auto hover:bg-transparent"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            Home
-          </Button>
-          <h1 className="text-xl font-semibold">Find Recipes</h1>
-          <div className="w-12"></div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="flex-1 px-6 py-6">
-        <div className="max-w-md mx-auto space-y-6">
-          
-          {/* Search Form */}
-          <div className="space-y-4">
-            <h2 className="text-lg font-medium">What would you like to make?</h2>
-            <div className="space-y-3">
-              <textarea 
-                value={recipeQuery}
-                onChange={(e) => setRecipeQuery(e.target.value)}
-                placeholder="e.g., 'A refreshing summer cocktail with gin' or 'Something sweet with vodka'"
-                rows={3}
-                className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-ios-blue focus:border-transparent outline-none resize-none"
-              />
-              <Button 
-                onClick={handleSearchRecipes}
-                className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
-              >
-                Search Recipes
-              </Button>
-            </div>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="space-y-3">
-            <h3 className="text-base font-medium text-gray-700">Quick Ideas</h3>
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                onClick={() => handleQuickQuery("Classic cocktails")}
-                variant="secondary"
-                className="bg-light-gray hover:bg-gray-200 text-near-black py-3 px-4 rounded-xl transition-colors duration-200 text-sm font-medium text-left justify-start h-auto"
-              >
-                Classic cocktails
-              </Button>
-              <Button
-                onClick={() => handleQuickQuery("Low alcohol drinks")}
-                variant="secondary"
-                className="bg-light-gray hover:bg-gray-200 text-near-black py-3 px-4 rounded-xl transition-colors duration-200 text-sm font-medium text-left justify-start h-auto"
-              >
-                Low alcohol
-              </Button>
-              <Button
-                onClick={() => handleQuickQuery("Fruity cocktails")}
-                variant="secondary"
-                className="bg-light-gray hover:bg-gray-200 text-near-black py-3 px-4 rounded-xl transition-colors duration-200 text-sm font-medium text-left justify-start h-auto"
-              >
-                Fruity drinks
-              </Button>
-              <Button
-                onClick={() => handleQuickQuery("Strong and simple cocktails")}
-                variant="secondary"
-                className="bg-light-gray hover:bg-gray-200 text-near-black py-3 px-4 rounded-xl transition-colors duration-200 text-sm font-medium text-left justify-start h-auto"
-              >
-                Strong & simple
-              </Button>
-            </div>
-          </div>
-
-          {/* Show current bar ingredients if available */}
-          {userIngredients.length > 0 && (
-            <div className="space-y-3">
-              <h3 className="text-base font-medium text-gray-700">Your current ingredients:</h3>
-              <div className="flex flex-wrap gap-2">
-                {userIngredients.map((ingredient) => (
-                  <span
-                    key={ingredient}
-                    className="px-3 py-1 bg-light-gray text-near-black text-sm rounded-full"
-                  >
-                    {ingredient}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </main>
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="text-center">
+        <p className="text-gray-500">Something went wrong. Please refresh the page.</p>
+      </div>
     </div>
   );
 }
