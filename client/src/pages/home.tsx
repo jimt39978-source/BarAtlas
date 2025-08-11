@@ -131,21 +131,13 @@ export default function Home() {
               <p className="text-lg text-gray-600">Craft perfect cocktails with what you have</p>
             </div>
 
-            {/* Action Buttons */}
+            {/* Action Button */}
             <div className="space-y-4">
               <Button 
                 onClick={() => setCurrentView("ingredients")}
                 className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
               >
                 Stock My Bar
-              </Button>
-
-              <Button 
-                onClick={() => setCurrentView("recipes")}
-                variant="secondary"
-                className="w-full bg-light-gray hover:bg-gray-200 text-near-black font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
-              >
-                Find Recipes
               </Button>
             </div>
 
