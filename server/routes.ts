@@ -1,8 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertIngredientSchema } from "@shared/schema";
-import { generateCocktails } from "./openai";
+import { insertIngredientSchema, type CocktailCategories } from "@shared/schema";
+import { generateTwists } from "./openai";
+import { recipeLibrary } from "./recipeLibrary";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -79,8 +80,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No ingredients found in bar inventory" });
       }
 
-      const cocktails = await generateCocktails(inventory.ingredients);
-      res.json(cocktails);
+      console.log("🔍 Starting cocktail generation...");
+      
+      // 1. Find exact matches from recipe library
+      const exactMatches = recipeLibrary.findExactMatches(inventory.ingredients);
+      console.log(`📖 Found ${exactMatches.length} exact matches`);
+
+      // 2. Generate creative twists with AI
+      const twists = await generateTwists(inventory.ingredients, exactMatches);
+      console.log(`🎭 Generated ${twists.length} twists`);
+
+      const result: CocktailCategories = {
+        exactMatches,
+        twists
+      };
+
+      res.json(result);
     } catch (error) {
       console.error("Error generating cocktails:", error);
       res.status(500).json({ 

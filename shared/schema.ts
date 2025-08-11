@@ -29,7 +29,26 @@ export type Ingredient = typeof ingredients.$inferSelect;
 export type InsertBarInventory = z.infer<typeof insertBarInventorySchema>;
 export type BarInventory = typeof barInventory.$inferSelect;
 
-// Cocktail schemas for OpenAI responses
+// Recipe library schemas
+export const recipeIngredientSchema = z.object({
+  name: z.string(),
+  amount: z.number(),
+  unit: z.string(),
+  role: z.string(),
+  optional: z.boolean().optional()
+});
+
+export const recipeSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  tags: z.array(z.string()),
+  glass: z.string(),
+  ice: z.string(),
+  ingredients: z.array(recipeIngredientSchema),
+  steps: z.array(z.string())
+});
+
+// Display cocktail schema (unified format for UI)
 export const cocktailSchema = z.object({
   name: z.string(),
   ingredients: z.array(z.object({
@@ -40,14 +59,17 @@ export const cocktailSchema = z.object({
   instructions: z.array(z.string()),
   notes: z.string().optional(),
   glassware: z.string().optional(),
-  garnish: z.string().optional()
+  garnish: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  source: z.enum(["exact", "twist"]) // Track if it's from recipe library or AI
 });
 
 export const cocktailCategoriesSchema = z.object({
-  readyToPour: z.array(cocktailSchema),
-  twistIt: z.array(cocktailSchema),
-  almostThere: z.array(cocktailSchema)
+  exactMatches: z.array(cocktailSchema),
+  twists: z.array(cocktailSchema)
 });
 
+export type RecipeIngredient = z.infer<typeof recipeIngredientSchema>;
+export type Recipe = z.infer<typeof recipeSchema>;
 export type Cocktail = z.infer<typeof cocktailSchema>;
 export type CocktailCategories = z.infer<typeof cocktailCategoriesSchema>;

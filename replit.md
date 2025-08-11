@@ -1,6 +1,6 @@
 # Overview
 
-This is a cocktail recipe application built with React (frontend) and Express.js (backend). The app allows users to manage their personal bar inventory by selecting ingredients they have available, and presumably find cocktail recipes based on those ingredients. The application uses a modern tech stack with TypeScript throughout, shadcn/ui components for the frontend, and Drizzle ORM for database operations.
+This is a cocktail recipe application built with React (frontend) and Express.js (backend). The app allows users to manage their personal bar inventory and generates cocktail recommendations using a hybrid approach: exact matches from a curated recipe library (67 classic cocktails) and AI-generated creative twists. The application uses a modern tech stack with TypeScript throughout, shadcn/ui components for the frontend, and OpenAI GPT-4o for creative cocktail generation.
 
 # User Preferences
 
@@ -28,10 +28,13 @@ Preferred communication style: Simple, everyday language.
 - **Schema Management**: Uses Drizzle migrations with schema defined in TypeScript
 
 ## Key Features
-- **Ingredient Management**: CRUD operations for cocktail ingredients
-- **Personal Bar Inventory**: Session-based tracking of user's available ingredients
-- **Recipe Discovery**: Framework in place for finding recipes based on available ingredients
+- **Ingredient Management**: 150+ ingredients loaded from CSV, organized by type (Spirits, Liqueurs, Bar Pantry)
+- **Personal Bar Inventory**: Session-based tracking with dynamic ingredient counts
+- **Hybrid Cocktail Generation**: 
+  - **Exact Matches**: Classic recipes from curated JSON library (67 recipes)
+  - **Creative Twists**: AI-generated variations using OpenAI GPT-4o
 - **Real-time Updates**: React Query handles cache invalidation and real-time UI updates
+- **Two-Category System**: Clean separation between proven classics and creative AI suggestions
 
 ## Development Setup
 - **Monorepo Structure**: Shared schema and types between client and server

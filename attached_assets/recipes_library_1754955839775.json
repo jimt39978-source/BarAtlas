@@ -1,0 +1,2379 @@
+[
+  {
+    "id": "negroni",
+    "name": "Negroni",
+    "tags": [
+      "classic",
+      "bitter",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Campari",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Orange Twist",
+        "amount": 1,
+        "unit": "twist",
+        "role": "garnish",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Add all ingredients to a mixing glass with ice.",
+      "Stir until chilled.",
+      "Strain over a large cube."
+    ]
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "tags": [
+      "classic",
+      "bitter",
+      "long"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Campari",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Club Soda",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build Campari and vermouth over ice. Top with club soda and stir gently."
+    ]
+  },
+  {
+    "id": "dry-martini",
+    "name": "Dry Martini",
+    "tags": [
+      "classic",
+      "boozy",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Orange Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Stir with ice until very cold. Strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "gibson",
+    "name": "Gibson",
+    "tags": [
+      "classic",
+      "boozy",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cocktail Onions",
+        "amount": 2,
+        "unit": "pieces",
+        "role": "garnish",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "tags": [
+      "classic",
+      "boozy",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 3,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Standard Vodka",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lillet Blanc",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Shake very cold and fine strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "martinez",
+    "name": "Martinez",
+    "tags": [
+      "classic",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Maraschino Liqueur",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "hanky-panky",
+    "name": "Hanky Panky",
+    "tags": [
+      "classic",
+      "stirred",
+      "bitter"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Fernet-Branca",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "gin-fizz",
+    "name": "Gin Fizz",
+    "tags": [
+      "classic",
+      "fizz",
+      "shaken"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Club Soda",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Shake gin, lemon, syrup with ice. Strain over fresh ice and top with soda."
+    ]
+  },
+  {
+    "id": "tom-collins",
+    "name": "Tom Collins",
+    "tags": [
+      "classic",
+      "refreshing",
+      "shaken"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Club Soda",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Shake gin, lemon, and syrup. Strain into highball with ice. Top with soda."
+    ]
+  },
+  {
+    "id": "gimlet",
+    "name": "Gimlet",
+    "tags": [
+      "classic",
+      "shaken",
+      "sour"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation",
+    "tags": [
+      "classic",
+      "floral",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Maraschino Liqueur",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cr\u00e8me de Violette",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "white-lady",
+    "name": "White Lady",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "corpse-reviver-2",
+    "name": "Corpse Reviver #2",
+    "tags": [
+      "classic",
+      "citrus",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lillet Blanc",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "last-word",
+    "name": "Last Word",
+    "tags": [
+      "classic",
+      "herbal",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Green Chartreuse",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Maraschino Liqueur",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "bees-knees",
+    "name": "Bee's Knees",
+    "tags": [
+      "classic",
+      "honey",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Honey Syrup",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "bramble",
+    "name": "Bramble",
+    "tags": [
+      "modern",
+      "fruity",
+      "shaken"
+    ],
+    "glass": "rocks",
+    "ice": "crushed",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Cr\u00e8me de M\u00fbre",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Shake first three with ice, strain over crushed ice, drizzle cr\u00e8me de m\u00fbre."
+    ]
+  },
+  {
+    "id": "pegu-club",
+    "name": "Pegu Club",
+    "tags": [
+      "classic",
+      "citrus",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 1,
+        "unit": "dash",
+        "role": "bitters"
+      },
+      {
+        "name": "Orange Bitters",
+        "amount": 1,
+        "unit": "dash",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "white-negroni",
+    "name": "White Negroni",
+    "tags": [
+      "bitter",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cocchi Americano",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lillet Blanc",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "campari-soda",
+    "name": "Campari Soda",
+    "tags": [
+      "highball",
+      "bitter"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Campari",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Club Soda",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "spritz-bianco",
+    "name": "Bianco Vermouth Spritz",
+    "tags": [
+      "spritz",
+      "light"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Bianco Vermouth",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "americano-bianco",
+    "name": "Americano Bianco",
+    "tags": [
+      "aperitif",
+      "bitter"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Aperol",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Bianco Vermouth",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "aperol-spritz",
+    "name": "Aperol Spritz",
+    "tags": [
+      "spritz",
+      "refreshing"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Aperol",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Wine",
+        "amount": 2,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice in a wine glass and stir gently."
+    ]
+  },
+  {
+    "id": "lillet-spritz",
+    "name": "Lillet Spritz",
+    "tags": [
+      "spritz",
+      "refreshing"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Lillet Blanc",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Wine",
+        "amount": 2,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice in a wine glass and stir."
+    ]
+  },
+  {
+    "id": "cocchi-spritz",
+    "name": "Cocchi Americano Spritz",
+    "tags": [
+      "spritz",
+      "refreshing"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Cocchi Americano",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Wine",
+        "amount": 2,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "negroni-sbagliato",
+    "name": "Negroni Sbagliato",
+    "tags": [
+      "spritz",
+      "bitter"
+    ],
+    "glass": "rocks",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Campari",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Wine",
+        "amount": 2,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently."
+    ]
+  },
+  {
+    "id": "vodka-martini",
+    "name": "Vodka Martini",
+    "tags": [
+      "boozy",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Orange Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Stir vodka and vermouth with ice until very cold. Strain into a coupe."
+    ]
+  },
+  {
+    "id": "espresso-martini",
+    "name": "Espresso Martini",
+    "tags": [
+      "modern",
+      "coffee",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Kahl\u00faa",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Espresso",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Shake hard with ice and fine strain."
+    ]
+  },
+  {
+    "id": "black-russian",
+    "name": "Black Russian",
+    "tags": [
+      "two-ingredient",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Kahl\u00faa",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "white-russian",
+    "name": "White Russian",
+    "tags": [
+      "creamy",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Kahl\u00faa",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cream",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "moscow-mule",
+    "name": "Moscow Mule",
+    "tags": [
+      "highball",
+      "ginger",
+      "refreshing"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Ginger Beer",
+        "amount": 4,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently."
+    ]
+  },
+  {
+    "id": "screwdriver",
+    "name": "Screwdriver",
+    "tags": [
+      "highball",
+      "fruity"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Orange Juice",
+        "amount": 4,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "cosmopolitan",
+    "name": "Cosmopolitan",
+    "tags": [
+      "modern",
+      "shaken",
+      "fruity"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cranberry Juice",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain into a chilled coupe."
+    ]
+  },
+  {
+    "id": "vodka-soda",
+    "name": "Vodka Soda",
+    "tags": [
+      "highball",
+      "refreshing"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 4,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently."
+    ]
+  },
+  {
+    "id": "old-fashioned",
+    "name": "Old Fashioned",
+    "tags": [
+      "classic",
+      "boozy",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "manhattan",
+    "name": "Manhattan",
+    "tags": [
+      "classic",
+      "boozy",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Stir with ice until very cold. Strain into a coupe."
+    ]
+  },
+  {
+    "id": "rob-roy",
+    "name": "Rob Roy",
+    "tags": [
+      "classic",
+      "scotch",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Scotch Whisky (Blended)",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain into a coupe."
+    ]
+  },
+  {
+    "id": "whiskey-sour",
+    "name": "Whiskey Sour",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "boulevardier",
+    "name": "Boulevardier",
+    "tags": [
+      "classic",
+      "bitter",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "amount": 1.25,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Campari",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "sazerac",
+    "name": "Sazerac",
+    "tags": [
+      "classic",
+      "rye",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      },
+      {
+        "name": "Absinthe",
+        "amount": 1,
+        "unit": "rinse",
+        "role": "modifier",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Rinse glass with absinthe (optional). Stir rye, syrup, bitters with ice; strain neat."
+    ]
+  },
+  {
+    "id": "vieux-carre",
+    "name": "Vieux Carr\u00e9",
+    "tags": [
+      "classic",
+      "complex",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cognac",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "B\u00e9n\u00e9dictine",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Aromatic Bitters",
+        "amount": 2,
+        "unit": "dashes",
+        "role": "bitters"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "rusty-nail",
+    "name": "Rusty Nail",
+    "tags": [
+      "classic",
+      "scotch",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Scotch Whisky (Blended)",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Drambuie",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "penicillin",
+    "name": "Penicillin",
+    "tags": [
+      "modern",
+      "ginger",
+      "shaken"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Scotch Whisky (Blended)",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Honey Syrup",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Ginger Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "blood-and-sand",
+    "name": "Blood and Sand",
+    "tags": [
+      "classic",
+      "scotch",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Scotch Whisky (Blended)",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cherry Heering",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Orange Juice",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "old-pal",
+    "name": "Old Pal",
+    "tags": [
+      "classic",
+      "rye",
+      "stirred"
+    ],
+    "glass": "rocks",
+    "ice": "large cube",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Campari",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain over a large cube."
+    ]
+  },
+  {
+    "id": "paper-plane",
+    "name": "Paper Plane",
+    "tags": [
+      "modern",
+      "bitter-sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Aperol",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Amaro Montenegro",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "margarita",
+    "name": "Margarita",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Agave Syrup",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "sweetener",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain (salt rim optional)."
+    ]
+  },
+  {
+    "id": "tommy-margarita",
+    "name": "Tommy's Margarita",
+    "tags": [
+      "modern",
+      "sour",
+      "shaken"
+    ],
+    "glass": "rocks",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Agave Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and strain over fresh ice."
+    ]
+  },
+  {
+    "id": "paloma",
+    "name": "Paloma",
+    "tags": [
+      "highball",
+      "refreshing"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently. Salt rim optional."
+    ]
+  },
+  {
+    "id": "siesta",
+    "name": "Siesta",
+    "tags": [
+      "modern",
+      "bitter-citrus",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Aperol",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "el-diablo",
+    "name": "El Diablo",
+    "tags": [
+      "classic",
+      "ginger",
+      "highball"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cr\u00e8me de Cassis",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Ginger Beer",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently."
+    ]
+  },
+  {
+    "id": "naked-famous",
+    "name": "Naked & Famous",
+    "tags": [
+      "modern",
+      "mezcal",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Mezcal Espad\u00edn",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Aperol",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "daiquiri",
+    "name": "Daiquiri",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "mojito",
+    "name": "Mojito",
+    "tags": [
+      "classic",
+      "mint",
+      "highball"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Mint Leaves",
+        "amount": 8,
+        "unit": "leaves",
+        "role": "garnish",
+        "optional": true
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Gently muddle mint with syrup and lime, add rum and ice, top with sparkling water."
+    ]
+  },
+  {
+    "id": "cuba-libre",
+    "name": "Cuba Libre",
+    "tags": [
+      "highball",
+      "cola"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cola",
+        "amount": 4,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "citrus",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "dark-n-stormy",
+    "name": "Dark 'n' Stormy",
+    "tags": [
+      "highball",
+      "ginger"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Ginger Beer",
+        "amount": 4,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Build over ice and stir gently."
+    ]
+  },
+  {
+    "id": "mai-tai",
+    "name": "Mai Tai",
+    "tags": [
+      "tiki",
+      "shaken"
+    ],
+    "glass": "rocks",
+    "ice": "crushed",
+    "ingredients": [
+      {
+        "name": "Aged Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Orgeat",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Dry Cura\u00e7ao",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Shake with crushed ice and dump into glass."
+    ]
+  },
+  {
+    "id": "pina-colada",
+    "name": "Pi\u00f1a Colada",
+    "tags": [
+      "tropical",
+      "blended"
+    ],
+    "glass": "hurricane",
+    "ice": "blended",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Pineapple Juice",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Cream of Coconut",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Blend with ice until smooth."
+    ]
+  },
+  {
+    "id": "hemingway-daiquiri",
+    "name": "Hemingway Daiquiri",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "mixer"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus"
+      },
+      {
+        "name": "Maraschino Liqueur",
+        "amount": 0.25,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "sidecar",
+    "name": "Sidecar",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "between-the-sheets",
+    "name": "Between the Sheets",
+    "tags": [
+      "classic",
+      "sour",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "White Rum",
+        "amount": 1,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "citrus"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "brandy-alexander",
+    "name": "Brandy Alexander",
+    "tags": [
+      "dessert",
+      "shaken"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cr\u00e8me de Cacao (Dark)",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cream",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Shake with ice and fine strain."
+    ]
+  },
+  {
+    "id": "stinger",
+    "name": "Stinger",
+    "tags": [
+      "classic",
+      "mint",
+      "stirred"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Cr\u00e8me de Menthe (White)",
+        "amount": 0.75,
+        "unit": "oz",
+        "role": "modifier"
+      }
+    ],
+    "steps": [
+      "Stir with ice and strain."
+    ]
+  },
+  {
+    "id": "garibaldi",
+    "name": "Garibaldi",
+    "tags": [
+      "aperitif",
+      "fruity"
+    ],
+    "glass": "highball",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Campari",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Orange Juice",
+        "amount": 3,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "bicicletta",
+    "name": "Bicicletta",
+    "tags": [
+      "aperitif",
+      "spritz"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Dry White Wine",
+        "amount": 4,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Campari",
+        "amount": 1.5,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "sherry-cobbler",
+    "name": "Sherry Cobbler",
+    "tags": [
+      "classic",
+      "sherry",
+      "cobbler"
+    ],
+    "glass": "cobbler",
+    "ice": "crushed",
+    "ingredients": [
+      {
+        "name": "Sherry (Amontillado)",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 0.5,
+        "unit": "oz",
+        "role": "sweetener"
+      },
+      {
+        "name": "Orange",
+        "amount": 2,
+        "unit": "slices",
+        "role": "garnish",
+        "optional": true
+      }
+    ],
+    "steps": [
+      "Build over crushed ice and swizzle."
+    ]
+  },
+  {
+    "id": "spritz-rosso",
+    "name": "Vermouth Rosso Spritz",
+    "tags": [
+      "spritz",
+      "low-abv"
+    ],
+    "glass": "wine",
+    "ice": "cubed",
+    "ingredients": [
+      {
+        "name": "Sweet Vermouth (Rosso)",
+        "amount": 3,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Sparkling Water",
+        "amount": 2,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Build over ice and stir."
+    ]
+  },
+  {
+    "id": "espresso-martini-coldbrew",
+    "name": "Espresso Martini (Cold Brew)",
+    "tags": [
+      "modern",
+      "coffee",
+      "shaken",
+      "twist"
+    ],
+    "glass": "coupe",
+    "ice": "none",
+    "ingredients": [
+      {
+        "name": "Standard Vodka",
+        "amount": 2,
+        "unit": "oz",
+        "role": "base"
+      },
+      {
+        "name": "Kahl\u00faa",
+        "amount": 1,
+        "unit": "oz",
+        "role": "modifier"
+      },
+      {
+        "name": "Cold Brew Coffee",
+        "amount": 1,
+        "unit": "oz",
+        "role": "mixer"
+      }
+    ],
+    "steps": [
+      "Shake hard with ice and fine strain."
+    ]
+  }
+]

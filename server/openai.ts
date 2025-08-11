@@ -1,82 +1,57 @@
 import OpenAI from "openai";
-import { cocktailCategoriesSchema, type CocktailCategories } from "@shared/schema";
+import { type Cocktail } from "@shared/schema";
+import { recipeLibrary } from "./recipeLibrary";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const SYSTEM_MESSAGE = `
-You are a precise, friendly cocktail expert. Return ONLY valid JSON that matches the required structure.
-Create cocktails a home bartender can make with their current inventory. Prefer well-known specs and classic ratios;
-be sensible when improvising. If caffeine/egg/dairy appears, include a safety note. Units are ounces (oz) and dashes.
-No prose outside JSON. No markdown.
+You are a creative cocktail expert specializing in variations and twists on classic recipes.
+Your job is to create cocktail variations that use ingredient substitutions, flavor twists, or creative interpretations.
+Return ONLY valid JSON. No prose, no markdown. Be creative but realistic for home bartending.
 `.trim();
 
-const DEVELOPER_MESSAGE = `
-Rules:
-- Use ONLY the schema provided below (no extra keys).
-- Choose cocktails primarily from the given candidate list; pick only those that can be made or are 1–2 items away.
-- "Ready to Pour": all required ingredients present (garnish optional).
-- "Twist It": all required present but you used a sensible substitution; mention the swap in notes.
-- "Almost There": 1–2 required ingredients missing; MUST list them in "missingIngredients".
-- Keep instructions short, numbered, and realistic. No invented ingredients.
-- Output JSON only.
-
-Schema (shape, not JSON Schema):
-{
-  "readyToPour": [
-    {
-      "name": "Cocktail Name",
-      "ingredients": [
-        {"ingredient":"Ingredient Name","amount":"2","unit":"oz"}
-      ],
-      "instructions": ["1. ...","2. ..."],
-      "notes": "Optional tips/safety/substitution note",
-      "glassware": "rocks|coupe|highball|wine|nick&nora",
-      "garnish": "optional string",
-      "missingIngredients": [] // always [] in Ready to Pour
-    }
-  ],
-  "twistIt": [ /* same item shape; note the substitution in 'notes' */ ],
-  "almostThere": [
-    /* same item shape BUT include exact missing items:
-       "missingIngredients": ["Sparkling Wine"] */
-  ]
-}
+const TWIST_SCHEMA = `
+Return JSON array of cocktail objects:
+[
+  {
+    "name": "Cocktail Name (descriptive variation name)",
+    "ingredients": [
+      {"ingredient": "Ingredient Name", "amount": "2", "unit": "oz"}
+    ],
+    "instructions": ["Step 1", "Step 2"],
+    "notes": "Explanation of the twist/substitution",
+    "glassware": "rocks|coupe|highball|wine|nick&nora",
+    "garnish": "optional garnish",
+    "source": "twist"
+  }
+]
 `.trim();
 
-// Keep this short and targeted; add/remove as you grow.
-const CANDIDATE_COCKTAILS = [
-  // Spirit-forward
-  "Negroni", "Americano", "Dry Martini", "Vodka Martini", "Vesper",
-  // Highballs
-  "Gin and Tonic", "Vodka Soda", "Campari Soda",
-  // Spritz/Aperitifs
-  "Aperol Spritz", "Lillet Spritz",
-  // Modern
-  "Espresso Martini",
-  // (Will be ignored if core spirits are missing)
-  "Old Fashioned", "Manhattan", "Whiskey Sour", "Cosmopolitan", "Margarita", "Mojito", "Daiquiri", "Moscow Mule"
-];
+export async function generateTwists(userIngredients: string[], exactMatches: Cocktail[]): Promise<Cocktail[]> {
+  console.log("🎭 GENERATING TWISTS 🎭");
+  console.log(`User ingredients: ${userIngredients.join(", ")}`);
+  console.log(`Exact matches found: ${exactMatches.map(c => c.name).join(", ")}`);
 
-export async function generateCocktails(ingredients: string[]): Promise<CocktailCategories> {
-  console.log("🍸 INGREDIENT LIST START 🍸");
-  ingredients.forEach((ingredient, i) => console.log(`${i + 1}. ${ingredient}`));
-  console.log(`Total ingredient count: ${ingredients.length}`);
-  console.log("🍸 INGREDIENT LIST END 🍸");
-
+  // Get context of all available recipes for inspiration
+  const recipeNames = recipeLibrary.getRecipeNames();
+  
   const userMessage = `
-Using the list of ingredients provided, analyze possible cocktails from the candidate list and split them into 3 categories.
+Create 3-5 creative cocktail TWISTS using these ingredients: ${userIngredients.join(", ")}
 
-Three buckets:
-1) Ready to Pour – 100% match (all required ingredients in inventory; garnish optional).
-2) Twist It – substitutions allowed (e.g., fresh espresso → cold brew; note the swap in "notes").
-3) Almost There – missing 1–2 required ingredients (populate "missingIngredients" with exact items).
+Guidelines:
+- Create variations, riffs, or creative interpretations of classic cocktails
+- Use substitutions that make sense (e.g., vodka → gin, simple syrup → honey, lemon → lime)
+- Avoid exact matches already found: ${exactMatches.map(c => c.name).join(", ")}
+- Draw inspiration from these classic recipes: ${recipeNames.slice(0, 20).join(", ")}
+- Be creative but realistic for home bartending
+- Explain the twist/substitution in the "notes" field
 
-Inventory: ${ingredients.join(", ")}
+Examples of good twists:
+- "Honey Bee's Knees" (Gin, honey, lemon - twist on Bee's Knees)
+- "Smoky Negroni" (using mezcal instead of gin)
+- "Winter Gimlet" (using rosemary simple syrup)
 
-Candidate cocktails: ${CANDIDATE_COCKTAILS.join(", ")}
-
-Be comprehensive but realistic: prioritize classics (IBA) and popular modern drinks. Include simple highballs if applicable.
-Return ONLY JSON per the schema in the developer message. No prose.
+Return JSON array per the schema. Focus on cocktails the user can actually make with their ingredients.
 `.trim();
 
   try {
@@ -84,28 +59,48 @@ Return ONLY JSON per the schema in the developer message. No prose.
       model: "gpt-4o",
       messages: [
         { role: "system", content: SYSTEM_MESSAGE },
-        { role: "developer", content: DEVELOPER_MESSAGE },
+        { role: "developer", content: TWIST_SCHEMA },
         { role: "user", content: userMessage }
       ],
       response_format: { type: "json_object" },
-      temperature: 0.2,     // lower for debug determinism
-      max_tokens: 2200,
-      // @ts-ignore: 'seed' is available on newer APIs; harmless if ignored
-      seed: 7
+      temperature: 0.7, // Higher creativity for twists
+      max_tokens: 1500
     });
 
     const content = response.choices[0].message.content;
     if (!content) throw new Error("No content received from OpenAI");
 
-    // Log raw for debugging
-    console.log("🔎 RAW MODEL JSON:", content);
+    console.log("🔎 RAW TWIST JSON:", content);
 
     const parsed = JSON.parse(content);
-    const validated: CocktailCategories = cocktailCategoriesSchema.parse(parsed);
-    return validated;
+    
+    // Handle both array and object responses
+    let twists: any[] = [];
+    if (Array.isArray(parsed)) {
+      twists = parsed;
+    } else if (parsed.twists && Array.isArray(parsed.twists)) {
+      twists = parsed.twists;
+    } else if (parsed.cocktails && Array.isArray(parsed.cocktails)) {
+      twists = parsed.cocktails;
+    }
+
+    // Validate and format twists
+    const validTwists: Cocktail[] = twists.map(twist => ({
+      name: twist.name || "Unnamed Twist",
+      ingredients: twist.ingredients || [],
+      instructions: twist.instructions || ["Build and serve"],
+      notes: twist.notes,
+      glassware: twist.glassware,
+      garnish: twist.garnish,
+      source: "twist" as const
+    }));
+
+    console.log(`✅ Generated ${validTwists.length} twists`);
+    return validTwists;
 
   } catch (error) {
-    console.error("Error generating cocktails:", error);
-    throw new Error("Failed to generate cocktails: " + (error instanceof Error ? error.message : "Unknown error"));
+    console.error("Error generating twists:", error);
+    // Return empty array on error rather than breaking the whole flow
+    return [];
   }
 }
