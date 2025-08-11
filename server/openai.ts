@@ -5,8 +5,13 @@ import { cocktailCategoriesSchema, type CocktailCategories } from "@shared/schem
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function generateCocktails(ingredients: string[]): Promise<CocktailCategories> {
-  console.log("🍸 Ingredients being sent to OpenAI:", ingredients);
-  console.log("🍸 Total ingredient count:", ingredients.length);
+  console.log("🍸 INGREDIENT LIST START 🍸");
+  console.log("Ingredients being sent to OpenAI:");
+  ingredients.forEach((ingredient, index) => {
+    console.log(`${index + 1}. ${ingredient}`);
+  });
+  console.log(`Total ingredient count: ${ingredients.length}`);
+  console.log("🍸 INGREDIENT LIST END 🍸");
 
   const systemMessage = `You are a precise, friendly cocktail expert. You must return only valid JSON matching the provided schema. Create cocktails that a home bartender can actually make with their current inventory. Prefer well-known specs and classic ratios; when improvising, be sensible. If alcohol, sugar, citrus, egg, or allergens appear, include safety notes. Never invent unavailable ingredients unless clearly marked as "missing" with a shopping tip. Units are ounces (oz) and dashes. Keep steps short and numbered.
 
