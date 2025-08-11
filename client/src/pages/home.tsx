@@ -104,6 +104,30 @@ export default function Home() {
     }));
   };
 
+  // Helper function to count ingredients by type
+  const getCountByType = (type: string) => {
+    if (!ingredientsByType || !ingredientsByType[type]) return 0;
+    
+    let count = 0;
+    Object.values(ingredientsByType[type]).forEach(ingredients => {
+      ingredients.forEach(ingredient => {
+        if (userIngredients.includes(ingredient.name)) {
+          count++;
+        }
+      });
+    });
+    return count;
+  };
+
+  // Helper function to count ingredients by subtype
+  const getCountBySubType = (type: string, subType: string) => {
+    if (!ingredientsByType || !ingredientsByType[type] || !ingredientsByType[type][subType]) return 0;
+    
+    return ingredientsByType[type][subType].filter(ingredient => 
+      userIngredients.includes(ingredient.name)
+    ).length;
+  };
+
   // Landing Page View
   if (currentView === "landing") {
     return (
@@ -131,7 +155,7 @@ export default function Home() {
                 onClick={() => setCurrentView("ingredients")}
                 className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
               >
-                Stock My Bar
+                Bar Inventory
               </Button>
             </div>
 
@@ -179,7 +203,7 @@ export default function Home() {
               <ArrowLeft className="w-4 h-4 mr-1" />
               Home
             </Button>
-            <h1 className="text-xl font-semibold">Stock My Bar</h1>
+            <h1 className="text-xl font-semibold">Bar Inventory</h1>
             <div className="text-sm text-gray-500">{userIngredients.length} items</div>
           </div>
         </header>
@@ -192,7 +216,9 @@ export default function Home() {
               {/* Spirits Column */}
               <Card className="h-fit">
                 <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-center">Spirits</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-center">
+                    Spirits {getCountByType("Spirits") > 0 && `(${getCountByType("Spirits")})`}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {ingredientsByType.Spirits && Object.entries(ingredientsByType.Spirits).map(([subType, ingredients]) => (
@@ -202,7 +228,9 @@ export default function Home() {
                         onClick={() => toggleSubType(subType)}
                         className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
                       >
-                        <span className="font-medium">{subType}</span>
+                        <span className="font-medium">
+                          {subType} {getCountBySubType("Spirits", subType) > 0 && `(${getCountBySubType("Spirits", subType)})`}
+                        </span>
                         {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </Button>
                       
@@ -237,7 +265,9 @@ export default function Home() {
               {/* Liqueurs Column */}
               <Card className="h-fit">
                 <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-center">Liqueurs</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-center">
+                    Liqueurs {getCountByType("Liqueurs") > 0 && `(${getCountByType("Liqueurs")})`}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {ingredientsByType.Liqueurs && Object.entries(ingredientsByType.Liqueurs).map(([subType, ingredients]) => (
@@ -247,7 +277,9 @@ export default function Home() {
                         onClick={() => toggleSubType(subType)}
                         className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
                       >
-                        <span className="font-medium">{subType}</span>
+                        <span className="font-medium">
+                          {subType} {getCountBySubType("Liqueurs", subType) > 0 && `(${getCountBySubType("Liqueurs", subType)})`}
+                        </span>
                         {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </Button>
                       
@@ -282,7 +314,9 @@ export default function Home() {
               {/* Bar Pantry Column */}
               <Card className="h-fit">
                 <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-center">Bar Pantry</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-center">
+                    Bar Pantry {getCountByType("Bar Pantry") > 0 && `(${getCountByType("Bar Pantry")})`}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {ingredientsByType["Bar Pantry"] && Object.entries(ingredientsByType["Bar Pantry"]).map(([subType, ingredients]) => (
@@ -292,7 +326,9 @@ export default function Home() {
                         onClick={() => toggleSubType(subType)}
                         className="w-full justify-between p-3 h-auto text-left hover:bg-light-gray"
                       >
-                        <span className="font-medium">{subType}</span>
+                        <span className="font-medium">
+                          {subType} {getCountBySubType("Bar Pantry", subType) > 0 && `(${getCountBySubType("Bar Pantry", subType)})`}
+                        </span>
                         {expandedSubTypes[subType] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </Button>
                       
