@@ -32,14 +32,23 @@ Return your response as JSON with this exact structure:
   "almostThere": []
 }`;
 
-  const userPrompt = `Using the list of ingredients provided please give me lists of cocktails possible and split them into 3 categories:
+  const userPrompt = `Using the list of ingredients provided, analyze ALL possible cocktails and split them into 3 categories. Consider classic cocktails, modern favorites, and popular drinks. Include cocktails like Espresso Martini, Negroni, Old Fashioned, Margarita, Moscow Mule, Manhattan, Whiskey Sour, Cosmopolitan, Mojito, Daiquiri, etc. when ingredients allow.
 
 Three clear buckets:
 1. Ready to Pour – 100% match (all ingredients in inventory).
-2. Twist It – substitutions allowed (e.g., swap bourbon for rye).
-3. Almost There – missing 1–2 ingredients.
+2. Twist It – substitutions allowed (e.g., swap bourbon for rye, use different citrus).
+3. Almost There – missing 1–2 ingredients (specify what's missing).
 
 Available ingredients: ${ingredients.join(", ")}
+
+Be comprehensive in your analysis. Consider:
+- Classic cocktails from the IBA list
+- Modern popular cocktails (like Espresso Martini if vodka + coffee liqueur available)
+- Regional favorites
+- Simple two-ingredient cocktails
+- More complex cocktails with multiple ingredients
+
+For "Almost There" category, specify exactly which ingredients are missing. Aim for at least 8-12 total cocktails across all categories when possible.
 
 Please return only valid JSON matching the schema described in the system message.`;
 
