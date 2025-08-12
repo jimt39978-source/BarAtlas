@@ -6,6 +6,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Initialize vision cache for ingredient detection
+app.locals.allowedIngredients = []; // vision.ts will fill on first call
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
