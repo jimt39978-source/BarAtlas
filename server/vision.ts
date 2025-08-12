@@ -69,7 +69,7 @@ Notes:
         { role: "user", content: [{ type: "text", text: userText }] }
       ];
 
-      files.slice(0, 2).forEach((f, idx) => {
+      files.slice(0, 2).forEach((f: any, idx: number) => {
         const b64 = f.buffer.toString("base64");
         messages[1].content.push({
           type: "image_url",
@@ -90,9 +90,21 @@ Notes:
 
       // Sanity: keep names in allowed list
       const allowedSet = new Set(allowed);
-      json.detected = (json.detected || []).filter((d: any) => allowedSet.has(d.name));
+      const originalDetected = json.detected || [];
+      json.detected = originalDetected.filter((d: any) => allowedSet.has(d.name));
       json.uncertain = json.uncertain || [];
       json.unrecognized_labels = json.unrecognized_labels || [];
+
+      // Log detection results for debugging
+      console.log(`🔍 Vision Analysis Results:`);
+      console.log(`  ✅ Detected (${json.detected.length}):`, json.detected.map((d: any) => `${d.name} (${Math.round(d.confidence * 100)}%)`));
+      console.log(`  ❓ Uncertain (${json.uncertain.length}):`, json.uncertain.map((u: any) => u.label_text));
+      console.log(`  ❌ Unrecognized (${json.unrecognized_labels.length}):`, json.unrecognized_labels);
+      
+      const lowConfidenceItems = json.detected.filter((d: any) => d.confidence < 0.5);
+      if (lowConfidenceItems.length > 0) {
+        console.log(`  ⚠️  Low confidence items (<50%):`, lowConfidenceItems.map((d: any) => `${d.name} (${Math.round(d.confidence * 100)}%)`));
+      }
 
       return res.json(json);
     } catch (e: any) {
