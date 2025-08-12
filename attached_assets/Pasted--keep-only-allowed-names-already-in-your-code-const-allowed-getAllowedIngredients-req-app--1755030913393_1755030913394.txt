@@ -1,0 +1,69 @@
+// keep only allowed names (already in your code)
+const allowed = getAllowedIngredients(req.app);
+const allowedSet = new Set(allowed);
+json.detected = (json.detected || []).filter((d: any) => allowedSet.has(d.name));
+json.uncertain = json.uncertain || [];
+json.unrecognized_labels = json.unrecognized_labels || [];
+
+// ---- NEW: Disambiguate "uncertain" items using text-only call ----
+let resolvedFromUncertain: { name: string; confidence: number; brand_hint?: string }[] = [];
+if (json.uncertain.length) {
+  try {
+    const disambig = await openaiDisambiguateUncertain(
+      allowed,
+      json.uncertain.map((u: any) => ({
+        label_text: u.label_text,
+        candidates: (u.candidates || []).map((c: any) => ({ name: c.name, confidence: c.confidence ?? 0 }))
+      }))
+    );
+    // any "chosen" we accept as a detected item with conservative confidence 0.8 (or the candidate's max if present)
+    for (const r of disambig.resolved || []) {
+      const bestCand = (json.uncertain.find((u: any) => u.label_text === r.label_text)?.candidates || [])
+        .find((c: any) => c.name === r.chosen);
+      const conf = bestCand?.confidence ?? 0.8;
+      resolvedFromUncertain.push({ name: r.chosen, confidence: conf });
+    }
+  } catch (e) {
+    console.warn("Uncertain disambiguation failed:", e);
+  }
+}
+
+// ---- NEW: Classify unknown labels into allowed names ----
+let additions: { name: string; confidence: number; note?: string }[] = [];
+if (json.unrecognized_labels.length) {
+  try {
+    const classified = await openaiClassifyUnknowns(allowed, json.unrecognized_labels);
+    for (const a of classified.additions || []) {
+      if (allowedSet.has(a.mapped_to)) {
+        additions.push({ name: a.mapped_to, confidence: a.confidence ?? 0.7, note: a.note });
+      }
+    }
+  } catch (e) {
+    console.warn("Unknown classification failed:", e);
+  }
+}
+
+// Merge everything for the client review UI
+const mergedDetected = [
+  ...json.detected,
+  ...resolvedFromUncertain.map(d => ({ name: d.name, confidence: d.confidence })),
+  ...additions.map(a => ({ name: a.name, confidence: a.confidence, brand_hint: a.note }))
+];
+
+// Optional: dedupe by name, keep max confidence
+const dedup = new Map<string, any>();
+for (const item of mergedDetected) {
+  const prev = dedup.get(item.name);
+  if (!prev || (item.confidence ?? 0) > (prev.confidence ?? 0)) dedup.set(item.name, item);
+}
+
+// Rebuild final payload
+const finalDetected = Array.from(dedup.values());
+
+// Auto-select threshold comes from config
+return res.json({
+  detected: finalDetected,
+  uncertain: [], // we attempted to resolve these
+  unrecognized_labels: json.unrecognized_labels, // keep for transparency
+  autoSelectThreshold: VISION_AUTO_SELECT_CONFIDENCE
+});

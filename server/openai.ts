@@ -166,3 +166,96 @@ Guidance (examples, optional to use):
   // Temporary: bypass schema validation to debug
   return parsed as TwistResp;
 }
+
+/**
+ * 1) Disambiguate "uncertain" items from vision into canonical items in our allowed list.
+ *    Input: candidates of form { label_text, candidates[{name,confidence}] }
+ *    Output: { resolved: [{label_text, chosen, rationale}], rejects: [...] }
+ */
+export async function openaiDisambiguateUncertain(
+  allowedNames: string[],
+  uncertain: Array<{ label_text: string; candidates: { name: string; confidence: number }[] }>
+) {
+  if (!uncertain.length) return { resolved: [], rejects: [] };
+
+  const system = `You map ambiguous bar label hints to a SINGLE canonical ingredient from an allowed list. 
+Return ONLY JSON. If a confident choice isn't possible, return {} for that item. Do not invent names.`;
+
+  const user = `
+Allowed ingredient names (pick ONE per item, if possible):
+[${allowedNames.map(n => JSON.stringify(n)).join(", ")}]
+
+Items to resolve:
+${JSON.stringify(uncertain, null, 2)}
+
+Return JSON ONLY:
+{
+  "resolved": [
+    { "label_text": "String", "chosen": "Allowed Name", "rationale": "Short reason" }
+  ],
+  "rejects": [
+    { "label_text": "String", "reason": "why no confident match" }
+  ]
+}
+`;
+
+  const r = await openai.chat.completions.create({
+    model: "gpt-4o",
+    response_format: { type: "json_object" },
+    temperature: 0.0,
+    max_tokens: 600,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user }
+    ]
+  });
+
+  return JSON.parse(r.choices[0].message.content || `{"resolved":[],"rejects":[]}`);
+}
+
+/**
+ * 2) Classify unknown brand strings into our catalog:
+ *    a) Prefer exact allowed item if it exists (e.g., "Cocchi Americano").
+ *    b) Else choose best-fit canonical type (e.g., "Japanese Whisky", "Sweet Vermouth (Rosso)").
+ *    c) Special case: wine — if varietal unknown, return "Red Wine" or "White Wine".
+ */
+export async function openaiClassifyUnknowns(
+  allowedNames: string[],
+  unknownLabels: string[]
+) {
+  if (!unknownLabels.length) return { additions: [] };
+
+  const system = `Classify unknown bar labels into a canonical cocktail ingredient from an allowed list.
+Return ONLY JSON. Prefer an exact allowed item if you can confidently map brand->canonical.
+If no exact allowed item exists, choose the closest sensible allowed category.
+If label suggests wine but varietal is unclear, return "Red Wine" or "White Wine".
+Do not invent items outside the allowed list.`;
+
+  const user = `
+Allowed ingredient names (choose ONLY from these):
+[${allowedNames.map(n => JSON.stringify(n)).join(", ")}]
+
+Unknown labels to classify:
+${JSON.stringify(unknownLabels, null, 2)}
+
+Return JSON ONLY:
+{
+  "additions": [
+    { "label": "String", "mapped_to": "Allowed Name", "confidence": 0.0, "note": "Short reason" }
+  ]
+}
+`;
+
+  const r = await openai.chat.completions.create({
+    model: "gpt-4o",
+    response_format: { type: "json_object" },
+    temperature: 0.0,
+    max_tokens: 800,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user }
+    ]
+  });
+
+  return JSON.parse(r.choices[0].message.content || `{"additions":[]}`);
+}
