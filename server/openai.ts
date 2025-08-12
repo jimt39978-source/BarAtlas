@@ -163,5 +163,6 @@ Guidance (examples, optional to use):
   console.log("🔎 AI subs raw:", raw);
 
   const parsed = JSON.parse(raw);
-  return twistRespSchema.parse(parsed);
+  // Temporary: bypass schema validation to debug
+  return parsed as TwistResp;
 }

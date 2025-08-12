@@ -107,14 +107,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // 3) Ask AI for substitutions for the missing items only
       const needs = candidates.map(c => ({ name: c.recipe.name, missing: c.missing }));
+      console.log("📝 Twist candidates:", candidates.length, "recipes");
       let twists: any[] = [];
-      try {
-        const ai = await openaiProposeSubs(Array.from(inventory), needs);
-        // 4) Verify subs server-side and build twist cards
-        twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.6);
-        console.log(`🎭 Generated ${twists.length} validated twists`);
-      } catch (e) {
-        console.warn("AI substitutions failed; continuing with exact only:", e);
+      
+      if (candidates.length > 0) {
+        try {
+          console.log("🤖 Calling AI for substitutions...");
+          const inventoryArray = Array.from(inventory);
+          console.log("📦 Passing inventory to AI:", inventoryArray);
+          const ai = await openaiProposeSubs(inventoryArray, needs);
+          // 4) Verify subs server-side and build twist cards
+          twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.6);
+          console.log(`🎭 Generated ${twists.length} validated twists`);
+        } catch (e) {
+          console.warn("AI substitutions failed; continuing with exact only:", e);
+        }
       }
 
       // 5) Return both categories
