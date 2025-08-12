@@ -7,6 +7,7 @@ import { recipeLibrary } from "./recipeLibrary";
 import { z } from "zod";
 import { loadRecipes, exactMatches, twistCandidates, applyTwists } from "./recipeLibrary";
 import { openaiProposeSubs } from "./openai";
+import { parseBarHandler } from "./vision";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ingredients
@@ -71,6 +72,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to update bar inventory" });
     }
   });
+
+  // Parse bar photos to detect ingredients
+  app.post("/api/vision/parse-bar", ...parseBarHandler);
 
   // Generate cocktails based on bar inventory
   app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
