@@ -13,6 +13,7 @@ type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<View>("landing");
+  const [cameFromScan, setCameFromScan] = useState(false);
   const [sessionId] = useState(() => {
     let id = localStorage.getItem("sessionId");
     if (!id) {
@@ -193,7 +194,10 @@ export default function Home() {
                 </div>
                 <div className="mt-4">
                   <Button 
-                    onClick={() => setCurrentView("ingredients")}
+                    onClick={() => {
+                      setCameFromScan(false);
+                      setCurrentView("ingredients");
+                    }}
                     className="w-full bg-ios-blue hover:bg-blue-600 text-white"
                   >
                     Stock My Bar
@@ -202,7 +206,10 @@ export default function Home() {
               </Card>
               
               {/* Scan Bar Card */}
-              <ScanBarCard />
+              <ScanBarCard onScanComplete={() => {
+                setCameFromScan(true);
+                setCurrentView("ingredients");
+              }} />
             </div>
 
             {/* Subtle hint */}
@@ -243,7 +250,10 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
             <Button
               variant="ghost"
-              onClick={() => setCurrentView("landing")}
+              onClick={() => {
+                setCameFromScan(false);
+                setCurrentView("landing");
+              }}
               className="text-ios-blue font-medium p-0 h-auto hover:bg-transparent"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
@@ -253,6 +263,17 @@ export default function Home() {
             <div className="text-sm text-gray-500">{userIngredients.length} items</div>
           </div>
         </header>
+
+        {/* Scan completion message */}
+        {cameFromScan && (
+          <div className="bg-green-50 border border-green-200 rounded-lg p-4 mx-6 mt-4">
+            <div className="max-w-6xl mx-auto">
+              <p className="text-green-800 text-sm">
+                ✅ Your bar has been updated with scanned items! Please review and add any missing ingredients below.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Three Column Layout */}
         <main className="flex-1 px-6 py-6">

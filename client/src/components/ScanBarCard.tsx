@@ -3,7 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScanDialog } from "@/components/ScanDialog";
 
-export function ScanBarCard() {
+type Props = {
+  onScanComplete?: () => void;
+};
+
+export function ScanBarCard({ onScanComplete }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -18,7 +22,7 @@ export function ScanBarCard() {
           <Button onClick={() => setOpen(true)}>Scan</Button>
         </div>
       </Card>
-      <ScanDialog open={open} onOpenChange={setOpen} />
+      <ScanDialog open={open} onOpenChange={setOpen} onScanComplete={onScanComplete} />
     </>
   );
 }

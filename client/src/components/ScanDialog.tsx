@@ -4,9 +4,13 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { visionResponseZ, type VisionResponse } from "@shared/schema";
 
-type Props = { open: boolean; onOpenChange: (v: boolean) => void };
+type Props = { 
+  open: boolean; 
+  onOpenChange: (v: boolean) => void;
+  onScanComplete?: () => void;
+};
 
-export function ScanDialog({ open, onOpenChange }: Props) {
+export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
   const [files, setFiles] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<VisionResponse | null>(null);
@@ -64,8 +68,8 @@ export function ScanDialog({ open, onOpenChange }: Props) {
     if (resp.ok) {
       toast({ title: "Bar updated", description: `Added ${chosen.length} items` });
       onOpenChange(false);
-      // Trigger a page refresh or emit an event to update the inventory
-      window.location.reload();
+      // Notify parent to navigate to bar inventory
+      onScanComplete?.();
     } else {
       toast({ title: "Could not update bar", variant: "destructive" });
     }
