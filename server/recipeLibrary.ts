@@ -160,24 +160,63 @@ export function applyTwists(
   const byName = new Map(candidates.map(c => [c.recipe.name, c]));
   const out: ReturnType<typeof toUICocktail>[] = [];
 
+  console.log("🔍 Applying twists - candidates:", candidates.length);
+  console.log("🔍 Applying twists - AI responses:", ai.twists?.length || 0);
+
   for (const t of ai.twists ?? []) {
+    console.log(`🔍 Processing twist: ${t.name}, substitutions: ${t.substitutions?.length || 0}`);
+    
     const c = byName.get(t.name);
-    if (!c) continue;
-    if ((t.substitutions?.length || 0) !== c.missing.length) continue; // must fully cover
+    if (!c) {
+      console.log(`❌ No candidate found for ${t.name}`);
+      continue;
+    }
+    
+    console.log(`✓ Found candidate for ${t.name}, missing: [${c.missing.join(', ')}]`);
+    
+    // Skip if no substitutions provided for recipes that need them
+    if (c.missing.length > 0 && (!t.substitutions || t.substitutions.length === 0)) {
+      console.log(`❌ No substitutions provided for ${t.name} (needs ${c.missing.length})`);
+      continue;
+    }
+    
+    if ((t.substitutions?.length || 0) !== c.missing.length) {
+      console.log(`❌ Substitution count mismatch for ${t.name}: got ${t.substitutions?.length || 0}, need ${c.missing.length}`);
+      continue; // must fully cover
+    }
 
     let ok = true;
     const notes: string[] = [];
     for (const s of t.substitutions) {
-      if (!c.missing.includes(s.for)) { ok = false; break; }
-      if (!inventory.has(s.using)) { ok = false; break; }
-      if (typeof s.confidence !== "number" || s.confidence < minConfidence) { ok = false; break; }
+      console.log(`🔍 Checking substitution: ${s.for} → ${s.using} (${s.confidence})`);
+      
+      if (!c.missing.includes(s.for)) { 
+        console.log(`❌ ${s.for} not in missing list: [${c.missing.join(', ')}]`);
+        ok = false; 
+        break; 
+      }
+      if (!inventory.has(s.using)) { 
+        console.log(`❌ ${s.using} not in inventory`);
+        ok = false; 
+        break; 
+      }
+      if (typeof s.confidence !== "number" || s.confidence < minConfidence) { 
+        console.log(`❌ Confidence too low: ${s.confidence} < ${minConfidence}`);
+        ok = false; 
+        break; 
+      }
       notes.push(`${s.for} → ${s.using} (${s.confidence})${s.note ? ` – ${s.note}` : ""}`);
     }
-    if (!ok) continue;
+    if (!ok) {
+      console.log(`❌ Validation failed for ${t.name}`);
+      continue;
+    }
 
+    console.log(`✅ Adding twist: ${t.name}`);
     out.push(toUICocktail(c.recipe, "twist", notes.join("; ")));
   }
 
+  console.log(`🎯 Final result: ${out.length} validated twists`);
   // sort nicely
   out.sort((a, b) => a.name.localeCompare(b.name));
   return out;

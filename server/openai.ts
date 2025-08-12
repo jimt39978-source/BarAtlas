@@ -155,7 +155,7 @@ Guidance (examples, optional to use):
       { role: "system", content: system },
       { role: "user", content: user }
     ],
-    max_tokens: 800
+    max_tokens: 1200
   });
 
   const raw = resp.choices[0].message.content ?? "{}";

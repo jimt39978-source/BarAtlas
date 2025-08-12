@@ -117,7 +117,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log("📦 Passing inventory to AI:", inventoryArray);
           const ai = await openaiProposeSubs(inventoryArray, needs);
           // 4) Verify subs server-side and build twist cards
-          twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.6);
+          twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.5);
           console.log(`🎭 Generated ${twists.length} validated twists`);
         } catch (e) {
           console.warn("AI substitutions failed; continuing with exact only:", e);
