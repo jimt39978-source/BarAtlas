@@ -73,3 +73,20 @@ export type RecipeIngredient = z.infer<typeof recipeIngredientSchema>;
 export type Recipe = z.infer<typeof recipeSchema>;
 export type Cocktail = z.infer<typeof cocktailSchema>;
 export type CocktailCategories = z.infer<typeof cocktailCategoriesSchema>;
+
+// Substitution validation schemas
+export const substitutionZ = z.object({
+  for: z.string(),
+  using: z.string(),
+  confidence: z.number().min(0).max(1),
+  note: z.string().optional()
+});
+
+export const twistRespSchema = z.object({
+  twists: z.array(z.object({
+    name: z.string(),
+    substitutions: z.array(substitutionZ)
+  }))
+});
+
+export type TwistResp = z.infer<typeof twistRespSchema>;
