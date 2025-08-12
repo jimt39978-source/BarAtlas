@@ -1,0 +1,24 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ScanDialog } from "@/components/ScanDialog";
+
+export function ScanBarCard() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Card className="p-4 flex flex-col justify-between">
+        <div>
+          <h3 className="text-lg font-semibold">Scan my bar (beta)</h3>
+          <p className="text-sm text-muted-foreground mt-1">
+            Take <b>2 photos</b> from slightly different angles in good light. We'll detect bottles and pre-fill your bar.
+          </p>
+        </div>
+        <div className="mt-4">
+          <Button onClick={() => setOpen(true)}>Scan</Button>
+        </div>
+      </Card>
+      <ScanDialog open={open} onOpenChange={setOpen} />
+    </>
+  );
+}

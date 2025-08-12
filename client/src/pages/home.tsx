@@ -6,13 +6,21 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronDown, ChevronUp } from "lucide-react";
 import type { Ingredient, CocktailCategories } from "@shared/schema";
+import { ScanBarCard } from "@/components/ScanBarCard";
 
 type View = "landing" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
 type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<View>("landing");
-  const [sessionId] = useState(() => Math.random().toString(36).substring(7));
+  const [sessionId] = useState(() => {
+    let id = localStorage.getItem("sessionId");
+    if (!id) {
+      id = Math.random().toString(36).substring(7);
+      localStorage.setItem("sessionId", id);
+    }
+    return id;
+  });
   const [selectedType, setSelectedType] = useState<string>("");
   const [selectedSubType, setSelectedSubType] = useState<string>("");
   const [expandedSubTypes, setExpandedSubTypes] = useState<Record<string, boolean>>({});
@@ -173,13 +181,18 @@ export default function Home() {
               <p className="text-lg text-gray-600">Craft perfect cocktails with what you have</p>
             </div>
 
-            {/* Action Button */}
+            {/* Action Options */}
             <div className="space-y-4">
+              {/* Scan Bar Card (Beta) */}
+              <ScanBarCard />
+              
+              {/* Manual Stock Button */}
               <Button 
                 onClick={() => setCurrentView("ingredients")}
-                className="w-full bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
+                variant="outline"
+                className="w-full border-ios-blue text-ios-blue hover:bg-ios-blue hover:text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
               >
-                Stock My Bar
+                Stock My Bar Manually
               </Button>
             </div>
 
