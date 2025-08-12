@@ -6,7 +6,9 @@ import path from "path";
 import fs from "fs";
 
 import multer from "multer";
-const upload = multer({ limits: { fileSize: 8 * 1024 * 1024 } }); // 8MB/photo
+import { VISION_AUTO_SELECT_CONFIDENCE, VISION_MAX_FILES, VISION_MAX_FILE_SIZE } from "./config";
+
+const upload = multer({ limits: { fileSize: VISION_MAX_FILE_SIZE } });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 // Load and cache allowed names from your CSV once
@@ -28,7 +30,7 @@ function getAllowedIngredients(app: any): string[] {
 }
 
 export const parseBarHandler = [
-  upload.array("files", 2), // ask for 2 photos, allow up to 2
+  upload.array("files", VISION_MAX_FILES),
   async (req: Request, res: Response) => {
     try {
       const files = (req as any).files || [];

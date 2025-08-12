@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -15,7 +15,16 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<VisionResponse | null>(null);
   const [selected, setSelected] = useState<Record<string, boolean>>({});
+  const [autoSelectThreshold, setAutoSelectThreshold] = useState(0.9);
   const { toast } = useToast();
+
+  // Fetch vision configuration on component mount
+  useEffect(() => {
+    fetch("/api/vision/config")
+      .then(r => r.json())
+      .then(config => setAutoSelectThreshold(config.autoSelectConfidence))
+      .catch(() => {}); // Keep default 0.9 on error
+  }, []);
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picks = Array.from(e.target.files || []).slice(0, 2);
@@ -38,9 +47,9 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
       const parsed = visionResponseZ.parse(j);
       setResult(parsed);
 
-      // Precheck >90% confidence
+      // Precheck items above threshold
       const pre: Record<string, boolean> = {};
-      parsed.detected.forEach(d => { if (d.confidence >= 0.9) pre[d.name] = true; });
+      parsed.detected.forEach(d => { if (d.confidence >= autoSelectThreshold) pre[d.name] = true; });
       setSelected(pre);
     } catch (e: any) {
       toast({ title: "Scan failed", description: e?.message || "Try again or use manual setup", variant: "destructive" });

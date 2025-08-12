@@ -8,6 +8,7 @@ import { z } from "zod";
 import { loadRecipes, exactMatches, twistCandidates, applyTwists } from "./recipeLibrary";
 import { openaiProposeSubs } from "./openai";
 import { parseBarHandler } from "./vision";
+import { VISION_AUTO_SELECT_CONFIDENCE } from "./config";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ingredients
@@ -71,6 +72,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ message: "Failed to update bar inventory" });
     }
+  });
+
+  // Get vision configuration
+  app.get("/api/vision/config", (req, res) => {
+    res.json({ autoSelectConfidence: VISION_AUTO_SELECT_CONFIDENCE });
   });
 
   // Parse bar photos to detect ingredients
