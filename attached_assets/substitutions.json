@@ -1,0 +1,21 @@
+{
+  "Espresso": [{"ingredient":"Cold Brew Coffee","confidence":0.8,"note":"Similar flavor; less crema"}],
+  "Cocchi Americano": [{"ingredient":"Lillet Blanc","confidence":0.8,"note":"Similar quinquina"}],
+  "Lillet Blanc": [{"ingredient":"Cocchi Americano","confidence":0.8,"note":"Similar quinquina"}],
+  "Triple Sec": [
+    {"ingredient":"Cointreau","confidence":0.9,"note":"Richer orange"},
+    {"ingredient":"Grand Marnier","confidence":0.8,"note":"Cognac-based orange"}
+  ],
+  "Cointreau": [
+    {"ingredient":"Triple Sec","confidence":0.85,"note":"Drier orange liqueur"},
+    {"ingredient":"Grand Marnier","confidence":0.8,"note":"Cognac-based orange"}
+  ],
+  "Dry Vermouth": [{"ingredient":"Bianco Vermouth","confidence":0.7,"note":"Softer, sweeter style"}],
+  "Sweet Vermouth (Rosso)": [{"ingredient":"Punt e Mes","confidence":0.85,"note":"More bitter style"}],
+  "Club Soda": [{"ingredient":"Sparkling Water","confidence":1.0,"note":"Functionally identical"}],
+  "Sparkling Water": [{"ingredient":"Club Soda","confidence":1.0,"note":"Functionally identical"}],
+  "Campari": [{"ingredient":"Aperol","confidence":0.5,"note":"Less bitter, sweeter"}],
+  "Aperol": [{"ingredient":"Campari","confidence":0.5,"note":"More bitter, stronger"}],
+  "Bourbon": [{"ingredient":"Rye Whiskey","confidence":0.8,"note":"Spicier"}],
+  "Rye Whiskey": [{"ingredient":"Bourbon","confidence":0.8,"note":"Sweeter"}]
+}
