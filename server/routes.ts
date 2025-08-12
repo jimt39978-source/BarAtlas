@@ -5,6 +5,8 @@ import { insertIngredientSchema, type CocktailCategories } from "@shared/schema"
 import { generateTwists } from "./openai";
 import { recipeLibrary } from "./recipeLibrary";
 import { z } from "zod";
+import { loadRecipes, exactMatches, twistCandidates, applyTwists } from "./recipeLibrary";
+import { openaiProposeSubs } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ingredients
@@ -74,24 +76,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
     try {
       const { sessionId } = req.params;
-      const inventory = await storage.getBarInventory(sessionId);
+      const session = await storage.getBarInventory(sessionId);
       
-      if (!inventory || inventory.ingredients.length === 0) {
+      if (!session || session.ingredients.length === 0) {
         return res.status(400).json({ message: "No ingredients found in bar inventory" });
       }
 
       console.log("🔍 Starting cocktail generation...");
       
-      // 1. Find exact matches from recipe library
-      const exactMatches = recipeLibrary.findExactMatches(inventory.ingredients);
-      console.log(`📖 Found ${exactMatches.length} exact matches`);
+      // Build a Set of inventory names (from your selected items)
+      const inventoryNames = session.ingredients.map((i: any) => i.name);
+      const inventory = new Set<string>(inventoryNames);
 
-      // 2. Generate creative twists with AI
-      const twists = await generateTwists(inventory.ingredients, exactMatches);
-      console.log(`🎭 Generated ${twists.length} twists`);
+      // 1) Exact matches (deterministic)
+      const recipes = loadRecipes();
+      const ready = exactMatches(recipes, inventory);
+      console.log(`📖 Found ${ready.length} exact matches`);
 
+      // 2) Candidates that are 1–2 short
+      const candidates = twistCandidates(recipes, inventory);
+
+      // If no candidates, return early
+      if (!candidates.length) {
+        const result: CocktailCategories = {
+          exactMatches: ready,
+          twists: []
+        };
+        return res.json(result);
+      }
+
+      // 3) Ask AI for substitutions for the missing items only
+      const needs = candidates.map(c => ({ name: c.recipe.name, missing: c.missing }));
+      let twists: any[] = [];
+      try {
+        const ai = await openaiProposeSubs(inventoryNames, needs);
+        // 4) Verify subs server-side and build twist cards
+        twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.6);
+        console.log(`🎭 Generated ${twists.length} validated twists`);
+      } catch (e) {
+        console.warn("AI substitutions failed; continuing with exact only:", e);
+      }
+
+      // 5) Return both categories
       const result: CocktailCategories = {
-        exactMatches,
+        exactMatches: ready,
         twists
       };
 
