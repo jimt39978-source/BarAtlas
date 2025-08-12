@@ -1,0 +1,64 @@
+import OpenAI from "openai";
+import { twistRespSchema, type TwistResp } from "../shared/schema";
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
+
+export async function openaiProposeSubs(
+  inventoryNames: string[],
+  needs: { name: string; missing: string[] }[]
+): Promise<TwistResp> {
+  const system = `
+You are a precise, friendly cocktail expert. Respond with ONLY valid JSON.
+You will be given a user inventory (exact names) and cocktails that are 1–2 required items short (garnishes omitted).
+Propose sensible substitutions so each missing item is covered by exactly one inventory item.
+Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
+No prose outside JSON.`.trim();
+
+  const user = `
+Inventory (exact names): [${inventoryNames.join(", ")}]
+
+Recipes needing subs:
+${JSON.stringify(needs, null, 2)}
+
+Return JSON ONLY in this shape:
+{
+  "twists": [
+    {
+      "name": "String",
+      "substitutions": [
+        { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.0, "note":"why it works" }
+      ]
+    }
+  ]
+}
+
+Guidance (examples, optional to use):
+- Espresso ↔ Cold Brew Coffee (0.8)
+- Cocchi Americano ↔ Lillet Blanc (0.8)
+- Triple Sec ↔ Cointreau ↔ Grand Marnier (0.8)
+- Dry Vermouth ↔ Bianco Vermouth (0.7)
+- Club Soda ↔ Sparkling Water (1.0)
+- Campari ↔ Aperol (0.5; sweeter/less bitter)
+- Bourbon ↔ Rye (0.8)
+`.trim();
+
+  const resp = await openai.chat.completions.create({
+    model: "gpt-4o",
+    response_format: { type: "json_object" },
+    temperature: 0.2,
+    // @ts-ignore seed may be ignored on older SDKs
+    seed: 7,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user }
+    ],
+    max_tokens: 800
+  });
+
+  const raw = resp.choices[0].message.content ?? "{}";
+  // Log for debugging:
+  console.log("🔎 AI subs raw:", raw);
+
+  const parsed = JSON.parse(raw);
+  return twistRespSchema.parse(parsed);
+}
