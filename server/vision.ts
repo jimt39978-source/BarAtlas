@@ -1,10 +1,11 @@
 // server/vision.ts
 import type { Request, Response } from "express";
 import OpenAI from "openai";
+import type { VisionResponse } from "@shared/schema";
 import path from "path";
 import fs from "fs";
 
-const multer = require("multer");
+import multer from "multer";
 const upload = multer({ limits: { fileSize: 8 * 1024 * 1024 } }); // 8MB/photo
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 

@@ -90,3 +90,28 @@ export const twistRespSchema = z.object({
 });
 
 export type TwistResp = z.infer<typeof twistRespSchema>;
+
+// Vision detection schemas
+export const detectedItemZ = z.object({
+  name: z.string(),
+  confidence: z.number().min(0).max(1),
+  brand_hint: z.string().optional(),
+  source_image: z.number().int().min(0).max(1).optional()
+});
+
+export const uncertainItemZ = z.object({
+  label_text: z.string(),
+  candidates: z.array(z.object({
+    name: z.string(),
+    confidence: z.number().min(0).max(1)
+  })),
+  source_image: z.number().int().min(0).max(1).optional()
+});
+
+export const visionResponseZ = z.object({
+  detected: z.array(detectedItemZ),
+  uncertain: z.array(uncertainItemZ),
+  unrecognized_labels: z.array(z.string())
+});
+
+export type VisionResponse = z.infer<typeof visionResponseZ>;
