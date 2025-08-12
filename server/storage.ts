@@ -17,6 +17,21 @@ export interface IStorage {
 export class MemStorage implements IStorage {
   private ingredients: Map<string, Ingredient>;
   private barInventories: Map<string, BarInventory>;
+  
+  // Default pantry items that every session starts with
+  private readonly defaultPantryItems = [
+    "Club Soda",
+    "Tonic Water", 
+    "Cola",
+    "Orange Juice",
+    "Simple Syrup",
+    "Honey Syrup",
+    "Agave Syrup",
+    "White Sugar",
+    "Sea Salt",
+    "Ice Cubes",
+    "Cold Brew Coffee"
+  ];
 
   constructor() {
     this.ingredients = new Map();
@@ -89,7 +104,19 @@ export class MemStorage implements IStorage {
   }
 
   async getBarInventory(sessionId: string): Promise<BarInventory | undefined> {
-    return this.barInventories.get(sessionId);
+    const existing = this.barInventories.get(sessionId);
+    if (existing) {
+      return existing;
+    }
+    
+    // Return a new session with default pantry items pre-selected
+    const newInventory: BarInventory = {
+      id: randomUUID(),
+      sessionId,
+      ingredients: [...this.defaultPantryItems],
+    };
+    this.barInventories.set(sessionId, newInventory);
+    return newInventory;
   }
 
   async updateBarInventory(sessionId: string, ingredients: string[]): Promise<BarInventory> {
