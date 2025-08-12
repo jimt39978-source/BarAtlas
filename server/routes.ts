@@ -84,9 +84,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log("🔍 Starting cocktail generation...");
       
-      // Build a Set of inventory names (from your selected items)
-      const inventoryNames = session.ingredients.map((i: any) => i.name);
-      const inventory = new Set<string>(inventoryNames);
+      // Build a Set of inventory names (from your selected items)  
+      // The current storage returns ingredients as string array
+      const inventory = new Set<string>(session.ingredients);
 
       // 1) Exact matches (deterministic)
       const recipes = loadRecipes();
@@ -109,7 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const needs = candidates.map(c => ({ name: c.recipe.name, missing: c.missing }));
       let twists: any[] = [];
       try {
-        const ai = await openaiProposeSubs(inventoryNames, needs);
+        const ai = await openaiProposeSubs(Array.from(inventory), needs);
         // 4) Verify subs server-side and build twist cards
         twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.6);
         console.log(`🎭 Generated ${twists.length} validated twists`);
