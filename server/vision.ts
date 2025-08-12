@@ -7,6 +7,7 @@ import fs from "fs";
 
 import multer from "multer";
 import { VISION_AUTO_SELECT_CONFIDENCE, VISION_MAX_FILES, VISION_MAX_FILE_SIZE } from "./config";
+import { openaiDisambiguateUncertain, openaiClassifyUnknowns } from "./openai";
 
 const upload = multer({ limits: { fileSize: VISION_MAX_FILE_SIZE } });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
@@ -90,25 +91,91 @@ Notes:
       const raw = resp.choices[0].message.content || "{}";
       const json = JSON.parse(raw);
 
-      // Sanity: keep names in allowed list
+      // keep only allowed names (already in your code)
       const allowedSet = new Set(allowed);
-      const originalDetected = json.detected || [];
-      json.detected = originalDetected.filter((d: any) => allowedSet.has(d.name));
+      json.detected = (json.detected || []).filter((d: any) => allowedSet.has(d.name));
       json.uncertain = json.uncertain || [];
       json.unrecognized_labels = json.unrecognized_labels || [];
 
-      // Log detection results for debugging
-      console.log(`🔍 Vision Analysis Results:`);
+      // Log initial detection results for debugging
+      console.log(`🔍 Initial Vision Analysis Results:`);
       console.log(`  ✅ Detected (${json.detected.length}):`, json.detected.map((d: any) => `${d.name} (${Math.round(d.confidence * 100)}%)`));
       console.log(`  ❓ Uncertain (${json.uncertain.length}):`, json.uncertain.map((u: any) => u.label_text));
       console.log(`  ❌ Unrecognized (${json.unrecognized_labels.length}):`, json.unrecognized_labels);
-      
-      const lowConfidenceItems = json.detected.filter((d: any) => d.confidence < 0.5);
-      if (lowConfidenceItems.length > 0) {
-        console.log(`  ⚠️  Low confidence items (<50%):`, lowConfidenceItems.map((d: any) => `${d.name} (${Math.round(d.confidence * 100)}%)`));
+
+      // ---- NEW: Disambiguate "uncertain" items using text-only call ----
+      let resolvedFromUncertain: { name: string; confidence: number; brand_hint?: string }[] = [];
+      if (json.uncertain.length) {
+        try {
+          console.log(`🤖 Attempting to disambiguate ${json.uncertain.length} uncertain items...`);
+          const disambig = await openaiDisambiguateUncertain(
+            allowed,
+            json.uncertain.map((u: any) => ({
+              label_text: u.label_text,
+              candidates: (u.candidates || []).map((c: any) => ({ name: c.name, confidence: c.confidence ?? 0 }))
+            }))
+          );
+          // any "chosen" we accept as a detected item with conservative confidence 0.8 (or the candidate's max if present)
+          for (const r of disambig.resolved || []) {
+            const bestCand = (json.uncertain.find((u: any) => u.label_text === r.label_text)?.candidates || [])
+              .find((c: any) => c.name === r.chosen);
+            const conf = bestCand?.confidence ?? 0.8;
+            resolvedFromUncertain.push({ name: r.chosen, confidence: conf });
+            console.log(`  ✅ Resolved "${r.label_text}" → "${r.chosen}" (${Math.round(conf * 100)}%)`);
+          }
+        } catch (e) {
+          console.warn("Uncertain disambiguation failed:", e);
+        }
       }
 
-      return res.json(json);
+      // ---- NEW: Classify unknown labels into allowed names ----
+      let additions: { name: string; confidence: number; note?: string }[] = [];
+      if (json.unrecognized_labels.length) {
+        try {
+          console.log(`🤖 Attempting to classify ${json.unrecognized_labels.length} unknown labels...`);
+          const classified = await openaiClassifyUnknowns(allowed, json.unrecognized_labels);
+          for (const a of classified.additions || []) {
+            if (allowedSet.has(a.mapped_to)) {
+              additions.push({ name: a.mapped_to, confidence: a.confidence ?? 0.7, note: a.note });
+              console.log(`  ✅ Classified "${a.label}" → "${a.mapped_to}" (${Math.round((a.confidence ?? 0.7) * 100)}%)`);
+            }
+          }
+        } catch (e) {
+          console.warn("Unknown classification failed:", e);
+        }
+      }
+
+      // Merge everything for the client review UI
+      const mergedDetected = [
+        ...json.detected,
+        ...resolvedFromUncertain.map(d => ({ name: d.name, confidence: d.confidence })),
+        ...additions.map(a => ({ name: a.name, confidence: a.confidence, brand_hint: a.note }))
+      ];
+
+      // Optional: dedupe by name, keep max confidence
+      const dedup = new Map<string, any>();
+      for (const item of mergedDetected) {
+        const prev = dedup.get(item.name);
+        if (!prev || (item.confidence ?? 0) > (prev.confidence ?? 0)) dedup.set(item.name, item);
+      }
+
+      // Rebuild final payload
+      const finalDetected = Array.from(dedup.values());
+
+      // Log final results
+      console.log(`🎯 Final Enhanced Results:`);
+      console.log(`  ✅ Total Detected (${finalDetected.length}):`, finalDetected.map((d: any) => `${d.name} (${Math.round(d.confidence * 100)}%)`));
+      
+      const autoSelected = finalDetected.filter((d: any) => d.confidence >= VISION_AUTO_SELECT_CONFIDENCE);
+      console.log(`  🚀 Auto-selected (≥${Math.round(VISION_AUTO_SELECT_CONFIDENCE * 100)}%): ${autoSelected.length} items`);
+
+      // Auto-select threshold comes from config
+      return res.json({
+        detected: finalDetected,
+        uncertain: [], // we attempted to resolve these
+        unrecognized_labels: json.unrecognized_labels, // keep for transparency
+        autoSelectThreshold: VISION_AUTO_SELECT_CONFIDENCE
+      });
     } catch (e: any) {
       console.error("Vision parse error:", e);
       return res.status(500).json({ error: "Vision parsing failed" });
