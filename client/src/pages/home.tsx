@@ -182,18 +182,27 @@ export default function Home() {
             </div>
 
             {/* Action Options */}
-            <div className="space-y-4">
-              {/* Scan Bar Card (Beta) */}
-              <ScanBarCard />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {/* Manual Setup Card */}
+              <Card className="p-4 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Manual Setup</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Browse and select ingredients from our curated catalog of 150+ items.
+                  </p>
+                </div>
+                <div className="mt-4">
+                  <Button 
+                    onClick={() => setCurrentView("ingredients")}
+                    className="w-full bg-ios-blue hover:bg-blue-600 text-white"
+                  >
+                    Stock My Bar
+                  </Button>
+                </div>
+              </Card>
               
-              {/* Manual Stock Button */}
-              <Button 
-                onClick={() => setCurrentView("ingredients")}
-                variant="outline"
-                className="w-full border-ios-blue text-ios-blue hover:bg-ios-blue hover:text-white font-medium py-4 px-6 rounded-2xl transition-colors duration-200 text-lg shadow-sm h-auto"
-              >
-                Stock My Bar Manually
-              </Button>
+              {/* Scan Bar Card */}
+              <ScanBarCard />
             </div>
 
             {/* Subtle hint */}
