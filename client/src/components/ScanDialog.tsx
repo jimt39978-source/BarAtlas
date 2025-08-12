@@ -45,11 +45,12 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
       const r = await fetch("/api/vision/parse-bar", { method: "POST", body: form });
       const j = await r.json();
       const parsed = visionResponseZ.parse(j);
+      const threshold = (j as any).autoSelectThreshold ?? 0.9;
       setResult(parsed);
 
-      // Precheck items above threshold
+      // Precheck >= threshold
       const pre: Record<string, boolean> = {};
-      parsed.detected.forEach(d => { if (d.confidence >= autoSelectThreshold) pre[d.name] = true; });
+      parsed.detected.forEach(d => { if (d.confidence >= threshold) pre[d.name] = true; });
       setSelected(pre);
     } catch (e: any) {
       toast({ title: "Scan failed", description: e?.message || "Try again or use manual setup", variant: "destructive" });
@@ -138,31 +139,7 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
               </div>
             </div>
 
-            {/* Uncertain */}
-            {result.uncertain.length > 0 && (
-              <div>
-                <h4 className="font-semibold">Uncertain (pick one if applicable)</h4>
-                <div className="mt-2 space-y-3">
-                  {result.uncertain.map((u, i) => (
-                    <div key={i} className="rounded border p-2">
-                      <div className="text-sm text-muted-foreground mb-1">{u.label_text}</div>
-                      <div className="flex flex-wrap gap-2">
-                        {u.candidates.map((c, j) => (
-                          <Button
-                            key={j}
-                            size="sm"
-                            variant={selected[c.name] ? "default" : "secondary"}
-                            onClick={() => setSelected(s => ({ ...s, [c.name]: !s[c.name] }))}
-                          >
-                            {c.name} ({Math.round(c.confidence*100)}%)
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Uncertain section removed - server now resolves these automatically */}
 
             {/* Submit */}
             <div className="flex justify-end gap-2">
