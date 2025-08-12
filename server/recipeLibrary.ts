@@ -94,3 +94,91 @@ class RecipeLibrary {
 }
 
 export const recipeLibrary = new RecipeLibrary();
+
+// --- Additional exports for enhanced substitution system ---
+import fs from "fs";
+import path from "path";
+
+// --- Types that mirror your library JSON ---
+export type Role = "base"|"modifier"|"mixer"|"bitters"|"citrus"|"sweetener"|"garnish"|"other";
+export interface SpecItem { name: string; amount: number|string; unit: string; role: Role; optional?: boolean }
+export interface RecipeSpec { id: string; name: string; tags: string[]; glass: string; ice: string; ingredients: SpecItem[]; steps: string[] }
+
+// Cache library on first load
+let _recipes: RecipeSpec[] | null = null;
+export function loadRecipes(): RecipeSpec[] {
+  if (_recipes) return _recipes;
+  const p = path.resolve(process.cwd(), "attached_assets/recipes_library_1754955839775.json");
+  _recipes = JSON.parse(fs.readFileSync(p, "utf-8"));
+  return _recipes!;
+}
+
+// Small helper to build UI shape your schema expects
+export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "") {
+  return {
+    name: r.name,
+    ingredients: r.ingredients.map(i => ({ ingredient: i.name, amount: String(i.amount), unit: i.unit })),
+    instructions: r.steps,
+    notes,
+    glassware: r.glass,
+    garnish: r.ingredients.find(i => i.role === "garnish")?.name ?? "",
+    tags: r.tags,
+    source
+  };
+}
+
+// 1) Exact matches (ignore garnish/optional)
+export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
+  return recipes
+    .filter(r => r.ingredients.every(i => (i.optional || i.role === "garnish") ? true : inventory.has(i.name)))
+    .map(r => toUICocktail(r, "exact"));
+}
+
+// 2) Candidates for AI subs: missing 1–2 required items
+export function twistCandidates(recipes: RecipeSpec[], inventory: Set<string>) {
+  return recipes
+    .map(r => {
+      const missing = r.ingredients
+        .filter(i => !(i.optional || i.role === "garnish"))
+        .filter(i => !inventory.has(i.name))
+        .map(i => i.name);
+      return { recipe: r, missing };
+    })
+    .filter(x => x.missing.length > 0 && x.missing.length <= 2);
+}
+
+// 3) Apply AI substitutions (verify server-side)
+export type TwistSub = { for: string; using: string; confidence: number; note?: string };
+export type TwistResp = { twists: { name: string; substitutions: TwistSub[] }[] };
+
+export function applyTwists(
+  ai: TwistResp,
+  candidates: { recipe: RecipeSpec; missing: string[] }[],
+  inventory: Set<string>,
+  minConfidence = 0.6
+) {
+  const byName = new Map(candidates.map(c => [c.recipe.name, c]));
+  const out: ReturnType<typeof toUICocktail>[] = [];
+
+  for (const t of ai.twists ?? []) {
+    const c = byName.get(t.name);
+    if (!c) continue;
+    if ((t.substitutions?.length || 0) !== c.missing.length) continue; // must fully cover
+
+    let ok = true;
+    const notes: string[] = [];
+    for (const s of t.substitutions) {
+      if (!c.missing.includes(s.for)) { ok = false; break; }
+      if (!inventory.has(s.using)) { ok = false; break; }
+      if (typeof s.confidence !== "number" || s.confidence < minConfidence) { ok = false; break; }
+      notes.push(`${s.for} → ${s.using} (${s.confidence})${s.note ? ` – ${s.note}` : ""}`);
+    }
+    if (!ok) continue;
+
+    out.push(toUICocktail(c.recipe, "twist", notes.join("; ")));
+  }
+
+  // sort nicely
+  out.sort((a, b) => a.name.localeCompare(b.name));
+  return out;
+}
