@@ -316,7 +316,7 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0"
+                                className="h-6 w-6 p-0 text-lg font-bold"
                               >
                                 {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
                               </Button>
@@ -365,7 +365,7 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0"
+                                className="h-6 w-6 p-0 text-lg font-bold"
                               >
                                 {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
                               </Button>
@@ -414,7 +414,7 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0"
+                                className="h-6 w-6 p-0 text-lg font-bold"
                               >
                                 {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
                               </Button>
