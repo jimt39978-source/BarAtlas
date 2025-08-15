@@ -1,0 +1,191 @@
+/* ===========================
+   Oak & Brass — Figma-faithful theme
+   Matches classes used in CocktailResults.tsx
+   =========================== */
+
+/* Palette tokens */
+:root {
+  --burgundy: #4B1E29;
+  --burgundy-2: #3C1721;
+  --brass: #C9A14A;
+  --brass-20: rgba(201,161,74,0.20);
+  --brass-25: rgba(201,161,74,0.25);
+  --brass-30: rgba(201,161,74,0.30);
+  --brass-35: rgba(201,161,74,0.35);
+  --brass-45: rgba(201,161,74,0.45);
+  --cream: #FAF3E0;
+  --cream-35: rgba(250,243,224,0.35);
+  --walnut: #8B5A2B;
+  --charcoal: #2E2E2E;
+  --muted: #5C5C5C;
+  --app-bg: #F7F2E8;
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(0,0,0,0.22);
+  --shadow-ambient: 0 20px 60px rgba(75,30,41,0.25);
+  --shadow-brass-inset: inset 0 0 0.5px rgba(255,255,255,0.25);
+  --shadow-bourbon: 0 8px 20px rgba(75,30,41,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+
+  /* Figma spacing rhythm approximations */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+}
+
+/* Base canvas tint */
+.dim-lighting {
+  background-color: var(--app-bg);
+  background-image:
+    radial-gradient(800px 600px at 110% -10%, rgba(201,161,74,0.06), transparent 55%),
+    radial-gradient(800px 600px at -10% -10%, rgba(75,30,41,0.05), transparent 60%);
+}
+
+/* ========== Header / Hero panel (replaces forest green) ========== */
+.forest-panel {
+  background:
+    radial-gradient(1200px 400px at 50% -20%, var(--brass-20), transparent 60%),
+    linear-gradient(180deg, var(--burgundy), var(--burgundy-2));
+  color: var(--cream);
+  border-bottom: 1px solid color-mix(in oklab, var(--brass) 40%, transparent);
+}
+
+.ambient-shadow { box-shadow: var(--shadow-ambient); }
+
+/* Gentle brass/burgundy glow overlay */
+.ambient-glow {
+  background:
+    radial-gradient(700px 300px at 60% 0%, rgba(201,161,74,0.22), transparent 60%),
+    radial-gradient(900px 400px at 20% 20%, rgba(75,30,41,0.25), transparent 65%);
+}
+
+/* Section divider line with brass pulse */
+.ambient-bar {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,161,74,0.6), transparent);
+  opacity: 0.9;
+}
+
+/* ========== Cards & Surfaces ========== */
+.intimate-card {
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--radius-card);
+  backdrop-filter: saturate(110%);
+}
+
+.elegant-shadow { box-shadow: var(--shadow-soft); }
+
+/* Allow using Tailwind's hover:ambient-shadow on custom class */
+.hover\:ambient-shadow:hover { box-shadow: var(--shadow-ambient); }
+
+/* Brass frame for images and pills */
+.brass-accent {
+  border: 1px solid var(--brass-35);
+  box-shadow: var(--shadow-brass-inset);
+  border-radius: 10px;
+}
+
+/* Frosted glass chip/badge surface */
+.glass-effect {
+  backdrop-filter: blur(8px);
+  background: var(--cream-35);
+  border: 1px solid var(--brass-25);
+  border-radius: var(--radius-pill);
+}
+
+/* ========== Buttons ========== */
+.bourbon-button {
+  background: var(--burgundy);
+  color: var(--cream);
+  border: 1px solid var(--brass-45);
+  box-shadow: var(--shadow-bourbon);
+}
+.bourbon-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.bourbon-button:active { transform: translateY(0); filter: brightness(1.0); }
+.bourbon-button:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--brass) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* AI chip subtle glow */
+.soft-glow {
+  box-shadow:
+    0 0 0 2px rgba(201,161,74,0.18),
+    0 6px 18px rgba(201,161,74,0.28) inset;
+  border-radius: var(--radius-pill);
+}
+
+/* ========== Typography helpers to match Figma ========== */
+.text-secondary-foreground { color: var(--cream); }     /* text over burgundy panel */
+.text-card-foreground { color: var(--charcoal); }       /* card titles/body */
+.text-muted-foreground { color: var(--muted); }
+
+h1, .h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.15;
+}
+h2, .h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  font-size: clamp(22px, 3vw, 26px);
+  line-height: 1.2;
+}
+h4, .h4 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+/* Utility: thin brass hairline top/bottom (for accents in cards) */
+.hairline-top {
+  position: relative;
+}
+.hairline-top::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass-30), transparent);
+}
+.hairline-bottom {
+  position: relative;
+}
+.hairline-bottom::after {
+  content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass-25), transparent);
+}
+
+/* ========== Media/Images ========== */
+img, .img-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Ensures the recipe image frame has the expected rounded brass edge */
+.brass-accent > img,
+.brass-accent > .img-cover {
+  border-radius: 8px;
+}
+
+/* ========== Spacing helpers (optional) ========== */
+.section-pad { padding: var(--space-10) var(--space-6); }
+.card-pad { padding: var(--space-5); }
+
+/* ========== Fallbacks for Tailwind color class names used in TSX ========== */
+/* If your Tailwind theme already defines them, these are harmless. */
+.bg-background { background-color: var(--app-bg); }
+.text-foreground { color: var(--charcoal); }
+.bg-primary { background-color: var(--brass); }
+.text-primary { color: var(--brass); }
+.text-primary-foreground { color: var(--burgundy); }

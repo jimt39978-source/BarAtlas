@@ -1,0 +1,245 @@
+/* Oak & Brass Figma Design System CSS */
+
+/* This file contains the refined CSS classes and styles from the Figma design system.
+   Import this file to apply the complete Oak & Brass theme to your application. */
+
+/* Color Variables */
+:root {
+  /* Primary Palette */
+  --oak-burgundy: #4B1E29;
+  --oak-burgundy-dark: #3C1721;
+  --oak-brass: #C9A14A;
+  --oak-cream: #FAF3E0;
+  --oak-walnut: #8B5A2B;
+  --oak-charcoal: #2E2E2E;
+  --oak-muted: #5C5C5C;
+  --oak-background: #F7F2E8;
+}
+
+/* Base Layout Classes */
+.oak-app-container {
+  background-color: var(--oak-background);
+  min-height: 100vh;
+  color: var(--oak-charcoal);
+}
+
+/* Header Styles */
+.oak-header {
+  background: linear-gradient(180deg, var(--oak-burgundy) 0%, var(--oak-burgundy-dark) 100%);
+  background-image: radial-gradient(1200px 400px at 50% -20%, rgba(201, 161, 74, 0.2), transparent 60%);
+  color: var(--oak-cream);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(75, 30, 41, 0.25);
+}
+
+.oak-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(700px 300px at 60% 0%, rgba(201, 161, 74, 0.22), transparent 60%),
+              radial-gradient(900px 400px at 20% 20%, rgba(75, 30, 41, 0.25), transparent 65%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.oak-header-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Navigation Elements */
+.oak-nav-button {
+  background: transparent;
+  color: var(--oak-brass);
+  border: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.oak-nav-button:hover {
+  color: var(--oak-cream);
+  filter: brightness(1.1);
+}
+
+/* Card Styles */
+.oak-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.oak-card-elevated {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* Button Styles */
+.oak-button-primary {
+  background: var(--oak-burgundy);
+  color: var(--oak-cream);
+  border: 1px solid rgba(201, 161, 74, 0.45);
+  box-shadow: 0 8px 20px rgba(75, 30, 41, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.oak-button-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.oak-button-primary:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--oak-brass) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.oak-button-secondary {
+  background: transparent;
+  color: var(--oak-brass);
+  border: 1px solid rgba(201, 161, 74, 0.35);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.oak-button-secondary:hover {
+  background: rgba(201, 161, 74, 0.1);
+  border-color: var(--oak-brass);
+}
+
+/* Input Styles */
+.oak-input {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(201, 161, 74, 0.25);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--oak-charcoal);
+  transition: all 0.2s ease;
+}
+
+.oak-input:focus {
+  outline: none;
+  border-color: var(--oak-brass);
+  box-shadow: 0 0 0 3px rgba(201, 161, 74, 0.1);
+}
+
+/* Badge Styles */
+.oak-badge {
+  background: var(--oak-brass);
+  color: var(--oak-burgundy);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.oak-badge-glow {
+  box-shadow: 0 0 0 2px rgba(201, 161, 74, 0.18), 0 6px 18px rgba(201, 161, 74, 0.28);
+}
+
+/* Text Styles */
+.oak-text-primary {
+  color: var(--oak-charcoal);
+}
+
+.oak-text-secondary {
+  color: var(--oak-muted);
+}
+
+.oak-text-accent {
+  color: var(--oak-brass);
+}
+
+.oak-text-light {
+  color: var(--oak-cream);
+}
+
+/* Background Patterns */
+.oak-background-subtle {
+  background-color: var(--oak-background);
+  background-image: 
+    radial-gradient(800px 600px at 110% -10%, rgba(201, 161, 74, 0.06), transparent 55%),
+    radial-gradient(800px 600px at -10% -10%, rgba(75, 30, 41, 0.05), transparent 60%);
+}
+
+/* Divider Styles */
+.oak-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 161, 74, 0.6), transparent);
+  border: none;
+  margin: 24px 0;
+}
+
+/* Glass Effect */
+.oak-glass {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(201, 161, 74, 0.25);
+}
+
+/* Accent Border */
+.oak-accent-border {
+  border: 1px solid rgba(201, 161, 74, 0.35);
+  box-shadow: inset 0 0 0.5px rgba(255, 255, 255, 0.25);
+}
+
+/* Animation Classes */
+.oak-fade-in {
+  animation: oakFadeIn 0.3s ease-out;
+}
+
+.oak-slide-up {
+  animation: oakSlideUp 0.4s ease-out;
+}
+
+@keyframes oakFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oakSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .oak-header {
+    padding: 16px;
+  }
+  
+  .oak-button-primary,
+  .oak-button-secondary {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Dark Mode Support (if needed) */
+@media (prefers-color-scheme: dark) {
+  .oak-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(201, 161, 74, 0.2);
+  }
+  
+  .oak-input {
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--oak-cream);
+  }
+}
