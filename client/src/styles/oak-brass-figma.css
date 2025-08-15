@@ -3,11 +3,11 @@
    Matches classes used in CocktailResults.tsx
    =========================== */
 
-/* Forest Green Palette tokens */
+/* Forest Green Header + Dark Background Palette */
 :root {
-  --burgundy: #1A2D1F;         /* Deep forest background */
-  --burgundy-2: #243529;       /* Medium forest for gradients */
-  --brass: #D4A574;            /* Warm gold accents */
+  --burgundy: #1A2D1F;         /* Forest green for headers */
+  --burgundy-2: #243529;       /* Medium forest for header gradients */
+  --brass: #D4A574;            /* Bronze/gold accents and borders */
   --brass-20: rgba(212,165,116,0.20);
   --brass-25: rgba(212,165,116,0.25);
   --brass-30: rgba(212,165,116,0.30);
@@ -15,10 +15,10 @@
   --brass-45: rgba(212,165,116,0.45);
   --cream: #F5F1E8;            /* Cream text on dark backgrounds */
   --cream-35: rgba(245,241,232,0.35);
-  --walnut: #2E4235;           /* Lighter forest for hover states */
+  --walnut: #2E2E2E;           /* Dark charcoal for cards */
   --charcoal: #F5F1E8;         /* Light text on dark theme */
-  --muted: #A8B2A8;            /* Muted green-tinted text */
-  --app-bg: #1A2D1F;           /* Dark forest app background */
+  --muted: #A8A8A8;            /* Muted text */
+  --app-bg: #1A1A1A;           /* Dark charcoal/black background */
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -38,12 +38,12 @@
   --space-10: 40px;
 }
 
-/* Base canvas tint */
+/* Base canvas tint - Dark charcoal/black background */
 .dim-lighting {
-  background: linear-gradient(135deg, var(--app-bg) 0%, #1C2B20 100%);
+  background: linear-gradient(135deg, var(--app-bg) 0%, #0F0F0F 100%);
   background-image:
-    radial-gradient(800px 600px at 110% -10%, rgba(212,165,116,0.08), transparent 55%),
-    radial-gradient(800px 600px at -10% -10%, rgba(26,45,31,0.3), transparent 60%);
+    radial-gradient(800px 600px at 110% -10%, rgba(212,165,116,0.05), transparent 55%),
+    radial-gradient(800px 600px at -10% -10%, rgba(26,26,26,0.8), transparent 60%);
 }
 
 /* ========== Header / Hero panel (forest green theme) ========== */
@@ -85,17 +85,18 @@
 
 /* ========== Cards & Surfaces ========== */
 .intimate-card {
-  background: rgba(46, 66, 53, 0.8);
-  border: 1px solid rgba(212,165,116,0.2);
+  background: rgba(46, 46, 46, 0.8);
+  border: 1px solid var(--brass-35);
   border-radius: var(--radius-card);
   backdrop-filter: blur(10px) saturate(110%);
   transition: all 0.3s ease;
 }
 
 .intimate-card:hover {
-  background: rgba(46, 66, 53, 0.9);
+  background: rgba(46, 46, 46, 0.9);
   border-color: var(--brass);
   transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212,165,116,0.2);
 }
 
 .elegant-shadow { box-shadow: var(--shadow-soft); }
@@ -208,3 +209,19 @@ img, .img-cover {
 .bg-primary { background-color: var(--brass); }
 .text-primary { color: var(--brass); }
 .text-primary-foreground { color: var(--burgundy); }
+
+/* Navigation buttons with bronze/gold styling */
+.text-brass { color: var(--brass) !important; }
+.hover\:text-cream:hover { color: var(--cream) !important; }
+
+/* Stock My Bar cards with dark backgrounds and bronze borders */
+.stock-card {
+  background: rgba(35, 35, 35, 0.9) !important;
+  border: 1px solid var(--brass-35) !important;
+  backdrop-filter: blur(10px);
+}
+
+.stock-card:hover {
+  border-color: var(--brass) !important;
+  box-shadow: 0 4px 20px rgba(212,165,116,0.2) !important;
+}

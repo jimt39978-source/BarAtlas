@@ -11,7 +11,7 @@ export function ScanBarCard({ onScanComplete }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Card className="p-4 flex flex-col justify-between">
+      <Card className="p-4 flex flex-col justify-between stock-card">
         <div>
           <h3 className="text-lg font-semibold">Scan my bar (beta)</h3>
           <p className="text-sm text-muted-foreground mt-1">

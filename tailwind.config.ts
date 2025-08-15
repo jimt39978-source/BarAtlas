@@ -11,7 +11,7 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        background: "#1A2D1F",           // dark forest bg
+        background: "#1A1A1A",           // dark charcoal/black bg
         foreground: "#F5F1E8",           // cream text
         card: {
           DEFAULT: "var(--card)",

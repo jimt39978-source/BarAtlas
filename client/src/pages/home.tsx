@@ -186,7 +186,7 @@ export default function Home() {
             {/* Action Options */}
             <div className="grid gap-4 sm:grid-cols-2">
               {/* Manual Setup Card */}
-              <Card className="p-4 flex flex-col justify-between">
+              <Card className="p-4 flex flex-col justify-between stock-card">
                 <div>
                   <h3 className="text-lg font-semibold">Manual Setup</h3>
                   <p className="text-sm text-muted-foreground mt-1">
@@ -283,7 +283,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Spirits Column */}
-              <Card className="h-fit">
+              <Card className="h-fit stock-card">
                 <CardHeader>
                   <CardTitle className="text-lg font-semibold text-center">
                     Spirits {getCountByType("Spirits") > 0 && `(${getCountByType("Spirits")})`}
@@ -332,7 +332,7 @@ export default function Home() {
               </Card>
 
               {/* Liqueurs Column */}
-              <Card className="h-fit">
+              <Card className="h-fit stock-card">
                 <CardHeader>
                   <CardTitle className="text-lg font-semibold text-center">
                     Liqueurs {getCountByType("Liqueurs") > 0 && `(${getCountByType("Liqueurs")})`}
@@ -381,7 +381,7 @@ export default function Home() {
               </Card>
 
               {/* Bar Pantry Column */}
-              <Card className="h-fit">
+              <Card className="h-fit stock-card">
                 <CardHeader>
                   <CardTitle className="text-lg font-semibold text-center">
                     Bar Pantry {getCountByType("Bar Pantry") > 0 && `(${getCountByType("Bar Pantry")})`}
