@@ -164,11 +164,12 @@ export default function Home() {
   // Landing Page View
   if (currentView === "landing") {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+      <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header */}
-        <header className="pt-8 pb-4">
-          <div className="max-w-md mx-auto px-6">
-            <h1 className="text-2xl font-bold text-center text-near-black">BarCraft</h1>
+        <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
+          <div className="absolute inset-0 ambient-glow opacity-30" />
+          <div className="max-w-md mx-auto px-6 relative z-10">
+            <h1 className="text-2xl font-bold text-center text-secondary-foreground">BarCraft</h1>
           </div>
         </header>
 
@@ -244,22 +245,23 @@ export default function Home() {
     }
 
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+      <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header with Back Button */}
-        <header className="pt-8 pb-4 border-b border-gray-100">
-          <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
+          <div className="absolute inset-0 ambient-glow opacity-30" />
+          <div className="max-w-6xl mx-auto px-6 flex items-center justify-between relative z-10">
             <Button
               variant="ghost"
               onClick={() => {
                 setCameFromScan(false);
                 setCurrentView("landing");
               }}
-              className="text-ios-blue font-medium p-0 h-auto hover:bg-transparent"
+              className="text-brass font-medium p-0 h-auto hover:bg-transparent hover:text-cream"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
               Home
             </Button>
-            <h1 className="text-xl font-semibold">Bar Inventory</h1>
+            <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
             <div className="text-sm text-gray-500">{userIngredients.length} items</div>
           </div>
         </header>
@@ -471,20 +473,21 @@ export default function Home() {
   // Cocktails Display View
   if (currentView === "cocktails" && cocktails) {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+      <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header */}
-        <header className="pt-8 pb-4 border-b border-gray-100">
-          <div className="max-w-4xl mx-auto px-6 flex items-center justify-between">
+        <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
+          <div className="absolute inset-0 ambient-glow opacity-30" />
+          <div className="max-w-4xl mx-auto px-6 flex items-center justify-between relative z-10">
             <Button
               variant="ghost"
               onClick={() => setCurrentView("ingredients")}
-              className="text-ios-blue font-medium p-0 h-auto hover:bg-transparent"
+              className="text-brass font-medium p-0 h-auto hover:bg-transparent hover:text-cream"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
               Back to Inventory
             </Button>
-            <h1 className="text-xl font-semibold">Your Cocktails</h1>
-            <div className="text-sm text-gray-500">
+            <h1 className="text-xl font-semibold text-secondary-foreground">Your Cocktails</h1>
+            <div className="text-sm text-muted-foreground">
               {cocktails.exactMatches.length + cocktails.twists.length} recipes
             </div>
           </div>
