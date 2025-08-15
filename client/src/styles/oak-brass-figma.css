@@ -5,8 +5,8 @@
 
 /* Forest Green Header + Dark Background Palette */
 :root {
-  --burgundy: #1A2D1F;         /* Forest green for headers */
-  --burgundy-2: #243529;       /* Medium forest for header gradients */
+  --burgundy: #0F1B12;         /* Darker richer forest green for headers */
+  --burgundy-2: #1A2D1F;       /* Medium forest for header gradients */
   --brass: #D4A574;            /* Bronze/gold accents and borders */
   --brass-20: rgba(212,165,116,0.20);
   --brass-25: rgba(212,165,116,0.25);
@@ -213,6 +213,10 @@ img, .img-cover {
 /* Navigation buttons with bronze/gold styling */
 .text-brass { color: var(--brass) !important; }
 .hover\:text-cream:hover { color: var(--cream) !important; }
+
+/* Text color classes for readability */
+.text-cream { color: var(--cream) !important; }
+.text-muted { color: var(--muted) !important; }
 
 /* Stock My Bar cards with dark backgrounds and bronze borders */
 .stock-card {

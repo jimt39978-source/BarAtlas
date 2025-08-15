@@ -179,8 +179,8 @@ export default function Home() {
             
             {/* Welcome Message */}
             <div className="text-center space-y-3">
-              <h2 className="text-3xl font-semibold text-near-black">Welcome to your home bar</h2>
-              <p className="text-lg text-gray-600">Craft perfect cocktails with what you have</p>
+              <h2 className="text-3xl font-semibold text-cream">Welcome to your home bar</h2>
+              <p className="text-lg text-muted">Craft perfect cocktails with what you have</p>
             </div>
 
             {/* Action Options */}
@@ -199,7 +199,7 @@ export default function Home() {
                       setCameFromScan(false);
                       setCurrentView("ingredients");
                     }}
-                    className="w-full bg-ios-blue hover:bg-blue-600 text-white"
+                    className="w-full bourbon-button"
                   >
                     Stock My Bar
                   </Button>
@@ -214,7 +214,7 @@ export default function Home() {
             </div>
 
             {/* Subtle hint */}
-            <p className="text-center text-sm text-gray-500">
+            <p className="text-center text-sm text-muted">
               Start by adding ingredients to discover what you can make
             </p>
           </div>
