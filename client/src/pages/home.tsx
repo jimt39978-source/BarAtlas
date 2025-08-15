@@ -434,16 +434,16 @@ export default function Home() {
             {/* Selected Ingredients Summary */}
             {userIngredients.length > 0 && (
               <div className="mt-8 max-w-2xl mx-auto space-y-6">
-                <Card>
+                <Card className="stock-card">
                   <CardHeader>
-                    <CardTitle className="text-center">Your Bar Inventory ({userIngredients.length} items)</CardTitle>
+                    <CardTitle className="text-center text-cream">Your Bar Inventory ({userIngredients.length} items)</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
                       {userIngredients.map((ingredient: string) => (
                         <span
                           key={ingredient}
-                          className="px-3 py-1 bg-ios-blue text-white text-sm rounded-full"
+                          className="px-3 py-1 bg-brass text-burgundy text-sm rounded-full font-medium"
                         >
                           {ingredient}
                         </span>
@@ -457,7 +457,7 @@ export default function Home() {
                   <Button
                     onClick={() => generateCocktailsMutation.mutate()}
                     disabled={generateCocktailsMutation.isPending}
-                    className="bg-ios-blue hover:bg-blue-600 text-white font-medium py-4 px-8 rounded-2xl transition-colors duration-200 text-lg h-auto disabled:opacity-50"
+                    className="bourbon-button font-medium py-4 px-8 rounded-2xl transition-colors duration-200 text-lg h-auto disabled:opacity-50"
                   >
                     {generateCocktailsMutation.isPending ? "Generating..." : "Generate Cocktails"}
                   </Button>
