@@ -318,9 +318,13 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0 text-lg font-bold"
+                                className={`h-8 w-8 p-0 flex items-center justify-center ${
+                                  userIngredients.includes(ingredient.name) 
+                                    ? 'ingredient-check-btn' 
+                                    : 'ingredient-plus-btn'
+                                }`}
                               >
-                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-4 h-4" /> : "+"}
                               </Button>
                             </div>
                           ))}
@@ -367,9 +371,13 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0 text-lg font-bold"
+                                className={`h-8 w-8 p-0 flex items-center justify-center ${
+                                  userIngredients.includes(ingredient.name) 
+                                    ? 'ingredient-check-btn' 
+                                    : 'ingredient-plus-btn'
+                                }`}
                               >
-                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-4 h-4" /> : "+"}
                               </Button>
                             </div>
                           ))}
@@ -416,9 +424,13 @@ export default function Home() {
                                     handleAddIngredient(ingredient.name);
                                   }
                                 }}
-                                className="h-6 w-6 p-0 text-lg font-bold"
+                                className={`h-8 w-8 p-0 flex items-center justify-center ${
+                                  userIngredients.includes(ingredient.name) 
+                                    ? 'ingredient-check-btn' 
+                                    : 'ingredient-plus-btn'
+                                }`}
                               >
-                                {userIngredients.includes(ingredient.name) ? <Check className="w-3 h-3" /> : "+"}
+                                {userIngredients.includes(ingredient.name) ? <Check className="w-4 h-4" /> : "+"}
                               </Button>
                             </div>
                           ))}
