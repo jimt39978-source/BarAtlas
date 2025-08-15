@@ -1,0 +1,79 @@
+/* --- Oak & Brass palette tokens --- */
+:root {
+  --burgundy: #4B1E29;         /* hero / panels */
+  --burgundy-2: #3C1721;       /* deeper shade for gradients */
+  --brass: #C9A14A;            /* primary accents */
+  --cream: #FAF3E0;            /* card/foreground on dark panels */
+  --walnut: #8B5A2B;           /* optional alt panel/footer */
+  --charcoal: #2E2E2E;         /* body text on light bg */
+  --muted: #5C5C5C;            /* secondary text */
+
+  /* light background behind most pages */
+  --app-bg: #F7F2E8;           /* soft warm cream, not pure white */
+}
+
+/* ----- Replace the forest green panel with burgundy ----- */
+.forest-panel {
+  background:
+    radial-gradient(1200px 400px at 50% -20%, rgba(201,161,74,0.20), transparent 60%),
+    linear-gradient(180deg, var(--burgundy), var(--burgundy-2));
+  color: var(--cream);
+  border-bottom: 1px solid color-mix(in oklab, var(--brass) 40%, transparent);
+}
+
+/* Soft ambient glow that used to be green — now brass/burgundy */
+.ambient-glow {
+  background:
+    radial-gradient(700px 300px at 60% 0%, rgba(201,161,74,0.22), transparent 60%),
+    radial-gradient(900px 400px at 20% 20%, rgba(75,30,41,0.25), transparent 65%);
+}
+
+/* Subtle separator bar with brass highlight */
+.ambient-bar {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,161,74,0.6), transparent);
+}
+
+/* Page background tint + a whisper of texture if you want */
+.dim-lighting {
+  background-color: var(--app-bg);
+  background-image:
+    radial-gradient(800px 600px at 110% -10%, rgba(201,161,74,0.06), transparent 55%),
+    radial-gradient(800px 600px at -10% -10%, rgba(75,30,41,0.05), transparent 60%);
+}
+
+/* Cards keep the elegant look; no green */
+.intimate-card { background: rgba(255,255,255,0.82); border: 1px solid rgba(0,0,0,0.06); }
+.elegant-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.22); }
+.ambient-shadow { box-shadow: 0 20px 60px rgba(75,30,41,0.25); }
+
+/* Glassy surfaces for badges/overlays */
+.glass-effect {
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(201,161,74,0.25);
+}
+
+/* Thin brass borders for frames */
+.brass-accent {
+  border: 1px solid rgba(201,161,74,0.35);
+  box-shadow: inset 0 0 0.5px rgba(255,255,255,0.25);
+}
+
+/* Buttons with burgundy base and brass focus */
+.bourbon-button {
+  background: var(--burgundy);
+  color: var(--cream);
+  border: 1px solid rgba(201,161,74,0.45);
+  box-shadow: 0 8px 20px rgba(75,30,41,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.bourbon-button:hover { filter: brightness(1.06); }
+.bourbon-button:focus-visible { outline: 2px solid color-mix(in oklab, var(--brass) 70%, transparent); }
+
+/* Tiny glow badge (for AI chip, icons) */
+.soft-glow { box-shadow: 0 0 0 2px rgba(201,161,74,0.18), 0 6px 18px rgba(201,161,74,0.28) inset; }
+
+/* Text helpers used in the Figma code */
+.text-secondary-foreground { color: var(--cream); }     /* for text over .forest-panel */
+.text-card-foreground { color: var(--charcoal); }       /* for text on cards */
+.text-muted-foreground { color: var(--muted); }
