@@ -1,0 +1,308 @@
+/* ===========================
+   Forest Green — Dark Theme
+   Elegant dark green cocktail bar aesthetic
+   =========================== */
+
+/* Dark Forest Green Palette */
+:root {
+  --forest-dark: #1A2D1F;           /* Deep forest background */
+  --forest-medium: #243529;         /* Medium forest for cards */
+  --forest-light: #2E4235;          /* Lighter forest for hover states */
+  --gold-accent: #D4A574;           /* Warm gold for accents */
+  --gold-bright: #E6B886;           /* Brighter gold for highlights */
+  --cream-text: #F5F1E8;            /* Cream text on dark backgrounds */
+  --muted-text: #A8B2A8;            /* Muted green-tinted text */
+  --dark-border: #3A4A3F;           /* Subtle borders */
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glow-gold: 0 0 20px rgba(212, 165, 116, 0.3);
+  
+  /* Spacing and borders */
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-pill: 24px;
+}
+
+/* Base dark theme */
+.forest-theme {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, #1C2B20 100%);
+  color: var(--cream-text);
+  min-height: 100vh;
+}
+
+/* Main header with gradient */
+.forest-header {
+  background: linear-gradient(135deg, #2A3D30 0%, var(--forest-medium) 100%);
+  border-bottom: 2px solid var(--dark-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.forest-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+}
+
+/* Card styles */
+.forest-card {
+  background: rgba(46, 66, 53, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+}
+
+.forest-card:hover {
+  background: rgba(46, 66, 53, 0.9);
+  border-color: var(--gold-accent);
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-2px);
+}
+
+/* Category cards for spirits, liqueurs, bar pantry */
+.category-card {
+  background: linear-gradient(135deg, rgba(46, 66, 53, 0.9) 0%, rgba(36, 53, 41, 0.9) 100%);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+  opacity: 0.5;
+}
+
+.category-card:hover {
+  border-color: var(--gold-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--glow-gold);
+}
+
+/* Icon containers */
+.category-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(212, 165, 116, 0.1);
+  border: 1px solid var(--gold-accent);
+  border-radius: var(--radius-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--gold-accent);
+}
+
+/* Progress bars */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(58, 74, 63, 0.6);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-accent), var(--gold-bright));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Buttons */
+.forest-button-primary {
+  background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-bright) 100%);
+  color: var(--forest-dark);
+  border: none;
+  border-radius: var(--radius-button);
+  padding: 16px 32px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.forest-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-gold);
+  filter: brightness(1.1);
+}
+
+.forest-button-secondary {
+  background: transparent;
+  color: var(--gold-accent);
+  border: 1px solid var(--gold-accent);
+  border-radius: var(--radius-button);
+  padding: 12px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.forest-button-secondary:hover {
+  background: rgba(212, 165, 116, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Add button (+ symbol) */
+.add-button {
+  width: 32px;
+  height: 32px;
+  background: rgba(212, 165, 116, 0.2);
+  border: 1px solid var(--gold-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-accent);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-button:hover {
+  background: var(--gold-accent);
+  color: var(--forest-dark);
+  box-shadow: var(--glow-gold);
+}
+
+/* Sidebar navigation */
+.forest-sidebar {
+  background: rgba(26, 45, 31, 0.95);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--dark-border);
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.nav-item {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(212, 165, 116, 0.1);
+  border-color: var(--gold-accent);
+  color: var(--gold-accent);
+}
+
+/* Text styles */
+.forest-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--cream-text);
+  margin-bottom: 8px;
+}
+
+.forest-subtitle {
+  color: var(--muted-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.category-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--cream-text);
+  margin-bottom: 8px;
+}
+
+.category-description {
+  color: var(--muted-text);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.item-count {
+  color: var(--gold-accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Dots/indicators */
+.forest-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gold-accent);
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+/* Ready to discover section */
+.discovery-section {
+  background: rgba(36, 53, 41, 0.9);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  text-align: center;
+  margin-top: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.discovery-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--cream-text);
+  margin-bottom: 24px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .forest-sidebar {
+    width: 100%;
+    height: 80px;
+    flex-direction: row;
+    justify-content: center;
+    border-right: none;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  
+  .nav-item {
+    margin: 0 8px;
+  }
+  
+  .category-card {
+    padding: 20px;
+  }
+  
+  .forest-title {
+    font-size: 24px;
+  }
+}
