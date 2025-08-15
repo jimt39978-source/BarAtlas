@@ -3,22 +3,22 @@
    Matches classes used in CocktailResults.tsx
    =========================== */
 
-/* Palette tokens */
+/* Forest Green Palette tokens */
 :root {
-  --burgundy: #4B1E29;
-  --burgundy-2: #3C1721;
-  --brass: #C9A14A;
-  --brass-20: rgba(201,161,74,0.20);
-  --brass-25: rgba(201,161,74,0.25);
-  --brass-30: rgba(201,161,74,0.30);
-  --brass-35: rgba(201,161,74,0.35);
-  --brass-45: rgba(201,161,74,0.45);
-  --cream: #FAF3E0;
-  --cream-35: rgba(250,243,224,0.35);
-  --walnut: #8B5A2B;
-  --charcoal: #2E2E2E;
-  --muted: #5C5C5C;
-  --app-bg: #F7F2E8;
+  --burgundy: #1A2D1F;         /* Deep forest background */
+  --burgundy-2: #243529;       /* Medium forest for gradients */
+  --brass: #D4A574;            /* Warm gold accents */
+  --brass-20: rgba(212,165,116,0.20);
+  --brass-25: rgba(212,165,116,0.25);
+  --brass-30: rgba(212,165,116,0.30);
+  --brass-35: rgba(212,165,116,0.35);
+  --brass-45: rgba(212,165,116,0.45);
+  --cream: #F5F1E8;            /* Cream text on dark backgrounds */
+  --cream-35: rgba(245,241,232,0.35);
+  --walnut: #2E4235;           /* Lighter forest for hover states */
+  --charcoal: #F5F1E8;         /* Light text on dark theme */
+  --muted: #A8B2A8;            /* Muted green-tinted text */
+  --app-bg: #1A2D1F;           /* Dark forest app background */
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -40,19 +40,31 @@
 
 /* Base canvas tint */
 .dim-lighting {
-  background-color: var(--app-bg);
+  background: linear-gradient(135deg, var(--app-bg) 0%, #1C2B20 100%);
   background-image:
-    radial-gradient(800px 600px at 110% -10%, rgba(201,161,74,0.06), transparent 55%),
-    radial-gradient(800px 600px at -10% -10%, rgba(75,30,41,0.05), transparent 60%);
+    radial-gradient(800px 600px at 110% -10%, rgba(212,165,116,0.08), transparent 55%),
+    radial-gradient(800px 600px at -10% -10%, rgba(26,45,31,0.3), transparent 60%);
 }
 
-/* ========== Header / Hero panel (replaces forest green) ========== */
+/* ========== Header / Hero panel (forest green theme) ========== */
 .forest-panel {
   background:
     radial-gradient(1200px 400px at 50% -20%, var(--brass-20), transparent 60%),
-    linear-gradient(180deg, var(--burgundy), var(--burgundy-2));
+    linear-gradient(135deg, #2A3D30 0%, var(--burgundy-2) 100%);
   color: var(--cream);
-  border-bottom: 1px solid color-mix(in oklab, var(--brass) 40%, transparent);
+  border-bottom: 2px solid rgba(212,165,116,0.3);
+  position: relative;
+}
+
+.forest-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+  opacity: 0.6;
 }
 
 .ambient-shadow { box-shadow: var(--shadow-ambient); }
@@ -73,10 +85,17 @@
 
 /* ========== Cards & Surfaces ========== */
 .intimate-card {
-  background: rgba(255,255,255,0.88);
-  border: 1px solid rgba(0,0,0,0.06);
+  background: rgba(46, 66, 53, 0.8);
+  border: 1px solid rgba(212,165,116,0.2);
   border-radius: var(--radius-card);
-  backdrop-filter: saturate(110%);
+  backdrop-filter: blur(10px) saturate(110%);
+  transition: all 0.3s ease;
+}
+
+.intimate-card:hover {
+  background: rgba(46, 66, 53, 0.9);
+  border-color: var(--brass);
+  transform: translateY(-2px);
 }
 
 .elegant-shadow { box-shadow: var(--shadow-soft); }
@@ -101,10 +120,10 @@
 
 /* ========== Buttons ========== */
 .bourbon-button {
-  background: var(--burgundy);
-  color: var(--cream);
+  background: linear-gradient(135deg, var(--brass) 0%, #E6B886 100%);
+  color: var(--burgundy);
   border: 1px solid var(--brass-45);
-  box-shadow: var(--shadow-bourbon);
+  box-shadow: 0 8px 20px rgba(212,165,116,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
 }
 .bourbon-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .bourbon-button:active { transform: translateY(0); filter: brightness(1.0); }

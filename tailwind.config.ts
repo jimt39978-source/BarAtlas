@@ -11,8 +11,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        background: "#F7F2E8",           // warm app bg
-        foreground: "#2E2E2E",           // charcoal text
+        background: "#1A2D1F",           // dark forest bg
+        foreground: "#F5F1E8",           // cream text
         card: {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
@@ -22,8 +22,8 @@ export default {
           foreground: "var(--popover-foreground)",
         },
         primary: {
-          DEFAULT: "#C9A14A",            // brass
-          foreground: "#4B1E29",         // burgundy - readable on brass
+          DEFAULT: "#D4A574",            // warm gold
+          foreground: "#1A2D1F",         // dark forest - readable on gold
         },
         secondary: {
           DEFAULT: "var(--secondary)",
