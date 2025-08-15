@@ -3,10 +3,10 @@
    Matches classes used in CocktailResults.tsx
    =========================== */
 
-/* Forest Green Header + Dark Background Palette */
+/* Porsche Irish Green Header + Dark Background Palette */
 :root {
-  --burgundy: #0F1B12;         /* Darker richer forest green for headers */
-  --burgundy-2: #1A2D1F;       /* Medium forest for header gradients */
+  --burgundy: #1A4D3A;         /* Porsche Irish Green for headers */
+  --burgundy-2: #2D5F4C;       /* Medium Irish green for header gradients */
   --brass: #D4A574;            /* Bronze/gold accents and borders */
   --brass-20: rgba(212,165,116,0.20);
   --brass-25: rgba(212,165,116,0.25);
