@@ -262,7 +262,7 @@ export default function Home() {
               Home
             </Button>
             <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
-            <div className="text-sm text-gray-500">{userIngredients.length} items</div>
+            <div className="text-sm text-cream">{userIngredients.length} items</div>
           </div>
         </header>
 
