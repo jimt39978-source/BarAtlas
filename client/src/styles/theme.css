@@ -1,0 +1,16 @@
+:root {
+  --bg: #0F1115;
+  --surface: #161A20;
+  --text: #E8ECF4;
+  --muted: #8A93A3;
+  --primary: #C7A66B;
+  --primary-foreground: #0F1115;
+  --secondary: #F06A2D;
+  --secondary-foreground: #0F1115;
+  --border: rgba(255, 255, 255, 0.08);
+  --ring: #C7A66B;
+  --success: #5FA77D;
+  --destructive: #C84C4C;
+  --radius: 14px;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
