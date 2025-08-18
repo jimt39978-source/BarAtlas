@@ -1,4 +1,4 @@
-import { Wine } from "lucide-react";
+import { Martini } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface BuyUsACocktailButtonProps {
@@ -16,10 +16,10 @@ export function BuyUsACocktailButton({ variant = "header", className = "" }: Buy
       <Button
         onClick={handleClick}
         variant="ghost"
-        className={`text-brass hover:text-cream text-sm ${className}`}
+        className={`text-brass hover:text-cream hover:bg-burgundy/20 text-sm transition-colors ${className}`}
         data-testid="button-buy-cocktail-footer"
       >
-        <Wine className="w-4 h-4 mr-2" />
+        <Martini className="w-4 h-4 mr-1" />
         Buy us a cocktail
       </Button>
     );
@@ -30,11 +30,11 @@ export function BuyUsACocktailButton({ variant = "header", className = "" }: Buy
       onClick={handleClick}
       variant="ghost"
       size="sm"
-      className={`text-brass hover:text-cream p-2 ${className}`}
+      className={`text-brass hover:text-cream hover:bg-burgundy/20 p-2 transition-colors ${className}`}
       title="Buy us a cocktail"
       data-testid="button-buy-cocktail-header"
     >
-      <Wine className="w-4 h-4" />
+      <Martini className="w-4 h-4" />
     </Button>
   );
 }
