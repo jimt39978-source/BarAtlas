@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -289,9 +289,12 @@ export default function Home() {
                 {/* Manual Setup Card */}
                 <Card className="p-4 flex flex-col justify-between stock-card">
                   <div>
-                    <h3 className="text-lg font-semibold">Manual Setup</h3>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Browse and select ingredients from our curated catalog of 150+ items.
+                    <h3 className="text-lg font-semibold flex items-center">
+                      <Settings className="w-5 h-5 mr-2 text-brass" />
+                      Manual Setup
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">
+                      Browse and select from our curated catalog of 150+ premium ingredients.
                     </p>
                   </div>
                   <div className="mt-4">
