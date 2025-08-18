@@ -177,7 +177,12 @@ export default function Home() {
   // Load saved bar mutation
   const loadSavedBarMutation = useMutation({
     mutationFn: async (name: string) => {
-      const savedBar: SavedBar = await apiRequest("GET", `/api/saved-bars/${encodeURIComponent(name)}`, {});
+      const response = await fetch(`/api/saved-bars/${encodeURIComponent(name)}`);
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to load saved bar');
+      }
+      const savedBar: SavedBar = await response.json();
       return savedBar;
     },
     onSuccess: (savedBar: SavedBar) => {
