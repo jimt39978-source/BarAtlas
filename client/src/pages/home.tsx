@@ -324,20 +324,20 @@ export default function Home() {
                     </h3>
                     <div className="flex gap-2 items-center">
                       <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
-                        <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream" data-testid="select-saved-bar">
-                          <SelectValue placeholder="Choose a saved bar..." />
+                        <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream focus:ring-brass/50 focus:border-brass/50" data-testid="select-saved-bar">
+                          <SelectValue placeholder="Choose a saved bar..." className="text-cream font-medium" />
                         </SelectTrigger>
                         <SelectContent className="stock-card border-brass/30">
                           {savedBars.map((savedBar) => (
                             <SelectItem 
                               key={savedBar.name} 
                               value={savedBar.name}
-                              className="text-cream hover:bg-burgundy/20 cursor-pointer"
+                              className="text-cream hover:bg-burgundy/20 cursor-pointer focus:bg-burgundy/20 focus:text-cream"
                               data-testid={`option-bar-${savedBar.name}`}
                             >
-                              <div className="flex justify-between w-full">
-                                <span>{savedBar.name}</span>
-                                <span className="text-xs text-muted ml-2">
+                              <div className="flex justify-between items-center w-full">
+                                <span className="font-medium text-cream">{savedBar.name}</span>
+                                <span className="text-xs text-brass ml-3 font-normal">
                                   {savedBar.ingredients.length} items
                                 </span>
                               </div>
