@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
+import { BuyMeCoffeeButton } from "@/components/BuyMeCoffeeButton";
 
 type View = "landing" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
 type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
@@ -368,7 +369,10 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="py-6">
-          <div className="max-w-md mx-auto px-6">
+          <div className="max-w-md mx-auto px-6 space-y-3">
+            <div className="text-center">
+              <BuyMeCoffeeButton variant="footer" />
+            </div>
             <p className="text-center text-xs text-gray-400">
               Powered by AI • Made for home bartenders
             </p>
@@ -408,7 +412,10 @@ export default function Home() {
               Home
             </Button>
             <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
-            <div className="text-sm text-cream">{userIngredients.length} items</div>
+            <div className="flex items-center gap-2">
+              <div className="text-sm text-cream">{userIngredients.length} items</div>
+              <BuyMeCoffeeButton />
+            </div>
           </div>
         </header>
 
@@ -707,8 +714,11 @@ export default function Home() {
               Back to Inventory
             </Button>
             <h1 className="text-xl font-semibold text-secondary-foreground">Your Cocktails</h1>
-            <div className="text-sm text-cream">
-              {cocktails.exactMatches.length + cocktails.twists.length} recipes
+            <div className="flex items-center gap-2">
+              <div className="text-sm text-cream">
+                {cocktails.exactMatches.length + cocktails.twists.length} recipes
+              </div>
+              <BuyMeCoffeeButton />
             </div>
           </div>
         </header>
