@@ -628,8 +628,7 @@ export default function Home() {
                       className="bourbon-button font-medium py-3 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
                       data-testid="button-generate-cocktails"
                     >
-                      <Martini className="w-4 h-4 mr-1" />
-                      <Sparkles className="w-3 h-3 mr-2" />
+                      <Sparkles className="w-4 h-4 mr-2" />
                       {generateCocktailsMutation.isPending ? "Generating..." : "Generate Cocktails"}
                     </Button>
                   </div>
