@@ -273,7 +273,7 @@ export default function Home() {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 flex flex-col justify-center px-6">
+        <main className="flex-1 flex flex-col justify-center px-6 pt-12">
           <div className="max-w-md mx-auto w-full space-y-8">
             
             {/* Welcome Message */}
