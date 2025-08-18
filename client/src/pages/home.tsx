@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3 } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -601,20 +601,27 @@ export default function Home() {
             
             {/* Selected Ingredients Summary */}
             {userIngredients.length > 0 && (
-              <div className="mt-8 max-w-2xl mx-auto space-y-6">
-                <Card className="stock-card">
+              <div className="mt-8 w-full space-y-6">
+                <Card className="stock-card mx-auto max-w-4xl">
                   <CardHeader>
                     <CardTitle className="text-center text-cream">Your Bar Inventory ({userIngredients.length} items)</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 justify-center">
                       {userIngredients.map((ingredient: string) => (
-                        <span
+                        <div
                           key={ingredient}
-                          className="px-3 py-1 bg-brass text-burgundy text-sm rounded-full font-medium"
+                          className="flex items-center gap-1 px-3 py-1 bg-brass text-burgundy text-sm rounded-full font-medium"
                         >
-                          {ingredient}
-                        </span>
+                          <span>{ingredient}</span>
+                          <button
+                            onClick={() => handleRemoveIngredient(ingredient)}
+                            className="ml-1 p-0.5 hover:bg-burgundy/20 rounded-full transition-colors"
+                            data-testid={`button-remove-${ingredient.replace(/\s+/g, '-').toLowerCase()}`}
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
                       ))}
                     </div>
                   </CardContent>
