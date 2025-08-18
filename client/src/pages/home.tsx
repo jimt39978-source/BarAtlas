@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3 } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, Bottle } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -290,7 +290,7 @@ export default function Home() {
                 <Card className="p-4 flex flex-col justify-between stock-card">
                   <div>
                     <h3 className="text-lg font-semibold flex items-center">
-                      <BarChart3 className="w-5 h-5 mr-2 text-brass" />
+                      <Bottle className="w-5 h-5 mr-2 text-brass" />
                       Setup My Bar
                     </h3>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">
