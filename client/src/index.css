@@ -43,6 +43,7 @@
   --ios-blue: hsl(207, 100%, 50%);
   --near-black: hsl(220, 9%, 11%);
   --light-gray: hsl(240, 5%, 96%);
+  --forest-hunter: #1B3B2F;
 }
 
 .dark {
@@ -109,5 +110,25 @@
   
   .bg-light-gray {
     background-color: var(--light-gray);
+  }
+
+  .forest-panel {
+    background:
+      radial-gradient(1200px 400px at 50% -20%, rgba(212,165,116,0.20), transparent 60%),
+      linear-gradient(135deg, var(--forest-hunter) 0%, #2A3D30 100%);
+    color: #F5E6D3;
+    border-bottom: 2px solid rgba(212,165,116,0.3);
+    position: relative;
+  }
+
+  .forest-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #D4A574, transparent);
+    opacity: 0.6;
   }
 }
