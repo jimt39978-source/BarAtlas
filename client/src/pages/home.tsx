@@ -320,7 +320,7 @@ export default function Home() {
                   <div>
                     <h3 className="text-lg font-semibold flex items-center mb-2">
                       <FolderOpen className="w-5 h-5 mr-2 text-brass" />
-                      Load Saved Bar ({savedBars.length})
+                      Load Saved Bar
                     </h3>
                     <div className="flex gap-2 items-center">
                       <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
