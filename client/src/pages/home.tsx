@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -32,6 +33,7 @@ export default function Home() {
   const [cocktails, setCocktails] = useState<CocktailCategories | null>(null);
   const [showSaveBarDialog, setShowSaveBarDialog] = useState(false);
   const [saveBarName, setSaveBarName] = useState("");
+  const [selectedSavedBar, setSelectedSavedBar] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -314,31 +316,43 @@ export default function Home() {
 
               {/* Load Saved Bar Card */}
               {savedBars && savedBars.length > 0 && (
-                <Card className="p-4 stock-card">
+                <Card className="p-3 stock-card">
                   <div>
-                    <h3 className="text-lg font-semibold flex items-center">
+                    <h3 className="text-lg font-semibold flex items-center mb-2">
                       <FolderOpen className="w-5 h-5 mr-2 text-brass" />
-                      Load Saved Bar
+                      Load Saved Bar ({savedBars.length})
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1 mb-3">
-                      Choose from your {savedBars.length} saved bar setup{savedBars.length !== 1 ? 's' : ''}
-                    </p>
-                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                      {savedBars.map((savedBar) => (
-                        <Button
-                          key={savedBar.name}
-                          onClick={() => loadSavedBarMutation.mutate(savedBar.name)}
-                          disabled={loadSavedBarMutation.isPending}
-                          variant="outline"
-                          className="text-left p-3 h-auto flex flex-col items-start space-y-1 bg-burgundy/10 hover:bg-burgundy/20 text-cream border-brass/30 hover:border-brass/50"
-                          data-testid={`button-load-bar-${savedBar.name}`}
-                        >
-                          <div className="font-medium text-sm">{savedBar.name}</div>
-                          <div className="text-xs text-muted opacity-80">
-                            {savedBar.ingredients.length} ingredients
-                          </div>
-                        </Button>
-                      ))}
+                    <div className="flex gap-2 items-center">
+                      <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
+                        <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream" data-testid="select-saved-bar">
+                          <SelectValue placeholder="Choose a saved bar..." />
+                        </SelectTrigger>
+                        <SelectContent className="stock-card border-brass/30">
+                          {savedBars.map((savedBar) => (
+                            <SelectItem 
+                              key={savedBar.name} 
+                              value={savedBar.name}
+                              className="text-cream hover:bg-burgundy/20 cursor-pointer"
+                              data-testid={`option-bar-${savedBar.name}`}
+                            >
+                              <div className="flex justify-between w-full">
+                                <span>{savedBar.name}</span>
+                                <span className="text-xs text-muted ml-2">
+                                  {savedBar.ingredients.length} items
+                                </span>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        onClick={() => selectedSavedBar && loadSavedBarMutation.mutate(selectedSavedBar)}
+                        disabled={!selectedSavedBar || loadSavedBarMutation.isPending}
+                        className="bourbon-button px-4 py-2"
+                        data-testid="button-load-selected-bar"
+                      >
+                        {loadSavedBarMutation.isPending ? "Loading..." : "Load"}
+                      </Button>
                     </div>
                   </div>
                 </Card>
@@ -602,7 +616,7 @@ export default function Home() {
                     <Button
                       onClick={() => setShowSaveBarDialog(true)}
                       disabled={saveBarMutation.isPending}
-                      className="bourbon-button font-medium py-3 px-6 rounded-2xl transition-colors duration-200"
+                      className="bourbon-button font-medium py-3 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
                       data-testid="button-save-bar"
                     >
                       <Save className="w-4 h-4 mr-2" />
