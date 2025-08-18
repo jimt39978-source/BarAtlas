@@ -109,7 +109,7 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
             multiple
             onChange={onFileChange}
           />
-          <p className="text-xs text-muted-foreground">Tip: one wide shelf + one close label shot.</p>
+          <p className="text-xs text-muted-foreground">Tip: take a wide shot showing bottle labels clearly.</p>
           <Button disabled={loading || files.length === 0} onClick={analyze}>
             {loading ? "Analyzing…" : "Analyze Photos"}
           </Button>
