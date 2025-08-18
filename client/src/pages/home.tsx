@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -156,6 +156,8 @@ export default function Home() {
       });
     },
     onSuccess: () => {
+      // Invalidate saved bars cache to refetch the updated list
+      queryClient.invalidateQueries({ queryKey: ["/api/saved-bars"] });
       toast({
         title: "Success",
         description: `Bar "${saveBarName}" saved successfully!`,
@@ -199,10 +201,9 @@ export default function Home() {
     },
   });
 
-  // Get all saved bars
+  // Get all saved bars - always fetch when component mounts
   const { data: savedBars } = useQuery<SavedBar[]>({
     queryKey: ["/api/saved-bars"],
-    enabled: currentView === "landing",
   });
 
   const handleAddIngredient = (ingredientName: string) => {
@@ -323,7 +324,8 @@ export default function Home() {
                           key={savedBar.name}
                           onClick={() => loadSavedBarMutation.mutate(savedBar.name)}
                           disabled={loadSavedBarMutation.isPending}
-                          className="text-left p-3 h-auto flex flex-col items-start space-y-1 bg-brass-10 hover:bg-brass-20 text-cream border border-brass-30"
+                          variant="outline"
+                          className="text-left p-3 h-auto flex flex-col items-start space-y-1 bg-burgundy/10 hover:bg-burgundy/20 text-cream border-brass/30 hover:border-brass/50"
                           data-testid={`button-load-bar-${savedBar.name}`}
                         >
                           <div className="font-medium text-sm">{savedBar.name}</div>
@@ -621,6 +623,9 @@ export default function Home() {
           <DialogContent className="stock-card max-w-md">
             <DialogHeader>
               <DialogTitle className="text-cream">Save Your Bar</DialogTitle>
+              <DialogDescription className="text-muted">
+                Save your current bar inventory to easily reload it later.
+              </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div>
