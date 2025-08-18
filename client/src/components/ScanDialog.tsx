@@ -94,7 +94,7 @@ export function ScanDialog({ open, onOpenChange, onScanComplete }: Props) {
           <div>
             <h3 className="text-xl font-semibold">Scan your bar</h3>
             <p className="text-sm text-muted-foreground">
-              Take <b>2 photos</b> from slightly different angles, in good light, straight-on.
+              Take <b>1 photo</b> in good light, straight-on.
             </p>
           </div>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Close</Button>
