@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertIngredientSchema, type CocktailCategories } from "@shared/schema";
+import { insertIngredientSchema, insertSavedBarSchema, type CocktailCategories } from "@shared/schema";
 import { generateTwists } from "./openai";
 import { recipeLibrary } from "./recipeLibrary";
 import { z } from "zod";
@@ -71,6 +71,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(inventory);
     } catch (error) {
       res.status(500).json({ message: "Failed to update bar inventory" });
+    }
+  });
+
+  // Get all saved bars
+  app.get("/api/saved-bars", async (req, res) => {
+    try {
+      const savedBars = await storage.getSavedBars();
+      res.json(savedBars);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch saved bars" });
+    }
+  });
+
+  // Get saved bar by name
+  app.get("/api/saved-bars/:name", async (req, res) => {
+    try {
+      const { name } = req.params;
+      const savedBar = await storage.getSavedBarByName(name);
+      if (!savedBar) {
+        return res.status(404).json({ message: "Saved bar not found" });
+      }
+      res.json(savedBar);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch saved bar" });
+    }
+  });
+
+  // Save current bar inventory with a name
+  app.post("/api/saved-bars", async (req, res) => {
+    try {
+      const validatedData = insertSavedBarSchema.parse(req.body);
+      
+      // Validate name length (minimum 5 characters)
+      if (validatedData.name.length < 5) {
+        return res.status(400).json({ message: "Bar name must be at least 5 characters long" });
+      }
+
+      const savedBar = await storage.createSavedBar(validatedData);
+      res.json(savedBar);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid saved bar data", errors: error.errors });
+      } else if (error instanceof Error && error.message.includes("already exists")) {
+        res.status(409).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to save bar" });
+      }
     }
   });
 

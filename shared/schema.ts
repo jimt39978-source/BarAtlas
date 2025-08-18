@@ -16,6 +16,13 @@ export const barInventory = pgTable("bar_inventory", {
   ingredients: jsonb("ingredients").$type<string[]>().notNull().default([]),
 });
 
+export const savedBars = pgTable("saved_bars", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull().unique(),
+  ingredients: jsonb("ingredients").$type<string[]>().notNull(),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
 export const insertIngredientSchema = createInsertSchema(ingredients).omit({
   id: true,
 });
@@ -24,10 +31,17 @@ export const insertBarInventorySchema = createInsertSchema(barInventory).omit({
   id: true,
 });
 
+export const insertSavedBarSchema = createInsertSchema(savedBars).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertIngredient = z.infer<typeof insertIngredientSchema>;
 export type Ingredient = typeof ingredients.$inferSelect;
 export type InsertBarInventory = z.infer<typeof insertBarInventorySchema>;
 export type BarInventory = typeof barInventory.$inferSelect;
+export type InsertSavedBar = z.infer<typeof insertSavedBarSchema>;
+export type SavedBar = typeof savedBars.$inferSelect;
 
 // Recipe library schemas
 export const recipeIngredientSchema = z.object({

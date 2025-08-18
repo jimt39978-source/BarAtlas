@@ -1,4 +1,4 @@
-import { type Ingredient, type InsertIngredient, type BarInventory, type InsertBarInventory } from "@shared/schema";
+import { type Ingredient, type InsertIngredient, type BarInventory, type InsertBarInventory, type SavedBar, type InsertSavedBar } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
@@ -12,11 +12,17 @@ export interface IStorage {
   // Bar inventory methods
   getBarInventory(sessionId: string): Promise<BarInventory | undefined>;
   updateBarInventory(sessionId: string, ingredients: string[]): Promise<BarInventory>;
+  
+  // Saved bar methods
+  getSavedBars(): Promise<SavedBar[]>;
+  getSavedBarByName(name: string): Promise<SavedBar | undefined>;
+  createSavedBar(savedBar: InsertSavedBar): Promise<SavedBar>;
 }
 
 export class MemStorage implements IStorage {
   private ingredients: Map<string, Ingredient>;
   private barInventories: Map<string, BarInventory>;
+  private savedBars: Map<string, SavedBar>;
   
   // Default pantry items that every session starts with
   private readonly defaultPantryItems = [
@@ -36,6 +42,7 @@ export class MemStorage implements IStorage {
   constructor() {
     this.ingredients = new Map();
     this.barInventories = new Map();
+    this.savedBars = new Map();
     
     // Pre-populate with common cocktail ingredients
     this.seedIngredients();
@@ -128,6 +135,34 @@ export class MemStorage implements IStorage {
     };
     this.barInventories.set(sessionId, barInventory);
     return barInventory;
+  }
+
+  async getSavedBars(): Promise<SavedBar[]> {
+    return Array.from(this.savedBars.values()).sort((a, b) => 
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  }
+
+  async getSavedBarByName(name: string): Promise<SavedBar | undefined> {
+    return Array.from(this.savedBars.values()).find(bar => bar.name === name);
+  }
+
+  async createSavedBar(insertSavedBar: InsertSavedBar): Promise<SavedBar> {
+    // Check if name already exists
+    const existing = await this.getSavedBarByName(insertSavedBar.name);
+    if (existing) {
+      throw new Error(`A bar with the name "${insertSavedBar.name}" already exists`);
+    }
+
+    const id = randomUUID();
+    const savedBar: SavedBar = {
+      id,
+      name: insertSavedBar.name,
+      ingredients: [...insertSavedBar.ingredients] as string[],
+      createdAt: new Date().toISOString(),
+    };
+    this.savedBars.set(id, savedBar);
+    return savedBar;
   }
 }
 
