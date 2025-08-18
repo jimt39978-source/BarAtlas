@@ -227,7 +227,7 @@ img, .img-cover {
 
 .stock-card:hover {
   border-color: var(--brass) !important;
-  box-shadow: 0 4px 20px rgba(212,165,116,0.2) !important;
+  box-shadow: 0 8px 32px rgba(212,165,116,0.4), 0 0 0 1px var(--brass-25) !important;
 }
 
 /* Plus sign buttons styling for ingredient selection */

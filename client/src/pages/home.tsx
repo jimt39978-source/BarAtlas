@@ -499,7 +499,7 @@ export default function Home() {
               Back to Inventory
             </Button>
             <h1 className="text-xl font-semibold text-secondary-foreground">Your Cocktails</h1>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-sm text-cream">
               {cocktails.exactMatches.length + cocktails.twists.length} recipes
             </div>
           </div>
@@ -511,30 +511,30 @@ export default function Home() {
             {/* Exact Matches */}
             {cocktails.exactMatches.length > 0 && (
               <div>
-                <h2 className="text-2xl font-bold text-green-600 mb-4">Exact Matches ({cocktails.exactMatches.length})</h2>
-                <p className="text-gray-600 mb-4">Classic recipes you can make right now with your ingredients</p>
+                <h2 className="text-2xl font-bold text-brass mb-4">Exact Matches ({cocktails.exactMatches.length})</h2>
+                <p className="text-muted mb-4">Classic recipes you can make right now with your ingredients</p>
                 <div className="grid gap-4 md:grid-cols-2">
                   {cocktails.exactMatches.map((cocktail, index) => (
-                    <Card key={index} className="border-green-200">
+                    <Card key={index} className="stock-card">
                       <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2">
+                        <CardTitle className="text-lg flex items-center gap-2 text-cream">
                           {cocktail.name}
-                          <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Classic</span>
+                          <span className="text-xs bg-brass text-burgundy px-2 py-1 rounded-full font-medium">Classic</span>
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         {cocktail.tags && (
                           <div className="flex flex-wrap gap-1">
                             {cocktail.tags.map((tag, i) => (
-                              <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                              <span key={i} className="text-xs bg-brass-25 text-cream px-2 py-1 rounded">
                                 {tag}
                               </span>
                             ))}
                           </div>
                         )}
                         <div>
-                          <h4 className="font-medium mb-2">Ingredients:</h4>
-                          <ul className="text-sm space-y-1">
+                          <h4 className="font-medium mb-2 text-cream">Ingredients:</h4>
+                          <ul className="text-sm space-y-1 text-cream">
                             {cocktail.ingredients.map((ing, i) => (
                               <li key={i}>
                                 {ing.amount} {ing.unit} {ing.ingredient}
@@ -543,21 +543,21 @@ export default function Home() {
                           </ul>
                         </div>
                         <div>
-                          <h4 className="font-medium mb-2">Instructions:</h4>
-                          <ol className="text-sm space-y-1 list-decimal list-inside">
+                          <h4 className="font-medium mb-2 text-cream">Instructions:</h4>
+                          <ol className="text-sm space-y-1 list-decimal list-inside text-cream">
                             {cocktail.instructions.map((step, i) => (
                               <li key={i}>{step}</li>
                             ))}
                           </ol>
                         </div>
                         {cocktail.glassware && (
-                          <p className="text-sm text-gray-600">Serve in: {cocktail.glassware}</p>
+                          <p className="text-sm text-muted">Serve in: {cocktail.glassware}</p>
                         )}
                         {cocktail.garnish && (
-                          <p className="text-sm text-gray-600">Garnish: {cocktail.garnish}</p>
+                          <p className="text-sm text-muted">Garnish: {cocktail.garnish}</p>
                         )}
                         {cocktail.notes && (
-                          <p className="text-sm italic text-gray-500">{cocktail.notes}</p>
+                          <p className="text-sm italic text-muted">{cocktail.notes}</p>
                         )}
                       </CardContent>
                     </Card>
@@ -569,21 +569,21 @@ export default function Home() {
             {/* Creative Twists */}
             {cocktails.twists.length > 0 && (
               <div>
-                <h2 className="text-2xl font-bold text-purple-600 mb-4">Creative Twists ({cocktails.twists.length})</h2>
-                <p className="text-gray-600 mb-4">AI-generated variations and creative interpretations</p>
+                <h2 className="text-2xl font-bold text-brass mb-4">Creative Twists ({cocktails.twists.length})</h2>
+                <p className="text-muted mb-4">AI-generated variations and creative interpretations</p>
                 <div className="grid gap-4 md:grid-cols-2">
                   {cocktails.twists.map((cocktail, index) => (
-                    <Card key={index} className="border-purple-200">
+                    <Card key={index} className="stock-card">
                       <CardHeader>
-                        <CardTitle className="text-lg flex items-center gap-2">
+                        <CardTitle className="text-lg flex items-center gap-2 text-cream">
                           {cocktail.name}
-                          <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">AI Twist</span>
+                          <span className="text-xs bg-burgundy text-brass px-2 py-1 rounded-full font-medium">AI Twist</span>
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         <div>
-                          <h4 className="font-medium mb-2">Ingredients:</h4>
-                          <ul className="text-sm space-y-1">
+                          <h4 className="font-medium mb-2 text-cream">Ingredients:</h4>
+                          <ul className="text-sm space-y-1 text-cream">
                             {cocktail.ingredients.map((ing, i) => (
                               <li key={i}>
                                 {ing.amount} {ing.unit} {ing.ingredient}
@@ -592,23 +592,23 @@ export default function Home() {
                           </ul>
                         </div>
                         <div>
-                          <h4 className="font-medium mb-2">Instructions:</h4>
-                          <ol className="text-sm space-y-1 list-decimal list-inside">
+                          <h4 className="font-medium mb-2 text-cream">Instructions:</h4>
+                          <ol className="text-sm space-y-1 list-decimal list-inside text-cream">
                             {cocktail.instructions.map((step, i) => (
                               <li key={i}>{step}</li>
                             ))}
                           </ol>
                         </div>
                         {cocktail.glassware && (
-                          <p className="text-sm text-gray-600">Serve in: {cocktail.glassware}</p>
+                          <p className="text-sm text-muted">Serve in: {cocktail.glassware}</p>
                         )}
                         {cocktail.garnish && (
-                          <p className="text-sm text-gray-600">Garnish: {cocktail.garnish}</p>
+                          <p className="text-sm text-muted">Garnish: {cocktail.garnish}</p>
                         )}
                         {cocktail.notes && (
-                          <div className="bg-purple-50 p-3 rounded-lg">
-                            <p className="text-sm text-purple-700 font-medium">The Twist:</p>
-                            <p className="text-sm text-purple-600">{cocktail.notes}</p>
+                          <div className="bg-brass-25 p-3 rounded-lg">
+                            <p className="text-sm text-brass font-medium">The Twist:</p>
+                            <p className="text-sm text-cream">{cocktail.notes}</p>
                           </div>
                         )}
                       </CardContent>
@@ -621,8 +621,8 @@ export default function Home() {
             {/* No Results */}
             {cocktails.exactMatches.length === 0 && cocktails.twists.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-gray-500 text-lg">No cocktails found with your current ingredients.</p>
-                <p className="text-gray-400 text-sm mt-2">Try adding more ingredients to discover new recipes!</p>
+                <p className="text-cream text-lg">No cocktails found with your current ingredients.</p>
+                <p className="text-muted text-sm mt-2">Try adding more ingredients to discover new recipes!</p>
               </div>
             )}
 
