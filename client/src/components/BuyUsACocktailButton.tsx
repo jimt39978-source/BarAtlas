@@ -1,12 +1,12 @@
-import { Coffee } from "lucide-react";
+import { Wine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface BuyMeCoffeeButtonProps {
+interface BuyUsACocktailButtonProps {
   variant?: "footer" | "header";
   className?: string;
 }
 
-export function BuyMeCoffeeButton({ variant = "header", className = "" }: BuyMeCoffeeButtonProps) {
+export function BuyUsACocktailButton({ variant = "header", className = "" }: BuyUsACocktailButtonProps) {
   const handleClick = () => {
     window.open("https://buymeacoffee.com/your-username", "_blank", "noopener,noreferrer");
   };
@@ -17,10 +17,10 @@ export function BuyMeCoffeeButton({ variant = "header", className = "" }: BuyMeC
         onClick={handleClick}
         variant="ghost"
         className={`text-brass hover:text-cream text-sm ${className}`}
-        data-testid="button-buy-coffee-footer"
+        data-testid="button-buy-cocktail-footer"
       >
-        <Coffee className="w-4 h-4 mr-2" />
-        Support the Developer
+        <Wine className="w-4 h-4 mr-2" />
+        Buy us a cocktail
       </Button>
     );
   }
@@ -31,10 +31,10 @@ export function BuyMeCoffeeButton({ variant = "header", className = "" }: BuyMeC
       variant="ghost"
       size="sm"
       className={`text-brass hover:text-cream p-2 ${className}`}
-      title="Buy me a coffee"
-      data-testid="button-buy-coffee-header"
+      title="Buy us a cocktail"
+      data-testid="button-buy-cocktail-header"
     >
-      <Coffee className="w-4 h-4" />
+      <Wine className="w-4 h-4" />
     </Button>
   );
 }

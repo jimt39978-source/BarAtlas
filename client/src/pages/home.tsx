@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
-import { BuyMeCoffeeButton } from "@/components/BuyMeCoffeeButton";
+import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
 
 type View = "landing" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
 type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
@@ -371,7 +371,7 @@ export default function Home() {
         <footer className="py-6">
           <div className="max-w-md mx-auto px-6 space-y-3">
             <div className="text-center">
-              <BuyMeCoffeeButton variant="footer" />
+              <BuyUsACocktailButton variant="footer" />
             </div>
             <p className="text-center text-xs text-gray-400">
               Powered by AI • Made for home bartenders
@@ -414,7 +414,7 @@ export default function Home() {
             <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
             <div className="flex items-center gap-2">
               <div className="text-sm text-cream">{userIngredients.length} items</div>
-              <BuyMeCoffeeButton />
+              <BuyUsACocktailButton />
             </div>
           </div>
         </header>
@@ -718,7 +718,7 @@ export default function Home() {
               <div className="text-sm text-cream">
                 {cocktails.exactMatches.length + cocktails.twists.length} recipes
               </div>
-              <BuyMeCoffeeButton />
+              <BuyUsACocktailButton />
             </div>
           </div>
         </header>
