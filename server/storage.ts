@@ -2,6 +2,9 @@ import { type Ingredient, type InsertIngredient, type BarInventory, type InsertB
 import { randomUUID } from "crypto";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { db } from "./db";
+import { ingredients, barInventory, savedBars } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Ingredient methods
@@ -166,4 +169,83 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  private memStorage: MemStorage;
+
+  constructor() {
+    // Use MemStorage for ingredients and bar inventories (existing functionality)
+    // Use database only for saved bars (persistent data)
+    this.memStorage = new MemStorage();
+  }
+
+  // Delegate ingredient methods to MemStorage
+  async getIngredients(): Promise<Ingredient[]> {
+    return this.memStorage.getIngredients();
+  }
+
+  async getIngredientsByType(): Promise<Record<string, Record<string, Ingredient[]>>> {
+    return this.memStorage.getIngredientsByType();
+  }
+
+  async createIngredient(ingredient: InsertIngredient): Promise<Ingredient> {
+    return this.memStorage.createIngredient(ingredient);
+  }
+
+  // Delegate bar inventory methods to MemStorage
+  async getBarInventory(sessionId: string): Promise<BarInventory | undefined> {
+    return this.memStorage.getBarInventory(sessionId);
+  }
+
+  async updateBarInventory(sessionId: string, ingredients: string[]): Promise<BarInventory> {
+    return this.memStorage.updateBarInventory(sessionId, ingredients);
+  }
+
+  // Use database for saved bars (persistent)
+  async getSavedBars(): Promise<SavedBar[]> {
+    try {
+      const bars = await db.select().from(savedBars).orderBy(savedBars.createdAt);
+      return bars.reverse(); // Most recent first
+    } catch (error) {
+      console.error("Database error in getSavedBars:", error);
+      return [];
+    }
+  }
+
+  async getSavedBarByName(name: string): Promise<SavedBar | undefined> {
+    try {
+      const [bar] = await db.select().from(savedBars).where(eq(savedBars.name, name));
+      return bar || undefined;
+    } catch (error) {
+      console.error("Database error in getSavedBarByName:", error);
+      return undefined;
+    }
+  }
+
+  async createSavedBar(insertSavedBar: InsertSavedBar): Promise<SavedBar> {
+    try {
+      // Check if name already exists
+      const existing = await this.getSavedBarByName(insertSavedBar.name);
+      if (existing) {
+        throw new Error(`A bar with the name "${insertSavedBar.name}" already exists`);
+      }
+
+      const [savedBar] = await db
+        .insert(savedBars)
+        .values({
+          name: insertSavedBar.name,
+          ingredients: insertSavedBar.ingredients,
+        })
+        .returning();
+
+      return savedBar;
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("already exists")) {
+        throw error;
+      }
+      console.error("Database error in createSavedBar:", error);
+      throw new Error("Failed to save bar to database");
+    }
+  }
+}
+
+export const storage = new DatabaseStorage();
