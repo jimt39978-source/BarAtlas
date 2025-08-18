@@ -693,6 +693,15 @@ export default function Home() {
             </div>
           </DialogContent>
         </Dialog>
+
+        {/* Footer */}
+        <footer className="py-6">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="text-center">
+              <BuyUsACocktailButton variant="footer" />
+            </div>
+          </div>
+        </footer>
       </div>
     );
   }
@@ -887,6 +896,15 @@ export default function Home() {
 
           </div>
         </main>
+
+        {/* Footer */}
+        <footer className="py-6">
+          <div className="max-w-4xl mx-auto px-6">
+            <div className="text-center">
+              <BuyUsACocktailButton variant="footer" />
+            </div>
+          </div>
+        </footer>
       </div>
     );
   }
