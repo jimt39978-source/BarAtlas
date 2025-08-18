@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 
@@ -625,9 +625,11 @@ export default function Home() {
                     <Button
                       onClick={() => generateCocktailsMutation.mutate()}
                       disabled={generateCocktailsMutation.isPending}
-                      className="bourbon-button font-medium py-3 px-8 rounded-2xl transition-colors duration-200 text-lg"
+                      className="bourbon-button font-medium py-3 px-6 rounded-2xl transition-colors duration-200 text-lg h-auto"
                       data-testid="button-generate-cocktails"
                     >
+                      <Martini className="w-4 h-4 mr-1" />
+                      <Sparkles className="w-3 h-3 mr-2" />
                       {generateCocktailsMutation.isPending ? "Generating..." : "Generate Cocktails"}
                     </Button>
                   </div>
