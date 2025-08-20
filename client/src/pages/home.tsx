@@ -333,13 +333,16 @@ export default function Home() {
                           <SelectValue placeholder="Type to search or choose a saved bar..." className="text-cream font-medium" />
                         </SelectTrigger>
                         <SelectContent className="stock-card border-brass/30">
-                          <div className="px-2 py-1.5">
+                          <div className="px-2 py-1.5" onMouseDown={(e) => e.preventDefault()}>
                             <Input
                               placeholder="Search bars..."
                               value={savedBarFilter}
                               onChange={(e) => setSavedBarFilter(e.target.value)}
                               className="h-8 bg-transparent border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
                               data-testid="input-filter-bars"
+                              onKeyDown={(e) => e.stopPropagation()}
+                              onFocus={(e) => e.stopPropagation()}
+                              onClick={(e) => e.stopPropagation()}
                             />
                           </div>
                           {savedBars
