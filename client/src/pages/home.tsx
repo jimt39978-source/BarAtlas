@@ -810,7 +810,7 @@ export default function Home() {
                     const isExpanded = expandedRecipes[recipeId];
                     
                     return (
-                      <Card key={index} className="stock-card max-w-2xl mx-auto">
+                      <Card key={index} className="stock-card">
                         <CardHeader 
                           className="cursor-pointer hover:bg-brass-10 transition-colors py-3"
                           onClick={() => toggleRecipe(recipeId)}
@@ -885,7 +885,7 @@ export default function Home() {
                     const isExpanded = expandedRecipes[recipeId];
                     
                     return (
-                      <Card key={index} className="stock-card max-w-2xl mx-auto">
+                      <Card key={index} className="stock-card">
                         <CardHeader 
                           className="cursor-pointer hover:bg-brass-10 transition-colors py-3"
                           onClick={() => toggleRecipe(recipeId)}
