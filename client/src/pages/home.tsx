@@ -353,6 +353,7 @@ export default function Home() {
                           onChange={(e) => setSavedBarFilter(e.target.value)}
                           onFocus={() => setShowSavedBarDropdown(true)}
                           className="bg-burgundy/10 border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
+                          style={{ backgroundColor: 'rgba(75, 30, 41, 0.1)', color: '#F5F1E8' }}
                           data-testid="input-filter-bars"
                         />
                         {showSavedBarDropdown && (
