@@ -356,7 +356,7 @@ export default function Home() {
                           data-testid="input-filter-bars"
                         />
                         {showSavedBarDropdown && (
-                          <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-brass/30 rounded-md shadow-lg z-50 max-h-60 overflow-auto stock-card">
+                          <div className="absolute top-full left-0 right-0 mt-1 bg-burgundy/10 border border-brass/30 rounded-md shadow-lg z-50 max-h-60 overflow-auto stock-card">
                             {savedBars
                               .filter((savedBar) => 
                                 savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
