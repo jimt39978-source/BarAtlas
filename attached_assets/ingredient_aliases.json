@@ -1,0 +1,61 @@
+{
+  "club soda": "soda water",
+  "soda water": "soda water",
+  "sparkling water": "soda water",
+  "seltzer": "soda water",
+
+  "gin": "gin",
+  "london dry gin": "gin",
+  "old tom gin": "gin",
+  "plymouth gin": "gin",
+  "navy strength gin": "gin",
+  "new western gin": "gin",
+
+  "vodka": "vodka",
+
+  "tequila": "tequila",
+  "blanco tequila": "tequila",
+  "silver tequila": "tequila",
+  "reposado tequila": "tequila",
+  "tequila reposado": "tequila",
+  "añejo tequila": "tequila",
+  "anejo tequila": "tequila",
+
+  "whiskey": "whiskey",
+  "whisky": "whiskey",
+  "bourbon": "whiskey",
+  "rye": "whiskey",
+  "scotch": "whiskey",
+  "japanese whisky": "whiskey",
+  "irish whiskey": "whiskey",
+
+  "sweet vermouth": "sweet vermouth",
+  "rosso vermouth": "sweet vermouth",
+  "dry vermouth": "dry vermouth",
+  "bianco vermouth": "bianco vermouth",
+  "blanc vermouth": "bianco vermouth",
+
+  "triple sec": "triple sec",
+  "cointreau": "triple sec",
+  "grand marnier": "triple sec",
+
+  "cocchi americano": "cocchi americano",
+  "lillet blanc": "cocchi americano",
+
+  "campari": "campari",
+  "aperol": "aperol", 
+
+  "espresso": "espresso",
+  "cold brew coffee": "espresso",
+
+  "simple syrup": "simple syrup",
+  "honey": "honey",
+  "honey syrup": "honey",
+  "agave syrup": "agave syrup",
+  "agave nectar": "agave syrup",
+
+  "lemon juice": "lemon juice",
+  "lime juice": "lime juice",
+
+  "club soda water": "soda water"
+}
