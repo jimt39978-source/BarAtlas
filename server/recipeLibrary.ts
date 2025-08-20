@@ -1,6 +1,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { type Recipe, type Cocktail, recipeSchema } from "@shared/schema";
+import { normalizeInventory, hasIngredient } from "./canonicalize";
 
 class RecipeLibrary {
   private recipes: Recipe[] = [];
@@ -193,18 +194,26 @@ export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "")
 
 // 1) Exact matches (ignore garnish/optional)
 export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
+  // ensure inventory is normalized once
+  const invNorm = normalizeInventory(inventory);
+
   return recipes
-    .filter(r => r.ingredients.every(i => (i.optional || i.role === "garnish") ? true : inventory.has(i.name)))
+    .filter(r => r.ingredients.every(i => {
+      if (i.optional || i.role === "garnish") return true;
+      return hasIngredient(i.name, invNorm);
+    }))
     .map(r => toUICocktail(r, "exact"));
 }
 
 // 2) Candidates for AI subs: missing 1–2 required items
 export function twistCandidates(recipes: RecipeSpec[], inventory: Set<string>) {
+  const invNorm = normalizeInventory(inventory);
+
   return recipes
     .map(r => {
       const missing = r.ingredients
         .filter(i => !(i.optional || i.role === "garnish"))
-        .filter(i => !inventory.has(i.name))
+        .filter(i => !hasIngredient(i.name, invNorm))
         .map(i => i.name);
       return { recipe: r, missing };
     })
