@@ -59,15 +59,10 @@ export default function Home() {
 
   // Toggle recipe expansion
   const toggleRecipe = (recipeId: string) => {
-    console.log('Toggling recipe:', recipeId);
-    setExpandedRecipes(prev => {
-      const newState = {
-        ...prev,
-        [recipeId]: !prev[recipeId]
-      };
-      console.log('New expanded state:', newState);
-      return newState;
-    });
+    setExpandedRecipes(prev => ({
+      ...prev,
+      [recipeId]: !prev[recipeId]
+    }));
   };
 
   // Clear expanded recipes when cocktails change
@@ -809,11 +804,10 @@ export default function Home() {
               <div>
                 <h2 className="text-2xl font-bold text-brass mb-4">Exact Matches ({cocktails.exactMatches.length})</h2>
                 <p className="text-muted mb-4">Classic recipes you can make right now with your ingredients</p>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4">
                   {cocktails.exactMatches.map((cocktail, index) => {
                     const recipeId = `exact-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
-                    console.log(`Recipe ${recipeId} expanded:`, isExpanded);
                     
                     return (
                       <Card key={index} className="stock-card">
@@ -885,7 +879,7 @@ export default function Home() {
               <div>
                 <h2 className="text-2xl font-bold text-brass mb-4">Creative Twists ({cocktails.twists.length})</h2>
                 <p className="text-muted mb-4">AI-generated variations and creative interpretations</p>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4">
                   {cocktails.twists.map((cocktail, index) => {
                     const recipeId = `twist-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
