@@ -327,50 +327,57 @@ export default function Home() {
                       <FolderOpen className="w-5 h-5 mr-2 text-brass" />
                       Load Saved Bar
                     </h3>
-                    <div className="space-y-2">
-                      <Input
-                        placeholder="Search saved bars..."
-                        value={savedBarFilter}
-                        onChange={(e) => setSavedBarFilter(e.target.value)}
-                        className="bg-burgundy/10 border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
-                        data-testid="input-filter-bars"
-                      />
-                      <div className="flex gap-2 items-center">
-                        <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
-                          <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream focus:ring-brass/50 focus:border-brass/50" data-testid="select-saved-bar">
-                            <SelectValue placeholder="Choose a saved bar..." className="text-cream font-medium" />
-                          </SelectTrigger>
-                          <SelectContent className="stock-card border-brass/30">
-                            {savedBars
-                              .filter((savedBar) => 
-                                savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
-                              )
-                              .map((savedBar) => (
-                              <SelectItem 
-                                key={savedBar.name} 
-                                value={savedBar.name}
-                                className="text-cream hover:bg-burgundy/20 cursor-pointer focus:bg-burgundy/20 focus:text-cream"
-                                data-testid={`option-bar-${savedBar.name}`}
-                              >
-                                <div className="flex justify-between items-center w-full">
-                                  <span className="font-medium text-cream">{savedBar.name}</span>
-                                  <span className="text-xs text-brass ml-3 font-normal">
-                                    {savedBar.ingredients.length} items
-                                  </span>
-                                </div>
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <Button
-                          onClick={() => selectedSavedBar && loadSavedBarMutation.mutate(selectedSavedBar)}
-                          disabled={!selectedSavedBar || loadSavedBarMutation.isPending}
-                          className="bourbon-button px-4 py-2"
-                          data-testid="button-load-selected-bar"
-                        >
-                          {loadSavedBarMutation.isPending ? "Loading..." : "Load"}
-                        </Button>
-                      </div>
+                    <div className="flex gap-2 items-center">
+                      <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
+                        <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream focus:ring-brass/50 focus:border-brass/50" data-testid="select-saved-bar">
+                          <SelectValue placeholder="Type to search or choose a saved bar..." className="text-cream font-medium" />
+                        </SelectTrigger>
+                        <SelectContent className="stock-card border-brass/30">
+                          <div className="px-2 py-1.5">
+                            <Input
+                              placeholder="Search bars..."
+                              value={savedBarFilter}
+                              onChange={(e) => setSavedBarFilter(e.target.value)}
+                              className="h-8 bg-burgundy/10 border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
+                              data-testid="input-filter-bars"
+                            />
+                          </div>
+                          {savedBars
+                            .filter((savedBar) => 
+                              savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
+                            )
+                            .map((savedBar) => (
+                            <SelectItem 
+                              key={savedBar.name} 
+                              value={savedBar.name}
+                              className="text-cream hover:bg-burgundy/20 cursor-pointer focus:bg-burgundy/20 focus:text-cream"
+                              data-testid={`option-bar-${savedBar.name}`}
+                            >
+                              <div className="flex justify-between items-center w-full">
+                                <span className="font-medium text-cream">{savedBar.name}</span>
+                                <span className="text-xs text-brass ml-3 font-normal">
+                                  {savedBar.ingredients.length} items
+                                </span>
+                              </div>
+                            </SelectItem>
+                          ))}
+                          {savedBars.filter((savedBar) => 
+                            savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
+                          ).length === 0 && savedBarFilter && (
+                            <div className="px-2 py-1.5 text-sm text-muted-foreground">
+                              No bars found matching "{savedBarFilter}"
+                            </div>
+                          )}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        onClick={() => selectedSavedBar && loadSavedBarMutation.mutate(selectedSavedBar)}
+                        disabled={!selectedSavedBar || loadSavedBarMutation.isPending}
+                        className="bourbon-button px-4 py-2"
+                        data-testid="button-load-selected-bar"
+                      >
+                        {loadSavedBarMutation.isPending ? "Loading..." : "Load"}
+                      </Button>
                     </div>
                   </div>
                 </Card>
