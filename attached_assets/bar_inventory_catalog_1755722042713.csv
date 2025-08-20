@@ -1,0 +1,215 @@
+type,sub-type,item
+Bar Pantry,Bitters,Angostura Bitters
+Bar Pantry,Bitters,Aromatic Bitters
+Bar Pantry,Bitters,Cardamom Bitters
+Bar Pantry,Bitters,Celery Bitters
+Bar Pantry,Bitters,Chocolate Bitters
+Bar Pantry,Bitters,Cinnamon Tincture
+Bar Pantry,Bitters,Grapefruit Bitters
+Bar Pantry,Bitters,Lavender Bitters
+Bar Pantry,Bitters,Old Fashioned Bitters
+Bar Pantry,Bitters,Orange Bitters
+Bar Pantry,Bitters,Peychaud�s Bitters
+Bar Pantry,Fresh Produce / Herbs,Apple
+Bar Pantry,Fresh Produce / Herbs,Basil Leaves
+Bar Pantry,Fresh Produce / Herbs,Blackberry
+Bar Pantry,Fresh Produce / Herbs,Blueberry
+Bar Pantry,Fresh Produce / Herbs,Celery
+Bar Pantry,Fresh Produce / Herbs,Cherry
+Bar Pantry,Fresh Produce / Herbs,Cranberry
+Bar Pantry,Fresh Produce / Herbs,Cinnamon
+Bar Pantry,Fresh Produce / Herbs,Cucumber
+Bar Pantry,Fresh Produce / Herbs,Egg/Egg white
+Bar Pantry,Fresh Produce / Herbs,Fig
+Bar Pantry,Fresh Produce / Herbs,Grapefruit
+Bar Pantry,Fresh Produce / Herbs,Jalapeño
+Bar Pantry,Fresh Produce / Herbs,Butter
+Bar Pantry,Fresh Produce / Herbs,Lemon
+Bar Pantry,Fresh Produce / Herbs,Lime
+Bar Pantry,Fresh Produce / Herbs,Luxardo Maraschino Cherries
+Bar Pantry,Fresh Produce / Herbs,Mint Leaves
+Bar Pantry,Fresh Produce / Herbs,Olive
+Bar Pantry,Fresh Produce / Herbs,Orange
+Bar Pantry,Fresh Produce / Herbs,Pineapple
+Bar Pantry,Fresh Produce / Herbs,Raspberry
+Bar Pantry,Fresh Produce / Herbs,Rosemary Sprigs
+Bar Pantry,Fresh Produce / Herbs,Strawberries
+Bar Pantry,Fresh Produce / Herbs,Tangerine
+Bar Pantry,Garnishes / Other,Black Pepper
+Bar Pantry,Garnishes / Other,Cocktail Onions
+Bar Pantry,Garnishes / Other,Crushed Ice
+Bar Pantry,Garnishes / Other,Brown Sugar
+Bar Pantry,Garnishes / Other,Edible Flowers
+Bar Pantry,Garnishes / Other,Ground Cinnamon
+Bar Pantry,Garnishes / Other,Ice Cubes
+Bar Pantry,Garnishes / Other,Kosher Salt
+Bar Pantry,Garnishes / Other,Tabasco Sauce
+Bar Pantry,Garnishes / Other,Worcestershire Sauce
+Bar Pantry,Garnishes / Other,Large Ice Sphere
+Bar Pantry,Garnishes / Other,Olives
+Bar Pantry,Garnishes / Other,Sea Salt
+Bar Pantry,Garnishes / Other,White Sugar
+Bar Pantry,Garnishes / Other,Whole Nutmeg
+Bar Pantry,Mixers,Apple Juice
+Bar Pantry,Mixers,Black Tea
+Bar Pantry,Mixers,Chai Tea
+Bar Pantry,Mixers,Club Soda
+Bar Pantry,Mixers,Coconut Water
+Bar Pantry,Mixers,Coffee
+Bar Pantry,Mixers,Cola
+Bar Pantry,Mixers,Cold Brew Coffee
+Bar Pantry,Mixers,Cranberry Juice
+Bar Pantry,Mixers,Cream
+Bar Pantry,Mixers,Espresso
+Bar Pantry,Mixers,Ginger Ale
+Bar Pantry,Mixers,Ginger Beer
+Bar Pantry,Mixers,Grapefruit Juice
+Bar Pantry,Mixers,Green Tea
+Bar Pantry,Mixers,Heavy Cream
+Bar Pantry,Mixers,Instant Coffee
+Bar Pantry,Mixers,Lemon Juice
+Bar Pantry,Mixers,Lemonade
+Bar Pantry,Mixers,Lime Juice
+Bar Pantry,Mixers,Orange Juice
+Bar Pantry,Mixers,Passion Fruit Puree
+Bar Pantry,Mixers,Peach Puree
+Bar Pantry,Mixers,Pineapple Juice
+Bar Pantry,Mixers,Ruby Red Grapefruit Juice
+Bar Pantry,Mixers,Sparkling Water
+Bar Pantry,Mixers,Tomato Juice
+Bar Pantry,Mixers,Tonic Water
+Bar Pantry,Mixers,Whipped Cream
+Bar Pantry,Syrups / Sweeteners,Agave Nectar
+Bar Pantry,Syrups / Sweeteners,Agave Syrup
+Bar Pantry,Syrups / Sweeteners,Cinnamon Syrup
+Bar Pantry,Syrups / Sweeteners,Demerara Syrup
+Bar Pantry,Syrups / Sweeteners,Falernum
+Bar Pantry,Syrups / Sweeteners,Ginger Syrup
+Bar Pantry,Syrups / Sweeteners,Grenadine
+Bar Pantry,Syrups / Sweeteners,Honey Liqueur
+Bar Pantry,Syrups / Sweeteners,Honey Syrup
+Bar Pantry,Syrups / Sweeteners,Honeydew Melon Juice
+Bar Pantry,Syrups / Sweeteners,Maple Syrup
+Bar Pantry,Syrups / Sweeteners,Orgeat
+Bar Pantry,Syrups / Sweeteners,Orgeat Syrup
+Bar Pantry,Syrups / Sweeteners,Raspberry Syrup
+Bar Pantry,Syrups / Sweeteners,Rice Syrup
+Bar Pantry,Syrups / Sweeteners,Rich Simple Syrup
+Bar Pantry,Syrups / Sweeteners,Simple Syrup
+Bar Pantry,Syrups / Sweeteners,Vanilla Syrup
+Liqueurs,Amaro / Bitter Liqueur,Amaro Montenegro
+Liqueurs,Amaro / Bitter Liqueur,Aperol
+Liqueurs,Amaro / Bitter Liqueur,Averna
+Liqueurs,Amaro / Bitter Liqueur,Campari
+Liqueurs,Amaro / Bitter Liqueur,Cynar
+Liqueurs,Amaro / Bitter Liqueur,Dolin Génépy
+Liqueurs,Amaro / Bitter Liqueur,Fernet-Branca
+Liqueurs,Amaro / Bitter Liqueur,Italicus
+Liqueurs,Amaro / Bitter Liqueur,Pimm�s No. 1
+Liqueurs,Amaro / Bitter Liqueur,Ramazzotti
+Liqueurs,Amaro / Bitter Liqueur,Suze
+Liqueurs,Coffee / Chocolate Liqueur,Crème de Cacao (Dark)
+Liqueurs,Coffee / Chocolate Liqueur,Crème de Cacao (White)
+Liqueurs,Coffee / Chocolate Liqueur,Kahlúa
+Liqueurs,Coffee / Chocolate Liqueur,Coffee Liqueur
+Liqueurs,Coffee / Chocolate Liqueur,Tia Maria
+Liqueurs,Cream Liqueur,Amarula
+Liqueurs,Cream Liqueur,Baileys Irish Cream
+Liqueurs,Cream Liqueur,RumChata
+Liqueurs,Fortified Wine,Bianco Vermouth
+Liqueurs,Fortified Wine,Cocchi Americano
+Liqueurs,Fortified Wine,Cocchi Rosa
+Liqueurs,Fortified Wine,Dry Vermouth
+Liqueurs,Fortified Wine,Lillet Blanc
+Liqueurs,Fortified Wine,Lillet Rouge
+Liqueurs,Fortified Wine,Madeira
+Liqueurs,Fortified Wine,Pedro Ximénez Sherry
+Liqueurs,Fortified Wine,Port (Ruby)
+Liqueurs,Fortified Wine,Port (Tawny)
+Liqueurs,Fortified Wine,Punt e Mes
+Liqueurs,Fortified Wine,Sherry (Amontillado)
+Liqueurs,Fortified Wine,Sherry (Fino)
+Liqueurs,Fortified Wine,Sherry (Oloroso)
+Liqueurs,Fortified Wine,Sweet Vermouth (Rosso)
+Liqueurs,Fruit Liqueur,Apricot Liqueur
+Liqueurs,Fruit Liqueur,Chambord
+Liqueurs,Fruit Liqueur,Cherry Heering
+Liqueurs,Fruit Liqueur,Cherry Liqueur
+Liqueurs,Fruit Liqueur,Crème De Cassis
+Liqueurs,Fruit Liqueur,Crème de Mûre
+Liqueurs,Fruit Liqueur,Crème de Pêche
+Liqueurs,Fruit Liqueur,Crème de Violette
+Liqueurs,Fruit Liqueur,Maraschino Liqueur
+Liqueurs,Fruit Liqueur,Peach Liqueur
+Liqueurs,Fruit Liqueur,Peach Schnapps
+Liqueurs,Fruit Liqueur,Pear Liqueur
+Liqueurs,Fruit Liqueur,St-Germain (Elderflower Liqueur)
+Liqueurs,Herbal / Spice Liqueur,Absinthe
+Liqueurs,Herbal / Spice Liqueur,Bénédictine
+Liqueurs,Herbal / Spice Liqueur,Drambuie
+Liqueurs,Herbal / Spice Liqueur,Galliano
+Liqueurs,Herbal / Spice Liqueur,Green Chartreuse
+Liqueurs,Herbal / Spice Liqueur,Pastis
+Liqueurs,Herbal / Spice Liqueur,Sambuca
+Liqueurs,Herbal / Spice Liqueur,Strega
+Liqueurs,Herbal / Spice Liqueur,Yellow Chartreuse
+Liqueurs,Nut Liqueur,Amaretto
+Liqueurs,Nut Liqueur,Frangelico
+Liqueurs,Nut Liqueur,Nocino
+Liqueurs,Orange Liqueur,Blue Curaçao
+Liqueurs,Orange Liqueur,Cointreau
+Liqueurs,Orange Liqueur,Dry Curaçao
+Liqueurs,Orange Liqueur,Grand Marnier
+Liqueurs,Orange Liqueur,Orange Cura�ao
+Liqueurs,Orange Liqueur,Triple Sec
+Spirits,Beer,Ale
+Spirits,Beer,Cider
+Spirits,Beer,IPA (India Pale Ale)
+Spirits,Beer,Lager
+Spirits,Beer,Stout
+Spirits,Beer,Wheat Beer
+Spirits,Brandy,Apple Brandy
+Spirits,Brandy,Apricot Brandy
+Spirits,Brandy,Armagnac
+Spirits,Brandy,Calvados
+Spirits,Brandy,Cognac
+Spirits,Brandy,Pisco
+Spirits,Gin,Genever
+Spirits,Gin,London Dry Gin
+Spirits,Gin,Navy Strength Gin
+Spirits,Gin,Old Tom Gin
+Spirits,Gin,Plymouth Gin
+Spirits,Mezcal,Mezcal
+Spirits,Mezcal,Mezcal Espadín
+Spirits,Mezcal,Mezcal Tobalá
+Spirits,Rum,Aged Rum
+Spirits,Rum,Cachaça
+Spirits,Rum,Dark Rum
+Spirits,Rum,Gold/Amber Rum
+Spirits,Rum,Spiced Rum
+Spirits,Rum,White Rum
+Spirits,Rum,Agricultural Rum
+Spirits,Tequila,Tequila Añejo
+Spirits,Tequila,Tequila Blanco
+Spirits,Tequila,Tequila Extra Añejo
+Spirits,Tequila,Tequila Reposado
+Spirits,Vodka,Berry Vodka
+Spirits,Vodka,Citrus Vodka
+Spirits,Vodka,Flavored Vodka
+Spirits,Vodka,Vodka
+Spirits,Vodka,Vanilla Vodka
+Spirits,Whiskey,Bourbon
+Spirits,Whiskey,Canadian Whisky
+Spirits,Whiskey,Irish Whiskey
+Spirits,Whiskey,Japanese Whisky
+Spirits,Whiskey,Rye Whiskey
+Spirits,Whiskey,Scotch Whisky (Blended)
+Spirits,Whiskey,Scotch Whisky (Single Malt)
+Spirits,Whiskey,Tennessee Whiskey
+Spirits,Wine,Champagne
+Spirits,Wine,Port Wine
+Spirits,Wine,Prosecco
+Spirits,Wine,Red Wine
+Spirits,Wine,Rosé Wine
+Spirits,Wine,Sparkling Wine
+Spirits,Wine,White Wine

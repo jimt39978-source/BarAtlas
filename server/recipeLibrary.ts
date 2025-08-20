@@ -11,7 +11,7 @@ class RecipeLibrary {
 
   private loadRecipes() {
     try {
-      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755713242230.json");
+      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755722042715.json");
       const rawRecipeData = JSON.parse(readFileSync(recipePath, "utf-8"));
       
       // Transform flat ingredient records into complete recipes
