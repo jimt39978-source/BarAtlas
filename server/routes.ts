@@ -9,6 +9,8 @@ import { loadRecipes, exactMatches, twistCandidates, applyTwists } from "./recip
 import { openaiProposeSubs } from "./openai";
 import { parseBarHandler } from "./vision";
 import { VISION_AUTO_SELECT_CONFIDENCE } from "./config";
+import { normalizeInventory } from "./canonicalize";
+import { openaiClassifyUnknowns } from "./openai"; // we'll use this in step 5
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ingredients
@@ -141,9 +143,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log("🔍 Starting cocktail generation...");
       
-      // Build a Set of inventory names (from your selected items)  
-      // The current storage returns ingredients as string array
-      const inventory = new Set<string>(session.ingredients);
+      // Normalize user inventory first (aliases -> canonical tokens)
+      let inventory = normalizeInventory(session.ingredients);
+
+      // -------------------- AI FALLBACK (optional; see step 5) --------------------
+      // We'll fill this in next step.
+      // ---------------------------------------------------------------------------
+
+      try {
+        // 5a) Get the full allowed ingredient vocabulary from recipes
+        const allowedNames = recipeLibrary.getAllIngredients().map(s => s.toLowerCase());
+
+        // 5b) Find any inventory items that don't directly appear in allowedNames
+        const inventoryArray = Array.from(inventory);
+        const unknownLabels = inventoryArray.filter(n => !allowedNames.includes(n));
+
+        if (unknownLabels.length) {
+          console.log("🔎 Classifying unknown labels via AI:", unknownLabels);
+          const { additions } = await openaiClassifyUnknowns(allowedNames, unknownLabels);
+
+          // 5c) Add confident mappings into inventory as canonical tokens
+          for (const a of additions || []) {
+            const mapped = (a.mapped_to || "").toLowerCase().trim();
+            const conf = typeof a.confidence === "number" ? a.confidence : 0;
+
+            // choose a sensible threshold; 0.75–0.85 is typical
+            if (mapped && conf >= 0.8) {
+              // normalize the mapped target again (so it folds via aliases if needed)
+              const canonical = mapped;
+              inventory.add(canonical);
+              console.log(`✅ Promoted "${a.label}" -> "${canonical}" (conf ${conf})`);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("AI classification fallback skipped due to error:", err);
+      }
 
       // 1) Exact matches (deterministic)
       const recipes = loadRecipes();
