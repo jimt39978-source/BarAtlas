@@ -201,13 +201,13 @@ export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
     const required = r.ingredients.filter(i => !(i.optional || i.role === "garnish"));
     const hasAll = required.every(i => {
       const has = invLower.has(i.name.toLowerCase());
-      if (!has && r.name === "Negroni") {
-        console.log(`❌ Negroni missing: "${i.name}" - checking against inventory`);
+      if (!has && (r.name === "Negroni" || r.name === "Campari Soda")) {
+        console.log(`❌ ${r.name} missing: "${i.name}" - checking against inventory`);
       }
       return has;
     });
     
-    if (hasAll && (r.name === "Negroni" || r.name === "Espresso Martini")) {
+    if (hasAll && (r.name === "Negroni" || r.name === "Espresso Martini" || r.name === "Campari Soda")) {
       console.log(`✅ Found exact match: ${r.name}`);
     }
     

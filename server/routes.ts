@@ -135,18 +135,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
     try {
       const { sessionId } = req.params;
-      const session = await storage.getBarInventory(sessionId);
+      const { ingredients } = req.body;
       
-      if (!session || session.ingredients.length === 0) {
-        return res.status(400).json({ message: "No ingredients found in bar inventory" });
+      // Use ingredients from request body if provided, otherwise get from session
+      let sessionIngredients: string[];
+      if (ingredients && Array.isArray(ingredients)) {
+        sessionIngredients = ingredients;
+      } else {
+        const session = await storage.getBarInventory(sessionId);
+        if (!session || session.ingredients.length === 0) {
+          return res.status(400).json({ message: "No ingredients found in bar inventory" });
+        }
+        sessionIngredients = session.ingredients;
       }
 
       console.log("🔍 Starting cocktail generation...");
       
-      // Normalize user inventory first (aliases -> canonical tokens)
-      let inventory = normalizeInventory(session.ingredients);
-      console.log("🔍 Original inventory:", session.ingredients);
-      console.log("🔍 Normalized inventory:", Array.from(inventory));
+      // Use literal inventory names for exact matching (no canonical normalization)
+      let inventory = new Set(sessionIngredients);
+      console.log("🔍 Original inventory:", sessionIngredients);
+      console.log("🔍 Literal inventory:", Array.from(inventory));
 
       // -------------------- AI FALLBACK (optional; see step 5) --------------------
       // We'll fill this in next step.
