@@ -338,7 +338,7 @@ export default function Home() {
                               placeholder="Search bars..."
                               value={savedBarFilter}
                               onChange={(e) => setSavedBarFilter(e.target.value)}
-                              className="h-8 bg-burgundy/10 border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
+                              className="h-8 bg-transparent border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
                               data-testid="input-filter-bars"
                             />
                           </div>
