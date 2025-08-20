@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X, Search } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -36,8 +36,26 @@ export default function Home() {
   const [saveBarName, setSaveBarName] = useState("");
   const [selectedSavedBar, setSelectedSavedBar] = useState("");
   const [savedBarFilter, setSavedBarFilter] = useState("");
+  const [showSavedBarDropdown, setShowSavedBarDropdown] = useState(false);
+  const savedBarDropdownRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (savedBarDropdownRef.current && !savedBarDropdownRef.current.contains(event.target as Node)) {
+        setShowSavedBarDropdown(false);
+      }
+    }
+
+    if (showSavedBarDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }
+  }, [showSavedBarDropdown]);
 
   // Toggle recipe expansion
   const toggleRecipe = (recipeId: string) => {
@@ -328,49 +346,50 @@ export default function Home() {
                       Load Saved Bar
                     </h3>
                     <div className="flex gap-2 items-center">
-                      <Select value={selectedSavedBar} onValueChange={setSelectedSavedBar}>
-                        <SelectTrigger className="flex-1 bg-burgundy/10 border-brass/30 text-cream focus:ring-brass/50 focus:border-brass/50" data-testid="select-saved-bar">
-                          <SelectValue placeholder="Type to search or choose a saved bar..." className="text-cream font-medium" />
-                        </SelectTrigger>
-                        <SelectContent className="stock-card border-brass/30">
-                          <div className="px-2 py-1.5">
-                            <Input
-                              placeholder="Search bars..."
-                              value={savedBarFilter}
-                              onChange={(e) => setSavedBarFilter(e.target.value)}
-                              className="h-8 bg-transparent border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
-                              data-testid="input-filter-bars"
-                              autoFocus
-                            />
-                          </div>
-                          {savedBars
-                            .filter((savedBar) => 
+                      <div className="flex-1 relative" ref={savedBarDropdownRef}>
+                        <Input
+                          placeholder="Search and select a saved bar..."
+                          value={savedBarFilter}
+                          onChange={(e) => setSavedBarFilter(e.target.value)}
+                          onFocus={() => setShowSavedBarDropdown(true)}
+                          className="bg-burgundy/10 border-brass/30 text-cream placeholder:text-muted focus:ring-brass/50 focus:border-brass/50"
+                          data-testid="input-filter-bars"
+                        />
+                        {showSavedBarDropdown && (
+                          <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-brass/30 rounded-md shadow-lg z-50 max-h-60 overflow-auto stock-card">
+                            {savedBars
+                              .filter((savedBar) => 
+                                savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
+                              )
+                              .map((savedBar) => (
+                              <button
+                                key={savedBar.name} 
+                                onClick={() => {
+                                  setSelectedSavedBar(savedBar.name);
+                                  setSavedBarFilter(savedBar.name);
+                                  setShowSavedBarDropdown(false);
+                                }}
+                                className="w-full px-3 py-2 text-left hover:bg-burgundy/20 cursor-pointer focus:bg-burgundy/20 text-cream"
+                                data-testid={`option-bar-${savedBar.name}`}
+                              >
+                                <div className="flex justify-between items-center">
+                                  <span className="font-medium text-cream">{savedBar.name}</span>
+                                  <span className="text-xs text-brass ml-3 font-normal">
+                                    {savedBar.ingredients.length} items
+                                  </span>
+                                </div>
+                              </button>
+                            ))}
+                            {savedBars.filter((savedBar) => 
                               savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
-                            )
-                            .map((savedBar) => (
-                            <SelectItem 
-                              key={savedBar.name} 
-                              value={savedBar.name}
-                              className="text-cream hover:bg-burgundy/20 cursor-pointer focus:bg-burgundy/20 focus:text-cream"
-                              data-testid={`option-bar-${savedBar.name}`}
-                            >
-                              <div className="flex justify-between items-center w-full">
-                                <span className="font-medium text-cream">{savedBar.name}</span>
-                                <span className="text-xs text-brass ml-3 font-normal">
-                                  {savedBar.ingredients.length} items
-                                </span>
+                            ).length === 0 && savedBarFilter && (
+                              <div className="px-3 py-2 text-sm text-muted-foreground">
+                                No bars found matching "{savedBarFilter}"
                               </div>
-                            </SelectItem>
-                          ))}
-                          {savedBars.filter((savedBar) => 
-                            savedBar.name.toLowerCase().includes(savedBarFilter.toLowerCase())
-                          ).length === 0 && savedBarFilter && (
-                            <div className="px-2 py-1.5 text-sm text-muted-foreground">
-                              No bars found matching "{savedBarFilter}"
-                            </div>
-                          )}
-                        </SelectContent>
-                      </Select>
+                            )}
+                          </div>
+                        )}
+                      </div>
                       <Button
                         onClick={() => selectedSavedBar && loadSavedBarMutation.mutate(selectedSavedBar)}
                         disabled={!selectedSavedBar || loadSavedBarMutation.isPending}
