@@ -152,20 +152,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("🔍 Starting cocktail generation...");
       
       // Use literal inventory names for exact matching (no canonical normalization)
-      let inventory = new Set(sessionIngredients);
       console.log("🔍 Original inventory:", sessionIngredients);
-      console.log("🔍 Literal inventory:", Array.from(inventory));
 
-      // -------------------- AI FALLBACK (optional; see step 5) --------------------
-      // We'll fill this in next step.
-      // ---------------------------------------------------------------------------
+      // 1) EXACT MATCHES (NO AI CALLS - purely deterministic string matching)
+      const ready = recipeLibrary.findExactMatches(sessionIngredients);
+      console.log(`📖 Found ${ready.length} exact matches:`, ready.map(r => r.name).join(", "));
+      console.log(`📖 Found ${ready.length} exact matches`);
 
+      // 2) AI FALLBACK + TWIST CANDIDATES (with ingredient normalization for unknown ingredients)
+      let inventory = new Set(sessionIngredients.map(ing => ing.toLowerCase()));
+      
       try {
-        // 5a) Get the full allowed ingredient vocabulary from recipes
+        // Get recipe vocabulary for AI normalization
         const allowedNames = recipeLibrary.getAllIngredients().map(s => s.toLowerCase());
         console.log("🔍 AI Fallback - Recipe vocabulary has", allowedNames.length, "ingredients");
 
-        // 5b) Find any inventory items that don't directly appear in allowedNames
+        // Find any inventory items that don't directly appear in allowedNames
         const inventoryArray = Array.from(inventory);
         const unknownLabels = inventoryArray.filter(n => !allowedNames.includes(n));
         console.log("🔍 AI Fallback - Unknown labels found:", unknownLabels.length, unknownLabels);
@@ -175,19 +177,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const { additions } = await openaiClassifyUnknowns(allowedNames, unknownLabels);
           console.log("🔍 AI Fallback - AI returned additions:", additions?.length || 0);
 
-          // 5c) Add confident mappings into inventory as canonical tokens
+          // Add confident mappings into inventory as canonical tokens
           for (const a of additions || []) {
             const mapped = (a.mapped_to || "").toLowerCase().trim();
             const conf = typeof a.confidence === "number" ? a.confidence : 0;
 
             console.log(`🔍 AI Fallback - Processing: "${a.label}" -> "${mapped}" (conf ${conf})`);
             
-            // choose a sensible threshold; 0.75–0.85 is typical
             if (mapped && conf >= 0.8) {
-              // normalize the mapped target again (so it folds via aliases if needed)
-              const canonical = mapped;
-              inventory.add(canonical);
-              console.log(`✅ Promoted "${a.label}" -> "${canonical}" (conf ${conf})`);
+              inventory.add(mapped);
+              console.log(`✅ Promoted "${a.label}" -> "${mapped}" (conf ${conf})`);
             } else {
               console.log(`❌ Rejected "${a.label}" -> "${mapped}" (conf ${conf} < 0.8)`);
             }
@@ -199,12 +198,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.warn("AI classification fallback skipped due to error:", err);
       }
 
-      // 1) Exact matches (deterministic)
-      const ready = recipeLibrary.findExactMatches(Array.from(inventory));
-      console.log(`📖 Found ${ready.length} exact matches:`, ready.map(r => r.name).join(", "));
-      console.log(`📖 Found ${ready.length} exact matches`);
-
-      // 2) Candidates that are 1–2 short
+      // Find twist candidates using the expanded inventory
       const candidates = recipeLibrary.findTwistCandidates(Array.from(inventory));
 
       // If no candidates, return early
