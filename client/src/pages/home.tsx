@@ -59,10 +59,15 @@ export default function Home() {
 
   // Toggle recipe expansion
   const toggleRecipe = (recipeId: string) => {
-    setExpandedRecipes(prev => ({
-      ...prev,
-      [recipeId]: !prev[recipeId]
-    }));
+    console.log('Toggling recipe:', recipeId);
+    setExpandedRecipes(prev => {
+      const newState = {
+        ...prev,
+        [recipeId]: !prev[recipeId]
+      };
+      console.log('New expanded state:', newState);
+      return newState;
+    });
   };
 
   // Clear expanded recipes when cocktails change
@@ -808,6 +813,7 @@ export default function Home() {
                   {cocktails.exactMatches.map((cocktail, index) => {
                     const recipeId = `exact-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
+                    console.log(`Recipe ${recipeId} expanded:`, isExpanded);
                     
                     return (
                       <Card key={index} className="stock-card">
