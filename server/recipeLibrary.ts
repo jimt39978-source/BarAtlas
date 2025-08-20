@@ -1,7 +1,6 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { type Recipe, type Cocktail, recipeSchema } from "@shared/schema";
-import { normalizeInventory, hasIngredient } from "./canonicalize";
 
 class RecipeLibrary {
   private recipes: Recipe[] = [];
@@ -69,7 +68,7 @@ class RecipeLibrary {
         .filter(ing => !ing.optional)
         .map(ing => ing.name.toLowerCase());
 
-      // Check if user has all required ingredients
+      // Check if user has all required ingredients (EXACT STRING MATCHING ONLY)
       const hasAllRequired = requiredIngredients.every(required => 
         userIngredientSet.has(required)
       );
@@ -192,16 +191,16 @@ export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "")
   };
 }
 
-// 1) Exact matches (ignore garnish/optional)
+// 1) Exact matches (ignore garnish/optional) - SIMPLE STRING MATCHING ONLY
 export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
-  // ensure inventory is normalized once
-  const invNorm = normalizeInventory(inventory);
-  console.log("🔍 exactMatches - normalized inventory:", Array.from(invNorm));
+  // Convert inventory to lowercase for case-insensitive matching
+  const invLower = new Set(Array.from(inventory).map(i => i.toLowerCase()));
+  console.log("🔍 exactMatches - inventory:", Array.from(invLower));
 
   const matches = recipes.filter(r => {
     const required = r.ingredients.filter(i => !(i.optional || i.role === "garnish"));
     const hasAll = required.every(i => {
-      const has = hasIngredient(i.name, invNorm);
+      const has = invLower.has(i.name.toLowerCase());
       if (!has && r.name === "Negroni") {
         console.log(`❌ Negroni missing: "${i.name}" - checking against inventory`);
       }
@@ -219,15 +218,15 @@ export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
   return matches.map(r => toUICocktail(r, "exact"));
 }
 
-// 2) Candidates for AI subs: missing 1–2 required items
+// 2) Candidates for AI subs: missing 1–2 required items - SIMPLE STRING MATCHING ONLY
 export function twistCandidates(recipes: RecipeSpec[], inventory: Set<string>) {
-  const invNorm = normalizeInventory(inventory);
+  const invLower = new Set(Array.from(inventory).map(i => i.toLowerCase()));
 
   return recipes
     .map(r => {
       const missing = r.ingredients
         .filter(i => !(i.optional || i.role === "garnish"))
-        .filter(i => !hasIngredient(i.name, invNorm))
+        .filter(i => !invLower.has(i.name.toLowerCase()))
         .map(i => i.name);
       return { recipe: r, missing };
     })
