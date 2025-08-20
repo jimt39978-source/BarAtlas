@@ -28,10 +28,10 @@ Preferred communication style: Simple, everyday language.
 - **Schema Management**: Uses Drizzle migrations with schema defined in TypeScript
 
 ## Key Features
-- **Ingredient Management**: 150+ ingredients loaded from CSV, organized by type (Spirits, Liqueurs, Bar Pantry)
+- **Ingredient Management**: Comprehensive ingredient database loaded from CSV, organized by type (Spirits, Liqueurs, Bar Pantry)
 - **Personal Bar Inventory**: Session-based tracking with dynamic ingredient counts
 - **Hybrid Cocktail Generation**: 
-  - **Exact Matches**: Classic recipes from curated JSON library (67 recipes)
+  - **Exact Matches**: Classic recipes from curated JSON library (221+ recipes)
   - **Creative Twists**: AI-generated variations using OpenAI GPT-4o
 - **Real-time Updates**: React Query handles cache invalidation and real-time UI updates
 - **Two-Category System**: Clean separation between proven classics and creative AI suggestions

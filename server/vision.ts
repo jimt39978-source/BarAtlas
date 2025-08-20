@@ -16,7 +16,7 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 function getAllowedIngredients(app: any): string[] {
   if (app.locals.allowedIngredients?.length) return app.locals.allowedIngredients;
 
-  const csvPath = path.resolve(process.cwd(), "attached_assets/bar_inventory_catalog_1754940249400.csv");
+  const csvPath = path.resolve(process.cwd(), "attached_assets/bar_inventory_catalog_1755713242167.csv");
   const raw = fs.readFileSync(csvPath, "utf-8");
   const lines = raw.split(/\r?\n/).filter(Boolean);
 

@@ -11,11 +11,43 @@ class RecipeLibrary {
 
   private loadRecipes() {
     try {
-      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1754955839775.json");
-      const recipeData = JSON.parse(readFileSync(recipePath, "utf-8"));
+      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755713242230.json");
+      const rawRecipeData = JSON.parse(readFileSync(recipePath, "utf-8"));
       
-      // Validate and store recipes
-      this.recipes = recipeData.map((recipe: any) => recipeSchema.parse(recipe));
+      // Transform flat ingredient records into complete recipes
+      const recipeMap = new Map<string, any>();
+      
+      for (const record of rawRecipeData) {
+        const recipeId = record.id;
+        
+        if (!recipeMap.has(recipeId)) {
+          recipeMap.set(recipeId, {
+            id: recipeId,
+            name: record.name,
+            tags: record.tags ? record.tags.split(',').map((t: string) => t.trim()) : [],
+            glass: record.glass || "rocks",
+            ice: record.ice || "cubed ice",
+            ingredients: [],
+            steps: record.steps ? record.steps.split('|').map((s: string) => s.trim()) : []
+          });
+        }
+        
+        const recipe = recipeMap.get(recipeId);
+        if (record.ingredient_name) {
+          recipe.ingredients.push({
+            name: record.ingredient_name,
+            amount: parseFloat(record.ingredient_amount) || 0,
+            unit: record.ingredient_unit || "",
+            role: record.ingredient_role || "other",
+            optional: record.ingredient_optional === "TRUE"
+          });
+        }
+      }
+      
+      // Convert to array and validate
+      const recipes = Array.from(recipeMap.values());
+      this.recipes = recipes.map((recipe: any) => recipeSchema.parse(recipe));
+      
       console.log(`✅ Loaded ${this.recipes.length} recipes from library`);
     } catch (error) {
       console.error("Failed to load recipe library:", error);
@@ -108,8 +140,40 @@ export interface RecipeSpec { id: string; name: string; tags: string[]; glass: s
 let _recipes: RecipeSpec[] | null = null;
 export function loadRecipes(): RecipeSpec[] {
   if (_recipes) return _recipes;
-  const p = path.resolve(process.cwd(), "attached_assets/recipes_library_1754955839775.json");
-  _recipes = JSON.parse(fs.readFileSync(p, "utf-8"));
+  const p = path.resolve(process.cwd(), "attached_assets/recipes_library_1755713242230.json");
+  const rawData = JSON.parse(fs.readFileSync(p, "utf-8"));
+  
+  // Transform flat ingredient records into complete recipes
+  const recipeMap = new Map<string, any>();
+  
+  for (const record of rawData) {
+    const recipeId = record.id;
+    
+    if (!recipeMap.has(recipeId)) {
+      recipeMap.set(recipeId, {
+        id: recipeId,
+        name: record.name,
+        tags: record.tags ? record.tags.split(',').map((t: string) => t.trim()) : [],
+        glass: record.glass || "rocks",
+        ice: record.ice || "cubed ice",
+        ingredients: [],
+        steps: record.steps ? record.steps.split('|').map((s: string) => s.trim()) : []
+      });
+    }
+    
+    const recipe = recipeMap.get(recipeId);
+    if (record.ingredient_name) {
+      recipe.ingredients.push({
+        name: record.ingredient_name,
+        amount: parseFloat(record.ingredient_amount) || 0,
+        unit: record.ingredient_unit || "",
+        role: record.ingredient_role || "other",
+        optional: record.ingredient_optional === "TRUE"
+      });
+    }
+  }
+  
+  _recipes = Array.from(recipeMap.values());
   return _recipes!;
 }
 

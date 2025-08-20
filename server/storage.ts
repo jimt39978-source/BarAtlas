@@ -53,7 +53,7 @@ export class MemStorage implements IStorage {
 
   private async seedIngredients() {
     try {
-      const csvPath = join(process.cwd(), "attached_assets", "bar_inventory_catalog_1754940249400.csv");
+      const csvPath = join(process.cwd(), "attached_assets", "bar_inventory_catalog_1755713242167.csv");
       const csvContent = readFileSync(csvPath, "utf-8");
       const lines = csvContent.split("\n").slice(1); // Skip header
       
