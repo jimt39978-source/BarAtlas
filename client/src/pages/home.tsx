@@ -65,6 +65,11 @@ export default function Home() {
     }));
   };
 
+  // Clear expanded recipes when cocktails change
+  useEffect(() => {
+    setExpandedRecipes({});
+  }, [cocktails]);
+
   // Fetch grouped ingredients by type
   const { data: ingredientsByType } = useQuery<IngredientsByType>({
     queryKey: ["/api/ingredients/grouped"],
@@ -801,7 +806,7 @@ export default function Home() {
                 <p className="text-muted mb-4">Classic recipes you can make right now with your ingredients</p>
                 <div className="grid gap-4 md:grid-cols-2">
                   {cocktails.exactMatches.map((cocktail, index) => {
-                    const recipeId = `exact-${index}`;
+                    const recipeId = `exact-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
                     
                     return (
@@ -876,7 +881,7 @@ export default function Home() {
                 <p className="text-muted mb-4">AI-generated variations and creative interpretations</p>
                 <div className="grid gap-4 md:grid-cols-2">
                   {cocktails.twists.map((cocktail, index) => {
-                    const recipeId = `twist-${index}`;
+                    const recipeId = `twist-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
                     
                     return (
