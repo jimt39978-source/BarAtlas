@@ -54,7 +54,23 @@ export class MemStorage implements IStorage {
   private async seedIngredients() {
     try {
       const csvPath = join(process.cwd(), "attached_assets", "bar_inventory_catalog_1755722042713.csv");
-      const csvContent = readFileSync(csvPath, "utf-8");
+      let csvContent = readFileSync(csvPath, "utf-8");
+      
+      // Fix text encoding issues in CSV content (same as recipe library fix)
+      csvContent = csvContent
+        .replace(/\uFFFD/g, "'")  // Fix Unicode replacement character (likely apostrophes)
+        .replace(/'/g, "'")       // Fix corrupted apostrophes
+        .replace(/'/g, "'")
+        .replace(/"/g, '"')       // Fix corrupted smart quotes
+        .replace(/"/g, '"')
+        .replace(/…/g, '...')     // Fix corrupted ellipsis
+        .replace(/–/g, '-')       // Fix en-dash
+        .replace(/—/g, '-')       // Fix em-dash
+        // Fix line break issues within CSV fields
+        .replace(/Pimm\ns No\. 1/g, "Pimm's No. 1")  // Specific fix for Pimm's
+        .replace(/Cr\nme de /g, "Crème de ");          // Fix other broken accented words
+      
+      console.log("🔧 Applied text encoding fixes to ingredients CSV");
       const lines = csvContent.split("\n").slice(1); // Skip header
       
       for (const line of lines) {
