@@ -155,28 +155,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         // 5a) Get the full allowed ingredient vocabulary from recipes
         const allowedNames = recipeLibrary.getAllIngredients().map(s => s.toLowerCase());
+        console.log("🔍 AI Fallback - Recipe vocabulary has", allowedNames.length, "ingredients");
 
         // 5b) Find any inventory items that don't directly appear in allowedNames
         const inventoryArray = Array.from(inventory);
         const unknownLabels = inventoryArray.filter(n => !allowedNames.includes(n));
+        console.log("🔍 AI Fallback - Unknown labels found:", unknownLabels.length, unknownLabels);
 
         if (unknownLabels.length) {
           console.log("🔎 Classifying unknown labels via AI:", unknownLabels);
           const { additions } = await openaiClassifyUnknowns(allowedNames, unknownLabels);
+          console.log("🔍 AI Fallback - AI returned additions:", additions?.length || 0);
 
           // 5c) Add confident mappings into inventory as canonical tokens
           for (const a of additions || []) {
             const mapped = (a.mapped_to || "").toLowerCase().trim();
             const conf = typeof a.confidence === "number" ? a.confidence : 0;
 
+            console.log(`🔍 AI Fallback - Processing: "${a.label}" -> "${mapped}" (conf ${conf})`);
+            
             // choose a sensible threshold; 0.75–0.85 is typical
             if (mapped && conf >= 0.8) {
               // normalize the mapped target again (so it folds via aliases if needed)
               const canonical = mapped;
               inventory.add(canonical);
               console.log(`✅ Promoted "${a.label}" -> "${canonical}" (conf ${conf})`);
+            } else {
+              console.log(`❌ Rejected "${a.label}" -> "${mapped}" (conf ${conf} < 0.8)`);
             }
           }
+        } else {
+          console.log("🔍 AI Fallback - No unknown ingredients found, skipping AI classification");
         }
       } catch (err) {
         console.warn("AI classification fallback skipped due to error:", err);
