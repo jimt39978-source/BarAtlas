@@ -11,24 +11,24 @@ class RecipeLibrary {
 
   private loadRecipes() {
     try {
-      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755722042715.json");
+      const recipePath = join(process.cwd(), "attached_assets", "recipes_library.json_1755722657521.json");
       const rawRecipeData = JSON.parse(readFileSync(recipePath, "utf-8"));
       
       // Transform flat ingredient records into complete recipes
       const recipeMap = new Map<string, any>();
       
       for (const record of rawRecipeData) {
-        const recipeId = record.id;
+        const recipeId = String(record.id);
         
         if (!recipeMap.has(recipeId)) {
           recipeMap.set(recipeId, {
             id: recipeId,
-            name: record.name,
-            tags: record.tags ? record.tags.split(',').map((t: string) => t.trim()) : [],
+            name: String(record.name),
+            tags: record.tags ? String(record.tags).split(',').map((t: string) => t.trim()) : [],
             glass: record.glass || "rocks",
             ice: record.ice || "cubed ice",
             ingredients: [],
-            steps: record.steps ? record.steps.split('|').map((s: string) => s.trim()) : []
+            steps: record.steps ? String(record.steps).split('|').map((s: string) => s.trim()) : []
           });
         }
         
