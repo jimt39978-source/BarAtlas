@@ -812,10 +812,10 @@ export default function Home() {
                     return (
                       <Card key={index} className="stock-card max-w-2xl mx-auto">
                         <CardHeader 
-                          className="cursor-pointer hover:bg-brass-10 transition-colors"
+                          className="cursor-pointer hover:bg-brass-10 transition-colors py-3"
                           onClick={() => toggleRecipe(recipeId)}
                         >
-                          <CardTitle className="text-lg flex items-center justify-between text-cream">
+                          <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2">
                               {cocktail.name}
                               <span className="text-xs bg-brass text-burgundy px-2 py-1 rounded-full font-medium">Classic</span>
@@ -828,7 +828,7 @@ export default function Home() {
                           </CardTitle>
                         </CardHeader>
                         {isExpanded && (
-                          <CardContent className="space-y-4">
+                          <CardContent className="space-y-3 py-3">
                             {cocktail.tags && (
                               <div className="flex flex-wrap gap-1">
                                 {cocktail.tags.map((tag, i) => (
@@ -839,7 +839,7 @@ export default function Home() {
                               </div>
                             )}
                             <div>
-                              <h4 className="font-medium mb-2 text-cream">Ingredients:</h4>
+                              <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">
                                 {cocktail.ingredients.map((ing, i) => (
                                   <li key={i}>
@@ -887,10 +887,10 @@ export default function Home() {
                     return (
                       <Card key={index} className="stock-card max-w-2xl mx-auto">
                         <CardHeader 
-                          className="cursor-pointer hover:bg-brass-10 transition-colors"
+                          className="cursor-pointer hover:bg-brass-10 transition-colors py-3"
                           onClick={() => toggleRecipe(recipeId)}
                         >
-                          <CardTitle className="text-lg flex items-center justify-between text-cream">
+                          <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2">
                               {cocktail.name}
                               <span className="text-xs bg-burgundy text-brass px-2 py-1 rounded-full font-medium">AI Twist</span>
@@ -903,9 +903,9 @@ export default function Home() {
                           </CardTitle>
                         </CardHeader>
                         {isExpanded && (
-                          <CardContent className="space-y-4">
+                          <CardContent className="space-y-3 py-3">
                             <div>
-                              <h4 className="font-medium mb-2 text-cream">Ingredients:</h4>
+                              <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">
                                 {cocktail.ingredients.map((ing, i) => (
                                   <li key={i}>
