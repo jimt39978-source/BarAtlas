@@ -16,10 +16,10 @@ export function BuyUsACocktailButton({ variant = "header", className = "" }: Buy
       <Button
         onClick={handleClick}
         variant="ghost"
-        className={`text-brass hover:text-cream hover:bg-burgundy/20 text-sm transition-colors ${className}`}
+        className={`text-brass hover:text-cream hover:bg-burgundy/20 text-base transition-colors ${className}`}
         data-testid="button-buy-cocktail-footer"
       >
-        <Martini className="w-4 h-4 mr-1" />
+        <Martini className="w-5 h-5 mr-2" />
         Buy us a cocktail
       </Button>
     );
@@ -34,7 +34,7 @@ export function BuyUsACocktailButton({ variant = "header", className = "" }: Buy
       title="Buy us a cocktail"
       data-testid="button-buy-cocktail-header"
     >
-      <Martini className="w-4 h-4" />
+      <Martini className="w-5 h-5" />
     </Button>
   );
 }

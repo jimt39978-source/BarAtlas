@@ -464,7 +464,6 @@ export default function Home() {
             <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
             <div className="flex items-center gap-2">
               <div className="text-sm text-cream">{userIngredients.length} items</div>
-              <BuyUsACocktailButton />
             </div>
           </div>
         </header>
