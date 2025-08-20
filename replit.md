@@ -1,6 +1,6 @@
 # Overview
 
-This is a cocktail recipe application built with React (frontend) and Express.js (backend). The app allows users to manage their personal bar inventory and generates cocktail recommendations using a hybrid approach: exact matches from a curated recipe library (67 classic cocktails) and AI-generated creative twists. The application uses a modern tech stack with TypeScript throughout, shadcn/ui components for the frontend, and OpenAI GPT-4o for creative cocktail generation.
+Bar Atlas is a cocktail recipe application built with React (frontend) and Express.js (backend). The app allows users to manage their personal bar inventory and generates cocktail recommendations using a hybrid approach: exact matches from a curated recipe library (67 classic cocktails) and AI-generated creative twists. The application uses a modern tech stack with TypeScript throughout, shadcn/ui components for the frontend, and OpenAI GPT-4o for creative cocktail generation.
 
 # User Preferences
 

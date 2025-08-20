@@ -288,7 +288,7 @@ export default function Home() {
         <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
           <div className="absolute inset-0 ambient-glow opacity-30" />
           <div className="max-w-md mx-auto px-6 relative z-10">
-            <h1 className="text-2xl font-bold text-center text-secondary-foreground">BarCraft</h1>
+            <h1 className="text-2xl font-bold text-center text-secondary-foreground">Bar Atlas</h1>
           </div>
         </header>
 
