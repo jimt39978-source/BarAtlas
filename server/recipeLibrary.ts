@@ -196,13 +196,27 @@ export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "")
 export function exactMatches(recipes: RecipeSpec[], inventory: Set<string>) {
   // ensure inventory is normalized once
   const invNorm = normalizeInventory(inventory);
+  console.log("🔍 exactMatches - normalized inventory:", Array.from(invNorm));
 
-  return recipes
-    .filter(r => r.ingredients.every(i => {
-      if (i.optional || i.role === "garnish") return true;
-      return hasIngredient(i.name, invNorm);
-    }))
-    .map(r => toUICocktail(r, "exact"));
+  const matches = recipes.filter(r => {
+    const required = r.ingredients.filter(i => !(i.optional || i.role === "garnish"));
+    const hasAll = required.every(i => {
+      const has = hasIngredient(i.name, invNorm);
+      if (!has && r.name === "Negroni") {
+        console.log(`❌ Negroni missing: "${i.name}" - checking against inventory`);
+      }
+      return has;
+    });
+    
+    if (hasAll && (r.name === "Negroni" || r.name === "Espresso Martini")) {
+      console.log(`✅ Found exact match: ${r.name}`);
+    }
+    
+    return hasAll;
+  });
+
+  console.log(`📖 Found ${matches.length} exact matches: ${matches.map(r => r.name).join(', ')}`);
+  return matches.map(r => toUICocktail(r, "exact"));
 }
 
 // 2) Candidates for AI subs: missing 1–2 required items

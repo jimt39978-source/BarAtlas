@@ -145,6 +145,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Normalize user inventory first (aliases -> canonical tokens)
       let inventory = normalizeInventory(session.ingredients);
+      console.log("🔍 Original inventory:", session.ingredients);
+      console.log("🔍 Normalized inventory:", Array.from(inventory));
 
       // -------------------- AI FALLBACK (optional; see step 5) --------------------
       // We'll fill this in next step.
