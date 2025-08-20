@@ -14,7 +14,22 @@ class RecipeLibrary {
   private loadRecipes() {
     try {
       const recipePath = join(process.cwd(), "attached_assets", "recipes_library.json_1755722657521.json");
-      const rawRecipeData = JSON.parse(readFileSync(recipePath, "utf-8"));
+      let rawFileContent = readFileSync(recipePath, "utf-8");
+      
+      // Fix encoding issues in the raw file content before JSON parsing
+      rawFileContent = rawFileContent
+        .replace(/\uFFFD/g, '-')  // Fix Unicode replacement character (�)
+        .replace(/'/g, "'")       // Fix corrupted apostrophes
+        .replace(/'/g, "'")
+        .replace(/"/g, '"')       // Fix corrupted smart quotes
+        .replace(/"/g, '"')
+        .replace(/…/g, '...')     // Fix corrupted ellipsis
+        .replace(/–/g, '-')       // Fix en-dash (but not in JSON numbers)
+        .replace(/—/g, '-');      // Fix em-dash (but not in JSON numbers)
+      
+      console.log("🔧 Applied text encoding fixes to recipe data");
+      
+      const rawRecipeData = JSON.parse(rawFileContent);
       
       // Transform flat ingredient records into complete recipes
       const recipeMap = new Map<string, any>();
@@ -48,16 +63,82 @@ class RecipeLibrary {
       
       // Convert to array and validate
       const recipes = Array.from(recipeMap.values());
-      this.recipes = recipes.map((recipe: any) => recipeSchema.parse(recipe));
+      this.recipes = recipes.map((recipe: any) => {
+        // Fix text encoding issues
+        const cleanedRecipe = this.cleanTextEncoding(recipe);
+        return recipeSchema.parse(cleanedRecipe);
+      });
       
       // Performance optimization: Pre-compute required ingredients for all recipes
       this.precomputeRequiredIngredients();
       
       console.log(`✅ Loaded ${this.recipes.length} recipes from library`);
+      
+      // Debug: Check if recipes are actually loaded
+      if (this.recipes.length === 0) {
+        console.error("❌ No recipes were loaded! Check recipe processing.");
+      } else {
+        console.log(`🔍 First recipe: ${this.recipes[0].name}`);
+        // Calculate vocabulary size manually
+        const vocabulary = new Set<string>();
+        for (const recipe of this.recipes) {
+          for (const ingredient of recipe.ingredients) {
+            vocabulary.add(ingredient.name.toLowerCase());
+          }
+        }
+        console.log(`🔍 Total ingredients in vocabulary: ${vocabulary.size}`);
+        
+        // Debug: Check the first recipe's ingredients
+        if (this.recipes[0]) {
+          console.log(`🔍 First recipe ingredients:`, this.recipes[0].ingredients.map(i => `"${i.name}"`));
+        }
+      }
     } catch (error) {
       console.error("Failed to load recipe library:", error);
       this.recipes = [];
     }
+  }
+
+  /**
+   * Fix text encoding issues with special characters
+   */
+  private cleanTextEncoding(recipe: any): any {
+    const cleanText = (text: string): string => {
+      if (typeof text !== 'string') return text;
+      
+      return text
+        // Fix corrupted en-dashes and em-dashes
+        .replace(/�/g, '-')
+        // Fix corrupted apostrophes and smart quotes
+        .replace(/'/g, "'")
+        .replace(/'/g, "'")
+        .replace(/"/g, '"')
+        .replace(/"/g, '"')
+        // Fix any other common UTF-8 corruption
+        .replace(/…/g, '...')
+        .replace(/–/g, '-')
+        .replace(/—/g, '-');
+    };
+
+    const cleanArray = (arr: any[]): any[] => {
+      return arr.map(item => typeof item === 'string' ? cleanText(item) : item);
+    };
+
+    return {
+      ...recipe,
+      name: cleanText(recipe.name),
+      steps: Array.isArray(recipe.steps) ? cleanArray(recipe.steps) : cleanText(recipe.steps),
+      tags: Array.isArray(recipe.tags) ? cleanArray(recipe.tags) : cleanText(recipe.tags),
+      glass: cleanText(recipe.glass),
+      ice: cleanText(recipe.ice),
+      // Clean ingredient names in the ingredients array
+      ingredients: recipe.ingredients.map((ing: any) => ({
+        ...ing,
+        name: cleanText(ing.name),
+        unit: cleanText(ing.unit),
+        role: cleanText(ing.role)
+      }))
+    };
   }
 
   /**
