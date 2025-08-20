@@ -4,6 +4,8 @@ import { type Recipe, type Cocktail, recipeSchema } from "@shared/schema";
 
 class RecipeLibrary {
   private recipes: Recipe[] = [];
+  // Performance optimization: Pre-computed lookup tables
+  private recipeRequiredIngredients: Map<string, string[]> = new Map();
 
   constructor() {
     this.loadRecipes();
@@ -48,11 +50,8 @@ class RecipeLibrary {
       const recipes = Array.from(recipeMap.values());
       this.recipes = recipes.map((recipe: any) => recipeSchema.parse(recipe));
       
-      // Debug: Check what's in the Americano recipe
-      const americano = this.recipes.find(r => r.name.toLowerCase() === 'americano');
-      if (americano) {
-        console.log("🔍 Americano recipe ingredients:", americano.ingredients.map(i => `"${i.name}"`));
-      }
+      // Performance optimization: Pre-compute required ingredients for all recipes
+      this.precomputeRequiredIngredients();
       
       console.log(`✅ Loaded ${this.recipes.length} recipes from library`);
     } catch (error) {
@@ -62,37 +61,39 @@ class RecipeLibrary {
   }
 
   /**
-   * Find exact matches where user has all required ingredients
-   * (optional ingredients like garnishes are ignored for matching)
+   * Performance optimization: Pre-compute required ingredients for all recipes
    */
-  findExactMatches(userIngredients: string[]): Cocktail[] {
-    const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
-    const exactMatches: Cocktail[] = [];
-
-    // Debug: Check if Americano is in the recipe list
-    const americanoCount = this.recipes.filter(r => r.name.toLowerCase() === 'americano').length;
-    console.log(`🔍 Americano recipes found in library: ${americanoCount}`);
-
+  private precomputeRequiredIngredients() {
     for (const recipe of this.recipes) {
       const requiredIngredients = recipe.ingredients
         .filter(ing => !ing.optional)
         .map(ing => ing.name.toLowerCase());
+      
+      this.recipeRequiredIngredients.set(recipe.id, requiredIngredients);
+    }
+  }
 
-      // Check if user has all required ingredients (EXACT STRING MATCHING ONLY)
+  /**
+   * Find exact matches where user has all required ingredients (OPTIMIZED)
+   * (optional ingredients like garnishes are ignored for matching)
+   */
+  findExactMatches(userIngredients: string[]): Cocktail[] {
+    // Pre-convert user ingredients to lowercase once
+    const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
+    const exactMatches: Cocktail[] = [];
+
+    // Optimized loop - use pre-computed required ingredients
+    for (const recipe of this.recipes) {
+      const requiredIngredients = this.recipeRequiredIngredients.get(recipe.id);
+      if (!requiredIngredients) continue;
+
+      // Fast set-based matching - no array operations needed
       const hasAllRequired = requiredIngredients.every(required => 
         userIngredientSet.has(required)
       );
 
-      // Debug Americano matching
-      if (recipe.name.toLowerCase() === 'americano') {
-        console.log(`🔍 Americano exact match check:`);
-        console.log(`  Required ingredients: ${JSON.stringify(requiredIngredients)}`);
-        console.log(`  User inventory: ${JSON.stringify(Array.from(userIngredientSet))}`);
-        console.log(`  Has all required: ${hasAllRequired}`);
-      }
-
       if (hasAllRequired) {
-        // Convert recipe to cocktail format for UI
+        // Pre-build cocktail object efficiently
         const cocktail: Cocktail = {
           name: recipe.name,
           ingredients: recipe.ingredients.map(ing => ({
@@ -107,7 +108,7 @@ class RecipeLibrary {
           notes: `Ice: ${recipe.ice}. ${recipe.tags.join(", ")}`
         };
 
-        // Add garnish info if present
+        // Efficiently find garnish (avoid multiple loops)
         const garnish = recipe.ingredients.find(ing => ing.role === "garnish");
         if (garnish) {
           cocktail.garnish = `${garnish.name}${garnish.optional ? " (optional)" : ""}`;
