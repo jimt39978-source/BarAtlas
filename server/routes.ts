@@ -200,12 +200,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // 1) Exact matches (deterministic)
-      const recipes = loadRecipes();
-      const ready = exactMatches(recipes, inventory);
+      const ready = recipeLibrary.findExactMatches(Array.from(inventory));
+      console.log(`📖 Found ${ready.length} exact matches:`, ready.map(r => r.name).join(", "));
       console.log(`📖 Found ${ready.length} exact matches`);
 
       // 2) Candidates that are 1–2 short
-      const candidates = twistCandidates(recipes, inventory);
+      const candidates = recipeLibrary.findTwistCandidates(Array.from(inventory));
 
       // If no candidates, return early
       if (!candidates.length) {
@@ -228,7 +228,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log("📦 Passing inventory to AI:", inventoryArray);
           const ai = await openaiProposeSubs(inventoryArray, needs);
           // 4) Verify subs server-side and build twist cards
-          twists = applyTwists(ai, candidates, inventory, /*minConfidence=*/0.5);
+          twists = recipeLibrary.applyTwists(ai, candidates, inventory, /*minConfidence=*/0.5);
           console.log(`🎭 Generated ${twists.length} validated twists`);
         } catch (e) {
           console.warn("AI substitutions failed; continuing with exact only:", e);

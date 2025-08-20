@@ -48,6 +48,12 @@ class RecipeLibrary {
       const recipes = Array.from(recipeMap.values());
       this.recipes = recipes.map((recipe: any) => recipeSchema.parse(recipe));
       
+      // Debug: Check what's in the Americano recipe
+      const americano = this.recipes.find(r => r.name.toLowerCase() === 'americano');
+      if (americano) {
+        console.log("🔍 Americano recipe ingredients:", americano.ingredients.map(i => `"${i.name}"`));
+      }
+      
       console.log(`✅ Loaded ${this.recipes.length} recipes from library`);
     } catch (error) {
       console.error("Failed to load recipe library:", error);
@@ -63,6 +69,10 @@ class RecipeLibrary {
     const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
     const exactMatches: Cocktail[] = [];
 
+    // Debug: Check if Americano is in the recipe list
+    const americanoCount = this.recipes.filter(r => r.name.toLowerCase() === 'americano').length;
+    console.log(`🔍 Americano recipes found in library: ${americanoCount}`);
+
     for (const recipe of this.recipes) {
       const requiredIngredients = recipe.ingredients
         .filter(ing => !ing.optional)
@@ -72,6 +82,14 @@ class RecipeLibrary {
       const hasAllRequired = requiredIngredients.every(required => 
         userIngredientSet.has(required)
       );
+
+      // Debug Americano matching
+      if (recipe.name.toLowerCase() === 'americano') {
+        console.log(`🔍 Americano exact match check:`);
+        console.log(`  Required ingredients: ${JSON.stringify(requiredIngredients)}`);
+        console.log(`  User inventory: ${JSON.stringify(Array.from(userIngredientSet))}`);
+        console.log(`  Has all required: ${hasAllRequired}`);
+      }
 
       if (hasAllRequired) {
         // Convert recipe to cocktail format for UI
@@ -122,6 +140,111 @@ class RecipeLibrary {
     });
 
     return Array.from(ingredientSet).sort();
+  }
+
+  /**
+   * Find recipes that are 1-2 ingredients short (candidates for AI twists)
+   */
+  findTwistCandidates(userIngredients: string[]): Array<{recipe: Recipe, missing: string[]}> {
+    const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
+    const candidates: Array<{recipe: Recipe, missing: string[]}> = [];
+
+    for (const recipe of this.recipes) {
+      const requiredIngredients = recipe.ingredients
+        .filter(ing => !ing.optional)
+        .map(ing => ing.name.toLowerCase());
+
+      const missing = requiredIngredients.filter(required => 
+        !userIngredientSet.has(required)
+      );
+
+      // Only include recipes missing 1-2 ingredients
+      if (missing.length >= 1 && missing.length <= 2) {
+        candidates.push({
+          recipe,
+          missing: missing.map(ing => {
+            // Convert back to original case from recipe
+            const originalIng = recipe.ingredients.find(i => i.name.toLowerCase() === ing);
+            return originalIng ? originalIng.name : ing;
+          })
+        });
+      }
+    }
+
+    return candidates;
+  }
+
+  /**
+   * Apply AI substitutions to create validated twist cocktails
+   */
+  applyTwists(aiResponse: any, candidates: Array<{recipe: Recipe, missing: string[]}>, userInventory: Set<string>, minConfidence: number = 0.5): any[] {
+    const validatedTwists: any[] = [];
+    const inventoryArray = Array.from(userInventory);
+
+    if (!aiResponse?.twists) return validatedTwists;
+
+    console.log(`🔍 Applying twists - candidates: ${candidates.length}`);
+    console.log(`🔍 Applying twists - AI responses: ${aiResponse.twists.length}`);
+
+    for (const twist of aiResponse.twists) {
+      const candidate = candidates.find(c => c.recipe.name === twist.name);
+      if (!candidate) continue;
+
+      console.log(`🔍 Processing twist: ${twist.name}, substitutions: ${twist.substitutions?.length || 0}`);
+
+      // Check if substitution count matches missing ingredient count
+      const missingCount = candidate.missing.length;
+      const subsCount = twist.substitutions?.length || 0;
+
+      if (subsCount !== missingCount) {
+        console.log(`❌ Substitution count mismatch for ${twist.name}: got ${subsCount}, need ${missingCount}`);
+        continue;
+      }
+
+      console.log(`✓ Found candidate for ${twist.name}, missing: [${candidate.missing.join(', ')}]`);
+
+      // Validate each substitution
+      let allValidSubs = true;
+      for (const sub of twist.substitutions || []) {
+        console.log(`🔍 Checking substitution: ${sub.for} → ${sub.using} (${sub.confidence})`);
+        
+        if (sub.confidence < minConfidence) {
+          console.log(`❌ Confidence too low: ${sub.confidence} < ${minConfidence}`);
+          allValidSubs = false;
+          break;
+        }
+        
+        if (!inventoryArray.includes(sub.using)) {
+          console.log(`❌ User doesn't have substitution ingredient: ${sub.using}`);
+          allValidSubs = false;
+          break;
+        }
+      }
+
+      if (allValidSubs) {
+        // Create twist cocktail
+        const cocktail = {
+          name: candidate.recipe.name,
+          ingredients: candidate.recipe.ingredients.map(ing => ({
+            ingredient: ing.name,
+            amount: ing.amount.toString(),
+            unit: ing.unit
+          })),
+          instructions: candidate.recipe.steps,
+          glassware: candidate.recipe.glass,
+          tags: candidate.recipe.tags,
+          source: "twist",
+          notes: `Ice: ${candidate.recipe.ice}. ${candidate.recipe.tags.join(", ")}`,
+          substitutions: twist.substitutions
+        };
+
+        console.log(`✅ Adding twist: ${twist.name}`);
+        validatedTwists.push(cocktail);
+      }
+    }
+
+    console.log(`🎯 Final result: ${validatedTwists.length} validated twists`);
+    return validatedTwists;
   }
 }
 
