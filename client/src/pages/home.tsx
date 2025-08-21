@@ -141,6 +141,8 @@ export default function Home() {
     onSuccess: (data: CocktailCategories) => {
       setCocktails(data);
       setCurrentView("cocktails");
+      // Scroll to top of page when cocktails load
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       toast({
         title: "Cocktails Generated!",
         description: "Found cocktails you can make with your ingredients",
