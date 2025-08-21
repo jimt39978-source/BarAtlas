@@ -536,7 +536,7 @@ export function applyTwists(
   ai: TwistResp,
   candidates: { recipe: RecipeSpec; missing: string[] }[],
   inventory: Set<string>,
-  minConfidence = 0.6
+  minConfidence = 0.65
 ) {
   const byName = new Map(candidates.map(c => [c.recipe.name, c]));
   const out: ReturnType<typeof toUICocktail>[] = [];

@@ -178,45 +178,56 @@ You are a precise cocktail expert. Return ONLY valid JSON.
 For each recipe, provide EXACTLY the required number of substitutions (1 or 2).
 NEVER return empty substitutions array [].
 
-CRITICAL SUBSTITUTION RULES - MUST FOLLOW:
+CRITICAL SUBSTITUTION RULES - THESE ARE ABSOLUTE PROHIBITIONS:
 
-1. ALCOHOL CATEGORY MATCHING (NEVER MIX THESE):
+1. ALCOHOL BOUNDARY - NEVER CROSS:
    - Alcoholic ingredients → ONLY alcoholic substitutions
    - Non-alcoholic ingredients → ONLY non-alcoholic substitutions
-   - EXAMPLES OF FORBIDDEN SWAPS: champagne→sparkling water, vodka→tonic water, vermouth→coffee
+   - FORBIDDEN: champagne→sparkling water, vodka→tonic water, vermouth→coffee
 
-2. SPIRIT CATEGORY RULES:
-   - Base spirits stay within similar families: whiskey↔bourbon↔scotch, gin↔vodka (clear spirits)
-   - AVOID cross-category: tequila≠apple brandy, cognac≠tequila, brandy≠rum
-   - Aged spirits work better with aged spirits, clear with clear
+2. SPECIFIC PROHIBITED SWAPS - NEVER DO THESE:
+   - Grenadine ≠ Simple Syrup (grenadine is pomegranate-flavored, simple syrup is just sweet)
+   - Champagne/Sparkling Wine ≠ White Wine (different carbonation and style)
+   - Kahlúa ≠ Non-coffee liqueurs (Kahlúa is coffee-specific, don't use for fruit/herbal liqueurs)
+   - Fernet ≠ Campari (completely different herbal profiles and bitterness)
+   - Campari ≠ Orange Bitters (Campari is aperitif liqueur, bitters are concentrated flavoring)
+   - St-Germain ≠ Grand Marnier (elderflower vs orange, completely different flavor profiles)
+   - Tonic Water ≠ Ginger Beer (different flavor profiles - quinine vs ginger)
 
-3. LIQUEUR FLAVOR MATCHING:
-   - Coffee liqueurs ↔ coffee liqueurs (not fruit liqueurs)
-   - Citrus liqueurs ↔ citrus liqueurs (not herbal/floral)
-   - FORBIDDEN: elderflower↔apricot, st-germain↔apricot liqueur, coffee↔fruit flavors
+3. SPIRIT CATEGORY BOUNDARIES:
+   - Whiskey family: whiskey↔bourbon↔scotch↔rye (ONLY within whiskey family)
+   - Clear spirits: gin↔vodka (but NOT gin↔tequila)
+   - Aged spirits stay with aged spirits of similar families
+   - FORBIDDEN: tequila≠brandy, cognac≠scotch, rum≠tequila
 
-4. WINE/APERITIF RULES:
-   - Vermouth ↔ other fortified wines (not spirits, not non-alcoholic)
-   - Champagne ↔ sparkling wines (NEVER sparkling water or soda)
-   - Aperitif wines stay within aperitif category
+4. LIQUEUR STRICT MATCHING:
+   - Coffee liqueurs ONLY with coffee liqueurs
+   - Citrus liqueurs ONLY with citrus liqueurs of same citrus type
+   - Herbal liqueurs ONLY with similar herbal profiles
+   - FORBIDDEN: elderflower≠orange, coffee≠fruit, herbal≠citrus
 
-5. CITRUS/FRUIT RULES:
-   - Similar citrus: lemon↔lime (both tart citrus)
-   - FORBIDDEN: lime↔blackberry, apple↔citrus, completely different fruit categories
-   - Berry flavors stay with berry flavors
+5. APERITIF/WINE BOUNDARIES:
+   - Vermouth types: sweet↔sweet, dry↔dry (within vermouth family only)
+   - Aperitif wines stay within aperitif category (Lillet↔Cocchi Americano)
+   - Sparkling wines ONLY with sparkling wines
+   - NEVER cross wine→spirits or spirits→wine
 
-6. MIXER COMPATIBILITY:
-   - Sodas ↔ sodas (club soda↔tonic water)
-   - Juices ↔ similar juices (citrus↔citrus)
-   - Syrups ↔ syrups (simple↔agave↔honey for sweetening)
+6. SYRUP/SWEETENER SPECIFICITY:
+   - Flavored syrups (grenadine, orgeat) are NOT interchangeable with simple syrups
+   - Simple syrup↔honey syrup↔agave syrup (for pure sweetening only)
+   - Flavored sweeteners keep their flavor identity
 
-CONFIDENCE SCORING GUIDE:
-- 0.8-0.9: Excellent match (same category, similar flavor)
-- 0.6-0.7: Good match (same category, different but compatible flavor)  
-- 0.4-0.5: Poor match (wrong category or incompatible flavors)
-- 0.3: Very poor match (should be avoided, use only if absolutely no alternatives)
+CONFIDENCE SCORING GUIDE - BE VERY CONSERVATIVE:
+- 0.8-0.9: Perfect match within same subcategory (bourbon→rye whiskey, sweet vermouth→Cocchi Americano)
+- 0.7: Good match within same category (scotch→bourbon, dry gin→vodka) 
+- 0.5-0.6: Acceptable match with flavor difference but same function (lime→lemon juice)
+- 0.4: Poor match, different categories but some compatibility (only if no better options)
+- 0.3: Very poor match, use ONLY when absolutely no alternatives exist in inventory
 
-If NO reasonable substitution exists from inventory, assign confidence 0.3 and explain why it's a poor match.
+IMPORTANT: If making prohibited swaps (grenadine→simple syrup, campari→orange bitters, etc.), 
+automatically assign confidence 0.3 and clearly state it's a poor match in the note.
+
+Aim for confidence 0.6+ whenever possible. Use 0.3-0.4 only when truly no good substitution exists.
 
 Use only items from the provided inventory. Be intelligent about substitution quality.`.trim();
 
@@ -238,12 +249,17 @@ Return JSON ONLY in this exact format:
   ]
 }
 
-EXAMPLES - FOLLOW THIS PATTERN:
-Recipe missing 1 item → provide 1 substitution:
-{"name":"Gold Rush","substitutions":[{"for":"Bourbon","using":"Scotch Whisky (Single Malt)","confidence":0.7,"note":"similar whisky profile"}]}
+EXAMPLES - GOOD SUBSTITUTIONS (FOLLOW THESE):
+{"name":"Gold Rush","substitutions":[{"for":"Bourbon","using":"Scotch Whisky (Single Malt)","confidence":0.7,"note":"both whiskeys, similar profile"}]}
+{"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.7,"note":"both Italian bitter aperitifs"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"both fortified aperitif wines"}]}
 
-Recipe missing 2 items → provide 2 substitutions:
-{"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.7,"note":"similar bitter orange"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"similar aperitif wine"}]}
+EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE):
+❌ {"name":"Tequila Sunrise","substitutions":[{"for":"Grenadine","using":"Simple Syrup","confidence":0.3,"note":"poor match, loses pomegranate flavor"}]}
+❌ {"name":"French 75","substitutions":[{"for":"Champagne","using":"White Wine","confidence":0.3,"note":"poor match, loses carbonation"}]}
+❌ {"name":"White Russian","substitutions":[{"for":"Kahlúa","using":"St-Germain","confidence":0.3,"note":"poor match, elderflower vs coffee"}]}
+❌ {"name":"Negroni","substitutions":[{"for":"Campari","using":"Orange Bitters","confidence":0.3,"note":"poor match, liqueur vs concentrated bitters"}]}
+
+When forced to make poor substitutions, always use confidence 0.3 and explain the mismatch clearly.
 
 CRITICAL RULES - MUST FOLLOW:
 - NEVER return empty substitutions array []
