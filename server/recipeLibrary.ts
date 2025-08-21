@@ -142,6 +142,28 @@ class RecipeLibrary {
   }
 
   /**
+   * Add ingredient equivalencies that should be treated as the same
+   */
+  private addIngredientEquivalencies(userIngredientSet: Set<string>) {
+    const equivalencies = [
+      ['kahlúa', 'coffee liqueur'],
+      ['triple sec', 'cointreau', 'grand marnier'],
+      ['lillet blanc', 'cocchi americano'],
+      ['dry vermouth', 'bianco vermouth'],
+      ['club soda', 'sparkling water', 'soda water'],
+      ['simple syrup', 'sugar syrup']
+    ];
+
+    // For each equivalency group, if user has any ingredient, add all variants
+    for (const group of equivalencies) {
+      const hasAny = group.some(ingredient => userIngredientSet.has(ingredient));
+      if (hasAny) {
+        group.forEach(ingredient => userIngredientSet.add(ingredient));
+      }
+    }
+  }
+
+  /**
    * Performance optimization: Pre-compute required ingredients for all recipes
    */
   private precomputeRequiredIngredients() {
@@ -168,6 +190,10 @@ class RecipeLibrary {
   findExactMatches(userIngredients: string[]): Cocktail[] {
     // Pre-convert user ingredients to lowercase once
     const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
+    
+    // Add ingredient equivalencies that should be treated as the same
+    this.addIngredientEquivalencies(userIngredientSet);
+    
     const exactMatches: Cocktail[] = [];
 
     // Optimized loop - use pre-computed required ingredients
@@ -236,6 +262,10 @@ class RecipeLibrary {
    */
   findTwistCandidates(userIngredients: string[]): Array<{recipe: Recipe, missing: string[]}> {
     const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
+    
+    // Add ingredient equivalencies
+    this.addIngredientEquivalencies(userIngredientSet);
+    
     const candidates: Array<{recipe: Recipe, missing: string[]}> = [];
     
     // Bar essentials that should never prevent a match/twist
@@ -332,13 +362,33 @@ class RecipeLibrary {
           `${sub.for} → ${sub.using}${sub.note ? ` (${sub.note})` : ''}`
         ).join(', ');
         
+        // Create substitution map for ingredient highlighting
+        const substitutionMap = new Map<string, string>();
+        twist.substitutions.forEach((sub: any) => {
+          substitutionMap.set(sub.for.toLowerCase(), sub.using);
+        });
+        
         const cocktail = {
           name: candidate.recipe.name,
-          ingredients: candidate.recipe.ingredients.map(ing => ({
-            ingredient: ing.name,
-            amount: ing.amount.toString(),
-            unit: ing.unit
-          })),
+          ingredients: candidate.recipe.ingredients.map(ing => {
+            const originalName = ing.name.toLowerCase();
+            const substitution = substitutionMap.get(originalName);
+            
+            if (substitution) {
+              // Highlight the substitution in the ingredient name
+              return {
+                ingredient: `${substitution} (substituted for ${ing.name})`,
+                amount: ing.amount.toString(),
+                unit: ing.unit
+              };
+            }
+            
+            return {
+              ingredient: ing.name,
+              amount: ing.amount.toString(),
+              unit: ing.unit
+            };
+          }),
           instructions: candidate.recipe.steps,
           glassware: candidate.recipe.glass,
           tags: candidate.recipe.tags,
