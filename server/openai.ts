@@ -127,8 +127,11 @@ export async function openaiProposeSubs(
   const batches: Array<{name: string, missing: string[]}[]> = [];
   
   // Create batches: prioritize 1-ingredient recipes, then 2-ingredient
-  const oneIngredient = needs.filter(n => n.missing.length === 1);
-  const twoIngredient = needs.filter(n => n.missing.length === 2);
+  // RANDOMIZE to avoid alphabetical bias - ensures we get recipes from across the alphabet
+  const oneIngredient = needs.filter(n => n.missing.length === 1)
+    .sort(() => Math.random() - 0.5); // Shuffle array
+  const twoIngredient = needs.filter(n => n.missing.length === 2)
+    .sort(() => Math.random() - 0.5); // Shuffle array
   
   // Split into much smaller batches
   for (let i = 0; i < oneIngredient.length; i += BATCH_SIZE) {
@@ -141,9 +144,9 @@ export async function openaiProposeSubs(
   console.log(`🔄 Processing ${batches.length} batches with ${needs.length} total recipes`);
   console.log(`📊 Batch sizes: ${batches.map((b, i) => `Batch ${i+1}: ${b.length} recipes`).join(', ')}`);
   
-  // Process first 4 batches (smaller batches = more total recipes processed)
+  // Process first 6 batches to get better alphabet coverage (smaller batches = more recipes processed)
   const allTwists: any[] = [];
-  for (let i = 0; i < Math.min(4, batches.length); i++) {
+  for (let i = 0; i < Math.min(6, batches.length); i++) {
     const batchRecipes = batches[i].map(r => r.name).join(', ');
     console.log(`🎯 Batch ${i + 1} recipes: ${batchRecipes}`);
     
