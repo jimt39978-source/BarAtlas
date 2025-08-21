@@ -202,14 +202,17 @@ LOGICAL SUBSTITUTION FAMILIES:
 • Orange Liqueurs: Cointreau↔Grand Marnier↔Triple Sec (all orange-flavored)
 • Simple Sweeteners: simple syrup↔honey syrup↔agave syrup (pure sweetening)
 
-ILLOGICAL SUBSTITUTIONS - THESE DON'T MAKE SENSE:
-• Flavored vs unflavored: grenadine (pomegranate) ≠ simple syrup (just sweet)
-• Different citrus: lemon≠grapefruit (completely different flavor profiles)
-• Different herbs: elderflower≠orange (St-Germain≠Cointreau, totally different)
-• Cross-category liqueurs: coffee≠anise≠herbal≠fruit (maraschino≠elderflower)
-• Different bitters: orange bitters≠aromatic bitters (different flavor roles)
-• Carbonated vs flat: champagne≠white wine, ginger beer≠tonic water
-• Aperitif categories: sherry (fortified wine) ≠ Lillet (quinquina aperitif)
+ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE:
+• NEVER: sambuca ↔ absinthe (different strength: 38% vs 70% ABV, sambuca is sweet anise, absinthe is bitter wormwood)
+• NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different)
+• NEVER: orange juice ↔ ruby red grapefruit juice (orange is sweet, grapefruit is bitter - opposite flavors)
+• NEVER: orange juice ↔ pineapple juice (orange is citrus, pineapple is tropical fruit - different families)
+• NEVER: scotch ↔ cognac (scotch is grain whiskey, cognac is grape brandy - different base ingredients)
+• NEVER: elderflower ↔ orange (St-Germain≠Cointreau, floral vs citrus - nothing in common)
+• NEVER: grenadine ↔ simple syrup (pomegranate flavor vs plain sweet)
+• NEVER: champagne ↔ white wine (sparkling vs flat - different textures)
+• NEVER: coffee liqueur ↔ fruit liqueur (Kahlúa≠maraschino, coffee vs fruit)
+• NEVER: ginger beer ↔ tonic water (ginger spice vs quinine bitter)
 
 HOME BAR REALITY CHECK:
 Ask yourself: "Would a home bartender taste this substitution and think it makes sense?"
@@ -217,15 +220,19 @@ Ask yourself: "Would a home bartender taste this substitution and think it makes
 • Questionable: tequila→rum (different spirit families, different cocktail behavior)
 • Illogical: Green Chartreuse→sambuca (complex herbal vs simple anise)
 
-CONFIDENCE SCORING - BE REALISTIC:
-- 0.8-0.9: Perfect logical substitution that preserves cocktail character
-- 0.7: Good substitution within same family that makes intuitive sense
-- 0.6: Acceptable substitution with minor flavor differences
-- 0.5: Minimum threshold - still logical but noticeable change
-- Below 0.5: Illogical substitution that changes cocktail fundamentally
+CONFIDENCE SCORING - BE EXTREMELY CONSERVATIVE:
+- 0.9: Perfect substitution (bourbon→rye whiskey, gin→vodka)
+- 0.8: Excellent substitution within same family (scotch→bourbon, sweet vermouth→another sweet vermouth)
+- 0.7: MINIMUM THRESHOLD - good substitution with same function (lime→lemon juice, Cointreau→Grand Marnier)
+- 0.6: Questionable - noticeable change but still workable 
+- Below 0.7: REJECT - will be filtered out automatically
+
+STRICT VALIDATION RULE:
+If ANY of the forbidden swaps listed above are attempted, automatically assign confidence 0.3 and explain why it's wrong.
+Before scoring ANY substitution, check the ABSOLUTELY FORBIDDEN list first.
 
 THINK LIKE A HOME BARTENDER:
-Before scoring, ask: "If I served this substitution to someone expecting the original cocktail, would they understand the choice?" If yes, score 0.6+. If they'd be confused or disappointed, score lower.
+Ask: "Would a customer be happy with this substitution?" If there's ANY doubt, score 0.6 or lower (which gets rejected).
 
 Use only items from the provided inventory. Prioritize logical sense over perfect matches.`.trim();
 
@@ -256,6 +263,10 @@ EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE):
 ❌ {"name":"French 75","substitutions":[{"for":"Champagne","using":"White Wine","confidence":0.3,"note":"poor match, loses carbonation"}]}
 ❌ {"name":"White Russian","substitutions":[{"for":"Kahlúa","using":"St-Germain","confidence":0.3,"note":"poor match, elderflower vs coffee"}]}
 ❌ {"name":"Negroni","substitutions":[{"for":"Campari","using":"Orange Bitters","confidence":0.3,"note":"poor match, liqueur vs concentrated bitters"}]}
+❌ {"name":"Any Recipe","substitutions":[{"for":"Sambuca","using":"Absinthe","confidence":0.3,"note":"FORBIDDEN: different strength and flavor profiles"}]}
+❌ {"name":"Any Recipe","substitutions":[{"for":"Lemon Juice","using":"Grapefruit Juice","confidence":0.3,"note":"FORBIDDEN: completely different citrus flavors"}]}
+❌ {"name":"Any Recipe","substitutions":[{"for":"Orange Juice","using":"Pineapple Juice","confidence":0.3,"note":"FORBIDDEN: citrus vs tropical fruit"}]}
+❌ {"name":"Any Recipe","substitutions":[{"for":"Scotch Whisky","using":"Cognac","confidence":0.3,"note":"FORBIDDEN: grain whiskey vs grape brandy"}]}
 
 When forced to make poor substitutions, always use confidence 0.3 and explain the mismatch clearly.
 
@@ -276,7 +287,7 @@ CRITICAL RULES - MUST FOLLOW:
   const resp = await openai.chat.completions.create({
     model: "gpt-4o",
     response_format: { type: "json_object" },
-    temperature: 0.2,
+    temperature: 0.0, // Maximum consistency and conservatism
     // @ts-ignore seed may be ignored on older SDKs
     seed: 7,
     messages: [
