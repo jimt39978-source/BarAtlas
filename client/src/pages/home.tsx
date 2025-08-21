@@ -845,6 +845,11 @@ export default function Home() {
                                     {ing.amount} {ing.unit} {ing.ingredient}
                                   </li>
                                 ))}
+                                {cocktail.garnish && (
+                                  <li className="text-brass font-medium">
+                                    Garnish: {cocktail.garnish}
+                                  </li>
+                                )}
                               </ul>
                             </div>
                             <div>
@@ -857,9 +862,6 @@ export default function Home() {
                             </div>
                             {cocktail.glassware && (
                               <p className="text-sm text-muted">Serve in: {cocktail.glassware}</p>
-                            )}
-                            {cocktail.garnish && (
-                              <p className="text-sm text-muted">Garnish: {cocktail.garnish}</p>
                             )}
                             {cocktail.notes && (
                               <p className="text-sm italic text-muted">{cocktail.notes}</p>
@@ -911,6 +913,11 @@ export default function Home() {
                                     {ing.amount} {ing.unit} {ing.ingredient}
                                   </li>
                                 ))}
+                                {cocktail.garnish && (
+                                  <li className="text-brass font-medium">
+                                    Garnish: {cocktail.garnish}
+                                  </li>
+                                )}
                               </ul>
                             </div>
                             <div>
@@ -923,9 +930,6 @@ export default function Home() {
                             </div>
                             {cocktail.glassware && (
                               <p className="text-sm text-muted">Serve in: {cocktail.glassware}</p>
-                            )}
-                            {cocktail.garnish && (
-                              <p className="text-sm text-muted">Garnish: {cocktail.garnish}</p>
                             )}
                             {cocktail.notes && (
                               <div className="bg-brass-25 p-3 rounded-lg">
