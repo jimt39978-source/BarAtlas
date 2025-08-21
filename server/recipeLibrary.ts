@@ -302,6 +302,7 @@ class RecipeLibrary {
 
   /**
    * Apply AI substitutions to create validated twist cocktails
+   * STAGE 2: Filter and validate the best candidates from STAGE 1's broader search
    */
   applyTwists(aiResponse: any, candidates: Array<{recipe: Recipe, missing: string[]}>, userInventory: Set<string>, minConfidence: number = 0.5): any[] {
     const validatedTwists: any[] = [];
@@ -404,7 +405,15 @@ class RecipeLibrary {
       }
     }
 
-    console.log(`🎯 Final result: ${validatedTwists.length} validated twists`);
+    console.log(`🎯 STAGE 2 complete: ${validatedTwists.length} validated twists from ${aiResponse?.twists?.length || 0} AI candidates`);
+    
+    // Sort by confidence to prioritize best matches
+    validatedTwists.sort((a, b) => {
+      const avgConfidenceA = a.substitutions?.reduce((sum: number, sub: any) => sum + (sub.confidence || 0), 0) / (a.substitutions?.length || 1);
+      const avgConfidenceB = b.substitutions?.reduce((sum: number, sub: any) => sum + (sub.confidence || 0), 0) / (b.substitutions?.length || 1);
+      return avgConfidenceB - avgConfidenceA;
+    });
+    
     return validatedTwists;
   }
 
