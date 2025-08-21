@@ -185,6 +185,13 @@ CORE PHILOSOPHY - A GOOD SUBSTITUTION MUST:
 4. RESPECT FLAVOR BALANCE - Sweet→sweet, bitter→bitter, herbal→herbal, citrus→citrus
 5. STAY IN CONTEXT - Home bar practicality over perfection, but still sensible
 
+SPECIAL RULE FOR SIMPLE BASE SPIRIT COCKTAILS:
+For cocktails with 2-3 simple ingredients where the base spirit defines the drink's identity (like "Vodka Soda", "Gin & Tonic", "Rum & Coke"), DO NOT substitute the base spirit. These would create entirely different drinks, not twists:
+• NEVER: Vodka Soda with gin → becomes "Gin & Soda" (different drink entirely)
+• NEVER: Gin & Tonic with vodka → becomes "Vodka Tonic" (different drink entirely)
+• NEVER: Rum & Coke with whiskey → becomes "Whiskey & Coke" (different drink entirely)
+Base spirit swaps are only acceptable in complex cocktails with 4+ ingredients where the spirit is one of many flavor components.
+
 FUNDAMENTAL BOUNDARIES - NEVER CROSS THESE:
 • Alcoholic ingredients → ONLY alcoholic substitutions (vodka≠tonic water)
 • Non-alcoholic ingredients → ONLY non-alcoholic substitutions (juice≠liqueur)
@@ -203,6 +210,7 @@ LOGICAL SUBSTITUTION FAMILIES:
 • Simple Sweeteners: simple syrup↔honey syrup↔agave syrup (pure sweetening)
 
 ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
+• NEVER: Base spirit substitutions in simple 2-3 ingredient cocktails (vodka→gin in Vodka Soda, gin→vodka in Gin & Tonic, rum→whiskey in Rum & Coke)
 • NEVER: sambuca ↔ absinthe (different strength: 38% vs 70% ABV, sambuca is sweet anise, absinthe is bitter wormwood)
 • NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different)
 • NEVER: orange juice ↔ ruby red grapefruit juice (orange is sweet, grapefruit is bitter - opposite flavors)
@@ -271,6 +279,9 @@ EXAMPLES - GOOD SUBSTITUTIONS (FOLLOW THESE):
 {"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.7,"note":"both Italian bitter aperitifs"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"both fortified aperitif wines"}]}
 
 EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE - SAMPLES, NOT EXHAUSTIVE):
+❌ {"name":"Vodka Soda","substitutions":[{"for":"Vodka","using":"Gin","confidence":0.3,"note":"FORBIDDEN: base spirit swap in simple cocktail creates different drink (Gin & Soda)"}]}
+❌ {"name":"Gin & Tonic","substitutions":[{"for":"Gin","using":"Vodka","confidence":0.3,"note":"FORBIDDEN: base spirit swap in simple cocktail creates different drink (Vodka Tonic)"}]}
+❌ {"name":"Rum & Coke","substitutions":[{"for":"Rum","using":"Whiskey","confidence":0.3,"note":"FORBIDDEN: base spirit swap in simple cocktail creates different drink (Whiskey & Coke)"}]}
 ❌ {"name":"Tequila Sunrise","substitutions":[{"for":"Grenadine","using":"Simple Syrup","confidence":0.3,"note":"poor match, loses pomegranate flavor"}]}
 ❌ {"name":"French 75","substitutions":[{"for":"Champagne","using":"White Wine","confidence":0.3,"note":"poor match, loses carbonation"}]}
 ❌ {"name":"White Russian","substitutions":[{"for":"Kahlúa","using":"St-Germain","confidence":0.3,"note":"poor match, elderflower vs coffee"}]}
