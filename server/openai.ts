@@ -117,6 +117,14 @@ Propose sensible substitutions so each missing item is covered by exactly one in
 Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
 No prose outside JSON.`.trim();
 
+  // Debug: Check if South Slope is in the candidates
+  const southSlopeCandidate = needs.find(n => n.name === "South Slope");
+  if (southSlopeCandidate) {
+    console.log(`✅ South Slope found in candidates: missing ${southSlopeCandidate.missing.join(', ')}`);
+  } else {
+    console.log(`❌ South Slope NOT found in ${needs.length} candidates`);
+  }
+
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
 
