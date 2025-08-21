@@ -202,7 +202,7 @@ LOGICAL SUBSTITUTION FAMILIES:
 • Orange Liqueurs: Cointreau↔Grand Marnier↔Triple Sec (all orange-flavored)
 • Simple Sweeteners: simple syrup↔honey syrup↔agave syrup (pure sweetening)
 
-ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE:
+ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 • NEVER: sambuca ↔ absinthe (different strength: 38% vs 70% ABV, sambuca is sweet anise, absinthe is bitter wormwood)
 • NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different)
 • NEVER: orange juice ↔ ruby red grapefruit juice (orange is sweet, grapefruit is bitter - opposite flavors)
@@ -213,6 +213,8 @@ ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE:
 • NEVER: champagne ↔ white wine (sparkling vs flat - different textures)
 • NEVER: coffee liqueur ↔ fruit liqueur (Kahlúa≠maraschino, coffee vs fruit)
 • NEVER: ginger beer ↔ tonic water (ginger spice vs quinine bitter)
+
+IMPORTANT: These are sample forbidden swaps - use the same logical reasoning to avoid ALL illogical substitutions of similar nature.
 
 HOME BAR REALITY CHECK:
 Ask yourself: "Would a home bartender taste this substitution and think it makes sense?"
@@ -258,7 +260,7 @@ EXAMPLES - GOOD SUBSTITUTIONS (FOLLOW THESE):
 {"name":"Gold Rush","substitutions":[{"for":"Bourbon","using":"Scotch Whisky (Single Malt)","confidence":0.7,"note":"both whiskeys, similar profile"}]}
 {"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.7,"note":"both Italian bitter aperitifs"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"both fortified aperitif wines"}]}
 
-EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE):
+EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE - SAMPLES, NOT EXHAUSTIVE):
 ❌ {"name":"Tequila Sunrise","substitutions":[{"for":"Grenadine","using":"Simple Syrup","confidence":0.3,"note":"poor match, loses pomegranate flavor"}]}
 ❌ {"name":"French 75","substitutions":[{"for":"Champagne","using":"White Wine","confidence":0.3,"note":"poor match, loses carbonation"}]}
 ❌ {"name":"White Russian","substitutions":[{"for":"Kahlúa","using":"St-Germain","confidence":0.3,"note":"poor match, elderflower vs coffee"}]}
@@ -267,6 +269,8 @@ EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE):
 ❌ {"name":"Any Recipe","substitutions":[{"for":"Lemon Juice","using":"Grapefruit Juice","confidence":0.3,"note":"FORBIDDEN: completely different citrus flavors"}]}
 ❌ {"name":"Any Recipe","substitutions":[{"for":"Orange Juice","using":"Pineapple Juice","confidence":0.3,"note":"FORBIDDEN: citrus vs tropical fruit"}]}
 ❌ {"name":"Any Recipe","substitutions":[{"for":"Scotch Whisky","using":"Cognac","confidence":0.3,"note":"FORBIDDEN: grain whiskey vs grape brandy"}]}
+
+Apply the same logical reasoning to avoid ALL similar illogical substitutions, not just these examples.
 
 When forced to make poor substitutions, always use confidence 0.3 and explain the mismatch clearly.
 
