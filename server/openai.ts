@@ -122,29 +122,34 @@ export async function openaiProposeSubs(
     }
   });
 
-  // Process in multiple smaller batches for better reliability
-  const BATCH_SIZE = 6; // Smaller batches = more reliable
+  // Use much smaller batches for better AI compliance
+  const BATCH_SIZE = 4; // Very small batches = better compliance
   const batches: Array<{name: string, missing: string[]}[]> = [];
   
   // Create batches: prioritize 1-ingredient recipes, then 2-ingredient
   const oneIngredient = needs.filter(n => n.missing.length === 1);
   const twoIngredient = needs.filter(n => n.missing.length === 2);
   
-  // Split into batches
+  // Split into much smaller batches
   for (let i = 0; i < oneIngredient.length; i += BATCH_SIZE) {
     batches.push(oneIngredient.slice(i, i + BATCH_SIZE));
   }
-  for (let i = 0; i < twoIngredient.length; i += Math.floor(BATCH_SIZE/2)) {
-    batches.push(twoIngredient.slice(i, i + Math.floor(BATCH_SIZE/2)));
+  for (let i = 0; i < twoIngredient.length; i += 2) { // Only 2 per batch for 2-ingredient recipes
+    batches.push(twoIngredient.slice(i, i + 2));
   }
   
   console.log(`🔄 Processing ${batches.length} batches with ${needs.length} total recipes`);
+  console.log(`📊 Batch sizes: ${batches.map((b, i) => `Batch ${i+1}: ${b.length} recipes`).join(', ')}`);
   
-  // Process first 3 batches (can increase later)
+  // Process first 4 batches (smaller batches = more total recipes processed)
   const allTwists: any[] = [];
-  for (let i = 0; i < Math.min(3, batches.length); i++) {
+  for (let i = 0; i < Math.min(4, batches.length); i++) {
+    const batchRecipes = batches[i].map(r => r.name).join(', ');
+    console.log(`🎯 Batch ${i + 1} recipes: ${batchRecipes}`);
+    
     try {
       const batchTwists = await processSingleBatch(inventoryNames, batches[i], i + 1);
+      console.log(`✅ Batch ${i + 1} returned ${batchTwists.length} twists`);
       allTwists.push(...batchTwists);
     } catch (error) {
       console.error(`❌ Batch ${i + 1} failed:`, error);
@@ -161,11 +166,11 @@ async function processSingleBatch(
   batchNumber: number
 ): Promise<any[]> {
   const system = `
-You are a precise, friendly cocktail expert. Respond with ONLY valid JSON.
-You will be given a user inventory (exact names) and cocktails that are 1–2 required items short (garnishes omitted).
-Propose sensible substitutions so each missing item is covered by exactly one inventory item.
-Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
-No prose outside JSON.`.trim();
+You are a precise cocktail expert. Return ONLY valid JSON.
+For each recipe, provide EXACTLY the required number of substitutions (1 or 2).
+NEVER return empty substitutions array [].
+Use only items from the provided inventory.
+No explanations outside JSON.`.trim();
 
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
@@ -173,26 +178,33 @@ Inventory (exact names): [${inventoryNames.join(", ")}]
 Batch ${batchNumber} recipes needing substitutions:
 ${JSON.stringify(batchNeeds, null, 2)}
 
-Return JSON ONLY in this shape:
+Return JSON ONLY in this exact format:
 {
   "twists": [
     {
       "name": "Recipe Name",
       "substitutions": [
-        { "for":"Missing Item 1", "using":"Inventory Item", "confidence": 0.8, "note":"why it works" },
-        { "for":"Missing Item 2", "using":"Inventory Item", "confidence": 0.7, "note":"why it works" }
+        { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.7, "note":"reason" }
       ]
     }
   ]
 }
 
-CRITICAL RULES:
-- For recipes missing 2 items, provide EXACTLY 2 substitutions
-- For recipes missing 1 item, provide EXACTLY 1 substitution  
-- Use these specific substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.5)
-- Only use items from the inventory above
-- For 2-ingredient recipes, provide BOTH substitutions
-- Example: {"name":"Recipe","substitutions":[{"for":"Item1","using":"Available1","confidence":0.7,"note":"why"},{"for":"Item2","using":"Available2","confidence":0.8,"note":"why"}]}
+EXAMPLES - FOLLOW THIS PATTERN:
+Recipe missing 1 item → provide 1 substitution:
+{"name":"Gold Rush","substitutions":[{"for":"Bourbon","using":"Scotch Whisky (Single Malt)","confidence":0.7,"note":"similar whisky profile"}]}
+
+Recipe missing 2 items → provide 2 substitutions:
+{"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.7,"note":"similar bitter orange"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"similar aperitif wine"}]}
+
+CRITICAL RULES - MUST FOLLOW:
+- NEVER return empty substitutions array []
+- For recipes missing 1 item: provide EXACTLY 1 substitution (not 0, not 2)
+- For recipes missing 2 items: provide EXACTLY 2 substitutions (not 0, not 1)  
+- Use preferred substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.7), Bourbon→Scotch Whisky (0.7)
+- Only use items from the inventory list above
+- If you cannot find a good substitution, use confidence 0.3-0.5 but STILL provide the substitution
+- Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"reason"}]}
 `.trim();
 
   const resp = await openai.chat.completions.create({

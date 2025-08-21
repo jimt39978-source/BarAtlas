@@ -199,7 +199,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Find twist candidates using the expanded inventory
-      const candidates = recipeLibrary.findTwistCandidates(Array.from(inventory));
+      const inventoryNames = Array.from(inventory);
+      console.log(`🍹 Final inventory for recipe matching (${inventoryNames.length} items):`, inventoryNames);
+      
+      // Debug: Check South Slope specifically
+      console.log('🔍 Checking for South Slope in candidates...');
+      
+      const candidates = recipeLibrary.findTwistCandidates(inventoryNames);
+      
+      // Debug: Check if South Slope is in candidates
+      const southSlopeCandidate = candidates.find(c => c.recipe.name === 'South Slope');
+      if (southSlopeCandidate) {
+        console.log(`✅ South Slope found in candidates, missing: [${southSlopeCandidate.missing.join(', ')}]`);
+      } else {
+        console.log('❌ South Slope NOT in candidates');
+        // Log first few candidate names for context
+        const candidateNames = candidates.slice(0, 10).map(c => c.recipe.name);
+        console.log(`📋 Sample candidates: [${candidateNames.join(', ')}]`);
+      }
 
       // If no candidates, return early
       if (!candidates.length) {
