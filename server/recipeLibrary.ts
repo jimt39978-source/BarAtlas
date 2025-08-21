@@ -296,10 +296,19 @@ class RecipeLibrary {
           break;
         }
         
-        if (!inventoryArray.includes(sub.using)) {
+        // Check both exact match and case-insensitive match
+        const hasExact = inventoryArray.includes(sub.using);
+        const hasInsensitive = inventoryArray.some(item => item.toLowerCase() === sub.using.toLowerCase());
+        
+        if (!hasExact && !hasInsensitive) {
           console.log(`❌ User doesn't have substitution ingredient: ${sub.using}`);
+          console.log(`❌ Available inventory: ${inventoryArray.join(', ')}`);
           allValidSubs = false;
           break;
+        }
+        
+        if (hasInsensitive && !hasExact) {
+          console.log(`✅ Found case-insensitive match for: ${sub.using}`);
         }
       }
 
