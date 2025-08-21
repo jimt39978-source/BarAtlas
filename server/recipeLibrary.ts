@@ -375,27 +375,30 @@ class RecipeLibrary {
         
         const cocktail = {
           name: candidate.recipe.name,
-          ingredients: candidate.recipe.ingredients.map(ing => {
-            const originalName = ing.name.toLowerCase();
-            const substitution = substitutionMap.get(originalName);
-            
-            if (substitution) {
-              // Highlight the substitution in the ingredient name
+          ingredients: candidate.recipe.ingredients
+            .filter(ing => ing.role !== "garnish") // Exclude garnish from ingredients list
+            .map(ing => {
+              const originalName = ing.name.toLowerCase();
+              const substitution = substitutionMap.get(originalName);
+              
+              if (substitution) {
+                // Highlight the substitution in the ingredient name
+                return {
+                  ingredient: `${substitution} (substituted for ${ing.name})`,
+                  amount: ing.amount.toString(),
+                  unit: ing.unit
+                };
+              }
+              
               return {
-                ingredient: `${substitution} (substituted for ${ing.name})`,
+                ingredient: ing.name,
                 amount: ing.amount.toString(),
                 unit: ing.unit
               };
-            }
-            
-            return {
-              ingredient: ing.name,
-              amount: ing.amount.toString(),
-              unit: ing.unit
-            };
-          }),
+            }),
           instructions: candidate.recipe.steps,
           glassware: candidate.recipe.glass,
+          garnish: candidate.recipe.ingredients.find(ing => ing.role === "garnish")?.name ?? "",
           tags: candidate.recipe.tags,
           source: "twist",
           notes: `Twist: ${substitutionNotes}. Serve over ${candidate.recipe.ice}.`,

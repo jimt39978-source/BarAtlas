@@ -193,6 +193,11 @@ CRITICAL SUBSTITUTION RULES - THESE ARE ABSOLUTE PROHIBITIONS:
    - Campari ≠ Orange Bitters (Campari is aperitif liqueur, bitters are concentrated flavoring)
    - St-Germain ≠ Grand Marnier (elderflower vs orange, completely different flavor profiles)
    - Tonic Water ≠ Ginger Beer (different flavor profiles - quinine vs ginger)
+   - Lemon Juice ≠ Grapefruit Juice (lemon is tart/bright, grapefruit is bitter/complex)
+   - Sambuca ≠ Absinthe (sambuca is anise liqueur ~38% ABV, absinthe is high-proof ~70% ABV)
+   - Green Chartreuse ≠ Sambuca (complex herbal vs simple anise flavor)
+   - Dry Sherry ≠ Cocchi Americano (sherry is fortified wine, Cocchi is quinquina aperitif)
+   - Citrus juices must match citrus type: lime≠lemon≠grapefruit≠orange
 
 3. SPIRIT CATEGORY BOUNDARIES:
    - Whiskey family: whiskey↔bourbon↔scotch↔rye (ONLY within whiskey family)
@@ -201,16 +206,20 @@ CRITICAL SUBSTITUTION RULES - THESE ARE ABSOLUTE PROHIBITIONS:
    - FORBIDDEN: tequila≠brandy, cognac≠scotch, rum≠tequila
 
 4. LIQUEUR STRICT MATCHING:
-   - Coffee liqueurs ONLY with coffee liqueurs
+   - Coffee liqueurs ONLY with coffee liqueurs (Kahlúa↔Tia Maria, never→sambuca)
    - Citrus liqueurs ONLY with citrus liqueurs of same citrus type
-   - Herbal liqueurs ONLY with similar herbal profiles
-   - FORBIDDEN: elderflower≠orange, coffee≠fruit, herbal≠citrus
+   - Herbal liqueurs ONLY with similar herbal profiles and strength
+   - Anise liqueurs (sambuca, pastis) ONLY with other anise liqueurs
+   - High-proof spirits (absinthe 70% ABV) NEVER substitute for lower-proof (sambuca 38% ABV)
+   - FORBIDDEN: elderflower≠orange, coffee≠fruit, herbal≠citrus, sambuca≠absinthe
 
 5. APERITIF/WINE BOUNDARIES:
    - Vermouth types: sweet↔sweet, dry↔dry (within vermouth family only)
-   - Aperitif wines stay within aperitif category (Lillet↔Cocchi Americano)
+   - Aperitif wines: Lillet↔Cocchi Americano (both quinquina aperitifs)
+   - Fortified wines: sherry↔port↔madeira (NEVER cross to quinquina aperitifs)
    - Sparkling wines ONLY with sparkling wines
    - NEVER cross wine→spirits or spirits→wine
+   - FORBIDDEN: dry sherry≠Cocchi Americano (fortified wine vs quinquina aperitif)
 
 6. SYRUP/SWEETENER SPECIFICITY:
    - Flavored syrups (grenadine, orgeat) are NOT interchangeable with simple syrups
@@ -218,8 +227,11 @@ CRITICAL SUBSTITUTION RULES - THESE ARE ABSOLUTE PROHIBITIONS:
    - Flavored sweeteners keep their flavor identity
 
 CONFIDENCE SCORING GUIDE - BE VERY CONSERVATIVE:
-- 0.8-0.9: Perfect match within same subcategory (bourbon→rye whiskey, sweet vermouth→Cocchi Americano)
-- 0.7: Good match within same category (scotch→bourbon, dry gin→vodka) 
+- 0.8-0.9: Perfect match within same subcategory (bourbon→rye whiskey, Lillet Blanc→Cocchi Americano)
+- 0.7: Good match within same category (scotch→bourbon, dry gin→vodka)
+- 0.6: Acceptable match with flavor differences (lime juice→lemon juice)
+- 0.5: Questionable match across subcategories (use sparingly)
+- 0.4 and below: Poor matches that should be rejected 
 - 0.5-0.6: Acceptable match with flavor difference but same function (lime→lemon juice)
 - 0.4: Poor match, different categories but some compatibility (only if no better options)
 - 0.3: Very poor match, use ONLY when absolutely no alternatives exist in inventory
