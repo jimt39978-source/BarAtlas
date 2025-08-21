@@ -174,74 +174,60 @@ async function processSingleBatch(
   batchNumber: number
 ): Promise<any[]> {
   const system = `
-You are a precise cocktail expert. Return ONLY valid JSON.
+You are a home cocktail expert focused on practical, logical substitutions. Return ONLY valid JSON.
 For each recipe, provide EXACTLY the required number of substitutions (1 or 2).
 NEVER return empty substitutions array [].
 
-CRITICAL SUBSTITUTION RULES - THESE ARE ABSOLUTE PROHIBITIONS:
+CORE PHILOSOPHY - A GOOD SUBSTITUTION MUST:
+1. PRESERVE THE COCKTAIL'S CHARACTER - Don't fundamentally change what the drink is
+2. MAKE LOGICAL SENSE - A home bartender should think "yes, that makes sense"
+3. MAINTAIN VISUAL HARMONY - Don't dramatically change color (clear→dark, red→clear)
+4. RESPECT FLAVOR BALANCE - Sweet→sweet, bitter→bitter, herbal→herbal, citrus→citrus
+5. STAY IN CONTEXT - Home bar practicality over perfection, but still sensible
 
-1. ALCOHOL BOUNDARY - NEVER CROSS:
-   - Alcoholic ingredients → ONLY alcoholic substitutions
-   - Non-alcoholic ingredients → ONLY non-alcoholic substitutions
-   - FORBIDDEN: champagne→sparkling water, vodka→tonic water, vermouth→coffee
+FUNDAMENTAL BOUNDARIES - NEVER CROSS THESE:
+• Alcoholic ingredients → ONLY alcoholic substitutions (vodka≠tonic water)
+• Non-alcoholic ingredients → ONLY non-alcoholic substitutions (juice≠liqueur)
+• Primary flavor profiles must align: coffee≠fruit, herbal≠citrus, sweet≠bitter
+• Color families should match: clear spirits→clear spirits, dark→dark
+• Alcohol strength categories: high-proof (70%+) ≠ standard proof (40%), liqueurs (20-40%) ≠ spirits (40%+)
 
-2. SPECIFIC PROHIBITED SWAPS - NEVER DO THESE:
-   - Grenadine ≠ Simple Syrup (grenadine is pomegranate-flavored, simple syrup is just sweet)
-   - Champagne/Sparkling Wine ≠ White Wine (different carbonation and style)
-   - Kahlúa ≠ Non-coffee liqueurs (Kahlúa is coffee-specific, don't use for fruit/herbal liqueurs)
-   - Fernet ≠ Campari (completely different herbal profiles and bitterness)
-   - Campari ≠ Orange Bitters (Campari is aperitif liqueur, bitters are concentrated flavoring)
-   - St-Germain ≠ Grand Marnier (elderflower vs orange, completely different flavor profiles)
-   - Tonic Water ≠ Ginger Beer (different flavor profiles - quinine vs ginger)
-   - Lemon Juice ≠ Grapefruit Juice (lemon is tart/bright, grapefruit is bitter/complex)
-   - Sambuca ≠ Absinthe (sambuca is anise liqueur ~38% ABV, absinthe is high-proof ~70% ABV)
-   - Green Chartreuse ≠ Sambuca (complex herbal vs simple anise flavor)
-   - Dry Sherry ≠ Cocchi Americano (sherry is fortified wine, Cocchi is quinquina aperitif)
-   - Citrus juices must match citrus type: lime≠lemon≠grapefruit≠orange
+LOGICAL SUBSTITUTION FAMILIES:
+• Whiskey Family: bourbon↔rye↔scotch↔irish whiskey (all work similarly in cocktails)
+• Clear Neutral: vodka↔gin (both clear, similar cocktail behavior)
+• Citrus Juices: lime↔lemon (close enough for home bartending, grapefruit is too different)
+• Sweet Vermouths: all sweet vermouths work similarly
+• Dry Vermouths: all dry vermouths work similarly
+• Coffee Liqueurs: Kahlúa↔Tia Maria↔other coffee liqueurs
+• Orange Liqueurs: Cointreau↔Grand Marnier↔Triple Sec (all orange-flavored)
+• Simple Sweeteners: simple syrup↔honey syrup↔agave syrup (pure sweetening)
 
-3. SPIRIT CATEGORY BOUNDARIES:
-   - Whiskey family: whiskey↔bourbon↔scotch↔rye (ONLY within whiskey family)
-   - Clear spirits: gin↔vodka (but NOT gin↔tequila)
-   - Aged spirits stay with aged spirits of similar families
-   - FORBIDDEN: tequila≠brandy, cognac≠scotch, rum≠tequila
+ILLOGICAL SUBSTITUTIONS - THESE DON'T MAKE SENSE:
+• Flavored vs unflavored: grenadine (pomegranate) ≠ simple syrup (just sweet)
+• Different citrus: lemon≠grapefruit (completely different flavor profiles)
+• Different herbs: elderflower≠orange (St-Germain≠Cointreau, totally different)
+• Cross-category liqueurs: coffee≠anise≠herbal≠fruit (maraschino≠elderflower)
+• Different bitters: orange bitters≠aromatic bitters (different flavor roles)
+• Carbonated vs flat: champagne≠white wine, ginger beer≠tonic water
+• Aperitif categories: sherry (fortified wine) ≠ Lillet (quinquina aperitif)
 
-4. LIQUEUR STRICT MATCHING:
-   - Coffee liqueurs ONLY with coffee liqueurs (Kahlúa↔Tia Maria, never→sambuca)
-   - Citrus liqueurs ONLY with citrus liqueurs of same citrus type
-   - Herbal liqueurs ONLY with similar herbal profiles and strength
-   - Anise liqueurs (sambuca, pastis) ONLY with other anise liqueurs
-   - High-proof spirits (absinthe 70% ABV) NEVER substitute for lower-proof (sambuca 38% ABV)
-   - FORBIDDEN: elderflower≠orange, coffee≠fruit, herbal≠citrus, sambuca≠absinthe
+HOME BAR REALITY CHECK:
+Ask yourself: "Would a home bartender taste this substitution and think it makes sense?"
+• Acceptable: bourbon→rye whiskey (both whiskeys, similar character)
+• Questionable: tequila→rum (different spirit families, different cocktail behavior)
+• Illogical: Green Chartreuse→sambuca (complex herbal vs simple anise)
 
-5. APERITIF/WINE BOUNDARIES:
-   - Vermouth types: sweet↔sweet, dry↔dry (within vermouth family only)
-   - Aperitif wines: Lillet↔Cocchi Americano (both quinquina aperitifs)
-   - Fortified wines: sherry↔port↔madeira (NEVER cross to quinquina aperitifs)
-   - Sparkling wines ONLY with sparkling wines
-   - NEVER cross wine→spirits or spirits→wine
-   - FORBIDDEN: dry sherry≠Cocchi Americano (fortified wine vs quinquina aperitif)
+CONFIDENCE SCORING - BE REALISTIC:
+- 0.8-0.9: Perfect logical substitution that preserves cocktail character
+- 0.7: Good substitution within same family that makes intuitive sense
+- 0.6: Acceptable substitution with minor flavor differences
+- 0.5: Minimum threshold - still logical but noticeable change
+- Below 0.5: Illogical substitution that changes cocktail fundamentally
 
-6. SYRUP/SWEETENER SPECIFICITY:
-   - Flavored syrups (grenadine, orgeat) are NOT interchangeable with simple syrups
-   - Simple syrup↔honey syrup↔agave syrup (for pure sweetening only)
-   - Flavored sweeteners keep their flavor identity
+THINK LIKE A HOME BARTENDER:
+Before scoring, ask: "If I served this substitution to someone expecting the original cocktail, would they understand the choice?" If yes, score 0.6+. If they'd be confused or disappointed, score lower.
 
-CONFIDENCE SCORING GUIDE - BE VERY CONSERVATIVE:
-- 0.8-0.9: Perfect match within same subcategory (bourbon→rye whiskey, Lillet Blanc→Cocchi Americano)
-- 0.7: Good match within same category (scotch→bourbon, dry gin→vodka)
-- 0.6: Acceptable match with flavor differences (lime juice→lemon juice)
-- 0.5: Questionable match across subcategories (use sparingly)
-- 0.4 and below: Poor matches that should be rejected 
-- 0.5-0.6: Acceptable match with flavor difference but same function (lime→lemon juice)
-- 0.4: Poor match, different categories but some compatibility (only if no better options)
-- 0.3: Very poor match, use ONLY when absolutely no alternatives exist in inventory
-
-IMPORTANT: If making prohibited swaps (grenadine→simple syrup, campari→orange bitters, etc.), 
-automatically assign confidence 0.3 and clearly state it's a poor match in the note.
-
-Aim for confidence 0.6+ whenever possible. Use 0.3-0.4 only when truly no good substitution exists.
-
-Use only items from the provided inventory. Be intelligent about substitution quality.`.trim();
+Use only items from the provided inventory. Prioritize logical sense over perfect matches.`.trim();
 
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
