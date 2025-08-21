@@ -145,9 +145,16 @@ class RecipeLibrary {
    * Performance optimization: Pre-compute required ingredients for all recipes
    */
   private precomputeRequiredIngredients() {
+    // Bar essentials that should never prevent a match/twist
+    const barEssentials = new Set([
+      'ice', 'ice cubes', 'crushed ice', 'large ice sphere', 'cubed ice',
+      'water', 'cold water', 'hot water'
+    ]);
+
     for (const recipe of this.recipes) {
       const requiredIngredients = recipe.ingredients
         .filter(ing => !ing.optional)
+        .filter(ing => !barEssentials.has(ing.name.toLowerCase())) // Exclude bar essentials
         .map(ing => ing.name.toLowerCase());
       
       this.recipeRequiredIngredients.set(recipe.id, requiredIngredients);
@@ -230,10 +237,17 @@ class RecipeLibrary {
   findTwistCandidates(userIngredients: string[]): Array<{recipe: Recipe, missing: string[]}> {
     const userIngredientSet = new Set(userIngredients.map(ing => ing.toLowerCase()));
     const candidates: Array<{recipe: Recipe, missing: string[]}> = [];
+    
+    // Bar essentials that should never prevent a match/twist
+    const barEssentials = new Set([
+      'ice', 'ice cubes', 'crushed ice', 'large ice sphere', 'cubed ice',
+      'water', 'cold water', 'hot water'
+    ]);
 
     for (const recipe of this.recipes) {
       const requiredIngredients = recipe.ingredients
         .filter(ing => !ing.optional)
+        .filter(ing => !barEssentials.has(ing.name.toLowerCase())) // Exclude bar essentials
         .map(ing => ing.name.toLowerCase());
 
       const missing = requiredIngredients.filter(required => 
