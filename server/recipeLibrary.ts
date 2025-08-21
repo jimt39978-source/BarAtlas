@@ -79,18 +79,16 @@ class RecipeLibrary {
         console.error("❌ No recipes were loaded! Check recipe processing.");
       } else {
         console.log(`🔍 First recipe: ${this.recipes[0].name}`);
-        // Calculate vocabulary size manually
-        const vocabulary = new Set<string>();
-        for (const recipe of this.recipes) {
-          for (const ingredient of recipe.ingredients) {
-            vocabulary.add(ingredient.name.toLowerCase());
-          }
-        }
-        console.log(`🔍 Total ingredients in vocabulary: ${vocabulary.size}`);
         
-        // Debug: Check the first recipe's ingredients
-        if (this.recipes[0]) {
-          console.log(`🔍 First recipe ingredients:`, this.recipes[0].ingredients.map(i => `"${i.name}"`));
+        // Check if Espresso Martini is loaded
+        const espressoMartini = this.recipes.find(r => r.name === "Espresso Martini");
+        if (espressoMartini) {
+          console.log(`✅ Found Espresso Martini recipe with ingredients:`, espressoMartini.ingredients.map(i => `"${i.name}" (${i.optional ? 'optional' : 'required'})`));
+        } else {
+          console.log(`❌ Espresso Martini not found in loaded recipes`);
+          // List all recipe names containing "espresso" or "martini"
+          const similarRecipes = this.recipes.filter(r => r.name.toLowerCase().includes('espresso') || r.name.toLowerCase().includes('martini'));
+          console.log(`🔍 Similar recipes found:`, similarRecipes.map(r => r.name));
         }
       }
     } catch (error) {
