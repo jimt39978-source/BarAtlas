@@ -6,6 +6,19 @@ Bar Atlas is a cocktail recipe application built with React (frontend) and Expre
 
 Preferred communication style: Simple, everyday language.
 
+# Recent Changes (January 2025)
+
+## Ingredient Equivalency System Enhancement
+- **Fixed Espresso Martini Issue**: Added comprehensive ingredient equivalencies to handle brand/descriptor variations
+- **Key Equivalencies Added**:
+  - Standard Vodka → Vodka (and other vodka variants)
+  - Kahlúa → Coffee Liqueur
+  - London Dry Gin → Gin
+  - Scotch Whisky (Single Malt) → Scotch variants
+  - Sweet Vermouth (Rosso) → Sweet Vermouth variants
+- **AI Twist Generation**: Improved reliability by limiting to 10 recipes and simplifying prompts
+- **Debug System**: Enhanced logging for troubleshooting recipe matching issues
+
 # System Architecture
 
 ## Frontend Architecture
@@ -30,9 +43,10 @@ Preferred communication style: Simple, everyday language.
 ## Key Features
 - **Ingredient Management**: Comprehensive ingredient database loaded from CSV, organized by type (Spirits, Liqueurs, Bar Pantry)
 - **Personal Bar Inventory**: Session-based tracking with dynamic ingredient counts
+- **Intelligent Ingredient Matching**: Equivalency system handles brand variations (Standard Vodka = Vodka, Kahlúa = Coffee Liqueur, etc.)
 - **Hybrid Cocktail Generation**: 
   - **Exact Matches**: Classic recipes from curated JSON library (221+ recipes)
-  - **Creative Twists**: AI-generated variations using OpenAI GPT-4o
+  - **Creative Twists**: AI-generated variations using OpenAI GPT-4o with improved reliability
 - **Real-time Updates**: React Query handles cache invalidation and real-time UI updates
 - **Two-Category System**: Clean separation between proven classics and creative AI suggestions
 

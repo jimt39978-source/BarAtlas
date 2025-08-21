@@ -193,14 +193,6 @@ class RecipeLibrary {
     
     // Add ingredient equivalencies that should be treated as the same
     this.addIngredientEquivalencies(userIngredientSet);
-    console.log("🔍 User ingredient set after equivalencies:", Array.from(userIngredientSet));
-    
-    // Check if we have the key Espresso Martini ingredients
-    console.log("🔍 ESPRESSO MARTINI INGREDIENT CHECK:");
-    console.log(`  vodka: ${userIngredientSet.has('vodka') ? '✅' : '❌'}`);
-    console.log(`  coffee liqueur: ${userIngredientSet.has('coffee liqueur') ? '✅' : '❌'}`);
-    console.log(`  espresso: ${userIngredientSet.has('espresso') ? '✅' : '❌'}`);
-    console.log(`  simple syrup: ${userIngredientSet.has('simple syrup') ? '✅' : '❌'}`);
     
     const exactMatches: Cocktail[] = [];
 
@@ -214,18 +206,7 @@ class RecipeLibrary {
         userIngredientSet.has(required)
       );
 
-      // Special debug for Espresso Martini
-      if (recipe.name === "Espresso Martini") {
-        console.log(`🔍 ESPRESSO MARTINI DEBUG:`);
-        console.log(`  Required ingredients: ${requiredIngredients.join(', ')}`);
-        console.log(`  Has all required: ${hasAllRequired}`);
-        requiredIngredients.forEach(ing => {
-          console.log(`    "${ing}": ${userIngredientSet.has(ing) ? '✅' : '❌'}`);
-        });
-      }
-
       if (hasAllRequired) {
-        console.log(`✅ Found exact match: ${recipe.name}`);
         // Pre-build cocktail object efficiently
         const cocktail: Cocktail = {
           name: recipe.name,
