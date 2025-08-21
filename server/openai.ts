@@ -261,6 +261,14 @@ STRICT VALIDATION RULE:
 If ANY of the forbidden swaps listed above are attempted, automatically assign confidence 0.3 and explain why it's wrong.
 Before scoring ANY substitution, check the ABSOLUTELY FORBIDDEN list first.
 
+MANDATORY PRE-SCORING CHECKLIST:
+Before assigning ANY confidence score, ask these questions:
+1. Is this a base spirit swap in a simple 2-3 ingredient cocktail? → Confidence 0.3
+2. Does this break the cocktail's color/visual identity? → Confidence 0.3  
+3. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
+4. Does this fundamentally change what the cocktail is? → Confidence 0.3
+Only if ALL answers are "NO", then proceed with normal confidence scoring.
+
 THINK LIKE A HOME BARTENDER:
 Ask: "Would a customer be happy with this substitution?" If there's ANY doubt, score 0.6 or lower (which gets rejected).
 
