@@ -213,6 +213,8 @@ ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 • NEVER: champagne ↔ white wine (sparkling vs flat - different textures)
 • NEVER: coffee liqueur ↔ fruit liqueur (Kahlúa≠maraschino, coffee vs fruit)
 • NEVER: ginger beer ↔ tonic water (ginger spice vs quinine bitter)
+• NEVER: simple syrup ↔ lemonade (pure sweetener vs flavored citrus drink)
+• NEVER: pure sweetener ↔ flavored beverage (honey syrup≠lemonade, agave≠orange juice)
 
 IMPORTANT: These are sample forbidden swaps - use the same logical reasoning to avoid ALL illogical substitutions of similar nature.
 
