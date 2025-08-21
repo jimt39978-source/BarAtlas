@@ -141,13 +141,14 @@ export async function openaiProposeSubs(
     batches.push(twoIngredient.slice(i, i + 2));
   }
   
-  console.log(`🔄 Processing ${batches.length} batches with ${needs.length} total recipes`);
+  console.log(`🔄 Created ${batches.length} batches from ${needs.length} total candidate recipes`);
   console.log(`📊 Batch sizes: ${batches.map((b, i) => `Batch ${i+1}: ${b.length} recipes`).join(', ')}`);
   
   // STAGE 1: Process more batches for full alphabet coverage
   // STAGE 2: Will filter best candidates in applyTwists()
-  const maxBatches = Math.min(12, batches.length); // Process up to 12 batches for full coverage
-  console.log(`🎯 Two-stage approach: Processing ${maxBatches} batches for full alphabet coverage`);
+  // Process ALL batches to guarantee complete A-Z coverage
+  const maxBatches = batches.length; // Process ALL available batches for guaranteed complete coverage
+  console.log(`🎯 Two-stage approach: Processing ALL ${maxBatches} batches (${needs.length} total recipes) for guaranteed A-Z coverage`);
   
   const allTwists: any[] = [];
   for (let i = 0; i < maxBatches; i++) {
