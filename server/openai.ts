@@ -160,11 +160,17 @@ Guidance (examples, optional to use):
 
   const raw = resp.choices[0].message.content ?? "{}";
   // Log for debugging:
-  console.log("🔎 AI subs raw:", raw);
+  console.log("🔎 AI subs raw:", raw.substring(0, 500) + "...");
 
-  const parsed = JSON.parse(raw);
-  // Temporary: bypass schema validation to debug
-  return parsed as TwistResp;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed as TwistResp;
+  } catch (parseError) {
+    console.error("❌ JSON parsing failed:", parseError);
+    console.error("Raw response:", raw);
+    // Return empty response on parse failure
+    return { twists: [] };
+  }
 }
 
 /**
