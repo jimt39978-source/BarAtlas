@@ -128,8 +128,13 @@ No prose outside JSON.`.trim();
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
 
-Recipes needing subs (limit to first 10 for reliability):
-${JSON.stringify(needs.slice(0, 10), null, 2)}
+Recipes needing subs (prioritizing 1-ingredient substitutions, limit 15 total):
+${JSON.stringify([
+  // Prioritize 1-ingredient recipes for reliability
+  ...needs.filter(n => n.missing.length === 1).slice(0, 10),
+  // Include some 2-ingredient recipes including South Slope if found
+  ...needs.filter(n => n.missing.length === 2).slice(0, 5)
+], null, 2)}
 
 Return JSON ONLY in this shape:
 {
@@ -145,8 +150,9 @@ Return JSON ONLY in this shape:
 
 Guidance:
 - Cocchi Americano ↔ Lillet Blanc (0.8)  
-- Campari ↔ Aperol (0.5; sweeter/less bitter)
+- Campari ↔ Aperol (0.5; more bitter/less sweet)
 - Bourbon ↔ Scotch Whisky (0.7)
+- CRITICAL: For recipes needing 2+ items, provide ALL substitutions needed
 - Only suggest substitutions using items from the inventory above
 `.trim();
 
