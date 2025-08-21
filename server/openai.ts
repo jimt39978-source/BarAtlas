@@ -218,6 +218,13 @@ ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 
 IMPORTANT: These are sample forbidden swaps - use the same logical reasoning to avoid ALL illogical substitutions of similar nature.
 
+BETTER APPROACH FOR MISSING BASICS:
+Instead of illogical swaps, suggest making what's needed from available ingredients:
+• Missing simple syrup + have sugar/honey → "make simple syrup with available sweetener"
+• Missing lemonade + have lemon juice → "combine lemon juice with simple syrup and water"
+• Missing flavored syrup → use base syrup with available flavor element
+This approach is much more logical than substituting lemonade for simple syrup.
+
 HOME BAR REALITY CHECK:
 Ask yourself: "Would a home bartender taste this substitution and think it makes sense?"
 • Acceptable: bourbon→rye whiskey (both whiskeys, similar character)
