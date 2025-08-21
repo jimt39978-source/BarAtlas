@@ -118,7 +118,7 @@ Use only items present in the inventory. If a recipe cannot be fully covered, re
 No prose outside JSON.`.trim();
 
   // Debug: Check if important cocktails are in candidates
-  const importantCocktails = ['South Slope', 'White Negroni', 'Southside Rickey'];
+  const importantCocktails = ['South Slope', 'White Negroni'];
   importantCocktails.forEach(name => {
     const candidate = needs.find(n => n.name === name);
     if (candidate) {
@@ -157,8 +157,8 @@ CRITICAL RULES:
 - For recipes missing 1 item, provide EXACTLY 1 substitution  
 - Use these specific substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.5)
 - Only use items from the inventory above
-- Prioritize classic cocktails: White Negroni, Southside Rickey, South Slope
-- If a recipe needs Mint Leaves, skip it (user doesn't have mint)
+- Prioritize: South Slope (needs Aperol→Campari + Lillet Blanc→Cocchi Americano)
+- Example South Slope response: {"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.5,"note":"more bitter"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"similar profile"}]}
 `.trim();
 
   const resp = await openai.chat.completions.create({
