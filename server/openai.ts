@@ -117,13 +117,16 @@ Propose sensible substitutions so each missing item is covered by exactly one in
 Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
 No prose outside JSON.`.trim();
 
-  // Debug: Check if South Slope is in the candidates
-  const southSlopeCandidate = needs.find(n => n.name === "South Slope");
-  if (southSlopeCandidate) {
-    console.log(`✅ South Slope found in candidates: missing ${southSlopeCandidate.missing.join(', ')}`);
-  } else {
-    console.log(`❌ South Slope NOT found in ${needs.length} candidates`);
-  }
+  // Debug: Check if important cocktails are in candidates
+  const importantCocktails = ['South Slope', 'White Negroni', 'Southside Rickey'];
+  importantCocktails.forEach(name => {
+    const candidate = needs.find(n => n.name === name);
+    if (candidate) {
+      console.log(`✅ ${name} found: missing ${candidate.missing.join(', ')}`);
+    } else {
+      console.log(`❌ ${name} NOT found in candidates`);
+    }
+  });
 
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
@@ -142,18 +145,20 @@ Return JSON ONLY in this shape:
     {
       "name": "Recipe Name",
       "substitutions": [
-        { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.8, "note":"why it works" }
+        { "for":"Missing Item 1", "using":"Inventory Item", "confidence": 0.8, "note":"why it works" },
+        { "for":"Missing Item 2", "using":"Inventory Item", "confidence": 0.7, "note":"why it works" }
       ]
     }
   ]
 }
 
-Guidance:
-- Cocchi Americano ↔ Lillet Blanc (0.8)  
-- Campari ↔ Aperol (0.5; more bitter/less sweet)
-- Bourbon ↔ Scotch Whisky (0.7)
-- CRITICAL: For recipes needing 2+ items, provide ALL substitutions needed
-- Only suggest substitutions using items from the inventory above
+CRITICAL RULES:
+- For recipes missing 2 items, provide EXACTLY 2 substitutions
+- For recipes missing 1 item, provide EXACTLY 1 substitution  
+- Use these specific substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.5)
+- Only use items from the inventory above
+- Prioritize classic cocktails: White Negroni, Southside Rickey, South Slope
+- If a recipe needs Mint Leaves, skip it (user doesn't have mint)
 `.trim();
 
   const resp = await openai.chat.completions.create({
