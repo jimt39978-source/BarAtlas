@@ -205,6 +205,16 @@ class RecipeLibrary {
         userIngredientSet.has(required)
       );
 
+      // Special debug for Espresso Martini
+      if (recipe.name === "Espresso Martini") {
+        console.log(`🔍 ESPRESSO MARTINI DEBUG:`);
+        console.log(`  Required ingredients: ${requiredIngredients.join(', ')}`);
+        console.log(`  Has all required: ${hasAllRequired}`);
+        requiredIngredients.forEach(ing => {
+          console.log(`    "${ing}": ${userIngredientSet.has(ing) ? '✅' : '❌'}`);
+        });
+      }
+
       if (hasAllRequired) {
         console.log(`✅ Found exact match: ${recipe.name}`);
         // Pre-build cocktail object efficiently
