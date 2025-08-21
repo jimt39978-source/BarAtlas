@@ -147,7 +147,11 @@ class RecipeLibrary {
       ['kahlúa', 'coffee liqueur'],
       ['triple sec', 'cointreau', 'grand marnier'],
       ['club soda', 'sparkling water', 'soda water'],
-      ['simple syrup', 'sugar syrup']
+      ['simple syrup', 'sugar syrup'],
+      ['standard vodka', 'vodka', 'premium vodka', 'potato vodka'],
+      ['london dry gin', 'gin', 'dry gin'],
+      ['scotch whisky (single malt)', 'scotch whisky', 'scotch', 'single malt scotch'],
+      ['sweet vermouth (rosso)', 'sweet vermouth', 'red vermouth', 'rosso vermouth']
     ];
 
     // For each equivalency group, if user has any ingredient, add all variants
