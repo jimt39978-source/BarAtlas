@@ -105,18 +105,12 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
   }
 }
 
-// Enhanced substitution function for cocktail recipes
+// Enhanced substitution function with multi-batch processing
 export async function openaiProposeSubs(
   inventoryNames: string[],
   needs: { name: string; missing: string[] }[]
 ): Promise<TwistResp> {
-  const system = `
-You are a precise, friendly cocktail expert. Respond with ONLY valid JSON.
-You will be given a user inventory (exact names) and cocktails that are 1–2 required items short (garnishes omitted).
-Propose sensible substitutions so each missing item is covered by exactly one inventory item.
-Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
-No prose outside JSON.`.trim();
-
+  
   // Debug: Check if important cocktails are in candidates
   const importantCocktails = ['South Slope', 'White Negroni'];
   importantCocktails.forEach(name => {
@@ -128,18 +122,56 @@ No prose outside JSON.`.trim();
     }
   });
 
+  // Process in multiple smaller batches for better reliability
+  const BATCH_SIZE = 6; // Smaller batches = more reliable
+  const batches: Array<{name: string, missing: string[]}[]> = [];
+  
+  // Create batches: prioritize 1-ingredient recipes, then 2-ingredient
+  const oneIngredient = needs.filter(n => n.missing.length === 1);
+  const twoIngredient = needs.filter(n => n.missing.length === 2);
+  
+  // Split into batches
+  for (let i = 0; i < oneIngredient.length; i += BATCH_SIZE) {
+    batches.push(oneIngredient.slice(i, i + BATCH_SIZE));
+  }
+  for (let i = 0; i < twoIngredient.length; i += Math.floor(BATCH_SIZE/2)) {
+    batches.push(twoIngredient.slice(i, i + Math.floor(BATCH_SIZE/2)));
+  }
+  
+  console.log(`🔄 Processing ${batches.length} batches with ${needs.length} total recipes`);
+  
+  // Process first 3 batches (can increase later)
+  const allTwists: any[] = [];
+  for (let i = 0; i < Math.min(3, batches.length); i++) {
+    try {
+      const batchTwists = await processSingleBatch(inventoryNames, batches[i], i + 1);
+      allTwists.push(...batchTwists);
+    } catch (error) {
+      console.error(`❌ Batch ${i + 1} failed:`, error);
+    }
+  }
+  
+  return { twists: allTwists };
+}
+
+// Process a single batch of cocktail substitution requests
+async function processSingleBatch(
+  inventoryNames: string[],
+  batchNeeds: { name: string; missing: string[] }[],
+  batchNumber: number
+): Promise<any[]> {
+  const system = `
+You are a precise, friendly cocktail expert. Respond with ONLY valid JSON.
+You will be given a user inventory (exact names) and cocktails that are 1–2 required items short (garnishes omitted).
+Propose sensible substitutions so each missing item is covered by exactly one inventory item.
+Use only items present in the inventory. If a recipe cannot be fully covered, return an empty list for that recipe.
+No prose outside JSON.`.trim();
+
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
 
-Recipes needing subs (South Slope prioritized, limit 15 total):
-${JSON.stringify([
-  // Force South Slope to be first if it exists
-  ...needs.filter(n => n.name === 'South Slope'),
-  // Then 1-ingredient recipes for reliability  
-  ...needs.filter(n => n.missing.length === 1 && n.name !== 'South Slope').slice(0, 8),
-  // Then other 2-ingredient recipes
-  ...needs.filter(n => n.missing.length === 2 && n.name !== 'South Slope').slice(0, 6)
-], null, 2)}
+Batch ${batchNumber} recipes needing substitutions:
+${JSON.stringify(batchNeeds, null, 2)}
 
 Return JSON ONLY in this shape:
 {
@@ -159,8 +191,8 @@ CRITICAL RULES:
 - For recipes missing 1 item, provide EXACTLY 1 substitution  
 - Use these specific substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.5)
 - Only use items from the inventory above
-- Prioritize: South Slope (needs Aperol→Campari + Lillet Blanc→Cocchi Americano)
-- Example South Slope response: {"name":"South Slope","substitutions":[{"for":"Aperol","using":"Campari","confidence":0.5,"note":"more bitter"},{"for":"Lillet Blanc","using":"Cocchi Americano","confidence":0.8,"note":"similar profile"}]}
+- For 2-ingredient recipes, provide BOTH substitutions
+- Example: {"name":"Recipe","substitutions":[{"for":"Item1","using":"Available1","confidence":0.7,"note":"why"},{"for":"Item2","using":"Available2","confidence":0.8,"note":"why"}]}
 `.trim();
 
   const resp = await openai.chat.completions.create({
@@ -182,12 +214,10 @@ CRITICAL RULES:
 
   try {
     const parsed = JSON.parse(raw);
-    return parsed as TwistResp;
+    return parsed.twists || [];
   } catch (parseError) {
-    console.error("❌ JSON parsing failed:", parseError);
-    console.error("Raw response:", raw);
-    // Return empty response on parse failure
-    return { twists: [] };
+    console.error(`❌ Batch ${batchNumber} JSON parsing failed:`, parseError);
+    return [];
   }
 }
 
