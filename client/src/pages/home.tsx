@@ -837,6 +837,14 @@ export default function Home() {
                                 ))}
                               </div>
                             )}
+                            {cocktail.glassRinse && (
+                              <div>
+                                <h4 className="font-medium mb-1 text-brass">Glass Preparation:</h4>
+                                <p className="text-sm text-cream bg-brass-10 p-2 rounded">
+                                  Rinse glass with {cocktail.glassRinse} before pouring
+                                </p>
+                              </div>
+                            )}
                             <div>
                               <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">
@@ -905,6 +913,14 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
+                            {cocktail.glassRinse && (
+                              <div>
+                                <h4 className="font-medium mb-1 text-brass">Glass Preparation:</h4>
+                                <p className="text-sm text-cream bg-brass-10 p-2 rounded">
+                                  Rinse glass with {cocktail.glassRinse} before pouring
+                                </p>
+                              </div>
+                            )}
                             <div>
                               <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">

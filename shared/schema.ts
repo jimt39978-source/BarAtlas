@@ -73,6 +73,7 @@ export const cocktailSchema = z.object({
   instructions: z.array(z.string()),
   notes: z.string().optional(),
   glassware: z.string().optional(),
+  glassRinse: z.string().optional(),
   garnish: z.string().optional(),
   tags: z.array(z.string()).optional(),
   source: z.enum(["exact", "twist"]) // Track if it's from recipe library or AI

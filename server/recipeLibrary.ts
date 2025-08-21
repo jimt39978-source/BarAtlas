@@ -398,6 +398,7 @@ class RecipeLibrary {
             }),
           instructions: candidate.recipe.steps,
           glassware: candidate.recipe.glass,
+          glassRinse: twist.glassRinse || undefined,
           garnish: candidate.recipe.ingredients.find(ing => ing.role === "garnish")?.name ?? "",
           tags: candidate.recipe.tags,
           source: "twist",

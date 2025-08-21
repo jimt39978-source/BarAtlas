@@ -260,7 +260,8 @@ Return JSON ONLY in this exact format:
       "name": "Recipe Name",
       "substitutions": [
         { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.7, "note":"reason" }
-      ]
+      ],
+      "glassRinse": "ingredient name (if cocktail requires glass rinse before pouring, otherwise omit)"
     }
   ]
 }
