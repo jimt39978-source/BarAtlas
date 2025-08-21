@@ -191,6 +191,13 @@ class RecipeLibrary {
     this.addIngredientEquivalencies(userIngredientSet);
     console.log("🔍 User ingredient set after equivalencies:", Array.from(userIngredientSet));
     
+    // Check if we have the key Espresso Martini ingredients
+    console.log("🔍 ESPRESSO MARTINI INGREDIENT CHECK:");
+    console.log(`  vodka: ${userIngredientSet.has('vodka') ? '✅' : '❌'}`);
+    console.log(`  coffee liqueur: ${userIngredientSet.has('coffee liqueur') ? '✅' : '❌'}`);
+    console.log(`  espresso: ${userIngredientSet.has('espresso') ? '✅' : '❌'}`);
+    console.log(`  simple syrup: ${userIngredientSet.has('simple syrup') ? '✅' : '❌'}`);
+    
     const exactMatches: Cocktail[] = [];
 
     // Optimized loop - use pre-computed required ingredients
