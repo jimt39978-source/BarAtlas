@@ -193,6 +193,13 @@ For cocktails with 2-3 simple ingredients where the base spirit defines the drin
 • NEVER: Rum & Coke with whiskey → becomes "Whiskey & Coke" (different drink entirely)
 Base spirit swaps are only acceptable in complex cocktails with 4+ ingredients where the spirit is one of many flavor components.
 
+SPECIAL RULE FOR DUAL-SPIRIT COCKTAILS:
+For cocktails that specifically use two different spirits as their defining characteristic (like "Vesper" with gin+vodka), DO NOT substitute one spirit with the other. This destroys the cocktail's unique dual-spirit identity:
+• NEVER: Vesper (gin+vodka) with vodka→gin → becomes all gin, loses dual-spirit character
+• NEVER: Long Island Iced Tea with rum→vodka → unbalances the multi-spirit profile
+• NEVER: Sazerac with rye+cognac rinse, substituting rye→cognac → eliminates the whiskey component
+Think: "Does this substitution eliminate a key spirit that defines this cocktail's character?"
+
 COCKTAIL-SPECIFIC CONTEXT RULE:
 Always consider WHY a cocktail exists and what makes it unique before substituting:
 • White Negroni: EXISTS to be clear/white - NEVER use colored ingredients (Aperol→orange, Campari→red)
@@ -221,6 +228,7 @@ LOGICAL SUBSTITUTION FAMILIES:
 
 ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 • NEVER: Base spirit substitutions in simple 2-3 ingredient cocktails (vodka→gin in Vodka Soda, gin→vodka in Gin & Tonic, rum→whiskey in Rum & Coke)
+• NEVER: Spirit consolidation in dual-spirit cocktails (vodka→gin in Vesper, rum→vodka in Long Island Iced Tea)
 • NEVER: Context-breaking color swaps (Aperol in White Negroni→orange drink, clear liqueur in Blood & Sand→loses red color)
 • NEVER: sambuca ↔ absinthe (different strength: 38% vs 70% ABV, sambuca is sweet anise, absinthe is bitter wormwood)
 • NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different)
@@ -264,9 +272,10 @@ Before scoring ANY substitution, check the ABSOLUTELY FORBIDDEN list first.
 MANDATORY PRE-SCORING CHECKLIST:
 Before assigning ANY confidence score, ask these questions:
 1. Is this a base spirit swap in a simple 2-3 ingredient cocktail? → Confidence 0.3
-2. Does this break the cocktail's color/visual identity? → Confidence 0.3  
-3. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
-4. Does this fundamentally change what the cocktail is? → Confidence 0.3
+2. Does this consolidate/eliminate spirits in a dual-spirit cocktail? → Confidence 0.3
+3. Does this break the cocktail's color/visual identity? → Confidence 0.3  
+4. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
+5. Does this fundamentally change what the cocktail is? → Confidence 0.3
 Only if ALL answers are "NO", then proceed with normal confidence scoring.
 
 THINK LIKE A HOME BARTENDER:
@@ -304,6 +313,8 @@ EXAMPLES - BAD SUBSTITUTIONS (NEVER DO THESE - SAMPLES, NOT EXHAUSTIVE):
 ❌ {"name":"White Negroni","substitutions":[{"for":"Suze","using":"Aperol","confidence":0.3,"note":"FORBIDDEN: context-breaking color swap, makes drink orange instead of white"}]}
 ❌ {"name":"Blood & Sand","substitutions":[{"for":"Cherry Heering","using":"Clear Maraschino","confidence":0.3,"note":"FORBIDDEN: context-breaking color swap, loses signature red color"}]}
 ❌ {"name":"Aviation","substitutions":[{"for":"Maraschino","using":"Dark Rum","confidence":0.3,"note":"FORBIDDEN: context-breaking color swap, should remain clear/pale"}]}
+❌ {"name":"Vesper","substitutions":[{"for":"Vodka","using":"Gin","confidence":0.3,"note":"FORBIDDEN: spirit consolidation in dual-spirit cocktail, eliminates defining vodka component"}]}
+❌ {"name":"Long Island Iced Tea","substitutions":[{"for":"Rum","using":"Vodka","confidence":0.3,"note":"FORBIDDEN: spirit consolidation unbalances multi-spirit profile"}]}
 ❌ {"name":"Tequila Sunrise","substitutions":[{"for":"Grenadine","using":"Simple Syrup","confidence":0.3,"note":"poor match, loses pomegranate flavor"}]}
 ❌ {"name":"French 75","substitutions":[{"for":"Champagne","using":"White Wine","confidence":0.3,"note":"poor match, loses carbonation"}]}
 ❌ {"name":"White Russian","substitutions":[{"for":"Kahlúa","using":"St-Germain","confidence":0.3,"note":"poor match, elderflower vs coffee"}]}

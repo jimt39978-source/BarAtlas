@@ -151,7 +151,13 @@ class RecipeLibrary {
       ['standard vodka', 'vodka', 'premium vodka', 'potato vodka'],
       ['london dry gin', 'gin', 'dry gin'],
       ['scotch whisky (single malt)', 'scotch whisky', 'scotch', 'single malt scotch'],
-      ['sweet vermouth (rosso)', 'sweet vermouth', 'red vermouth', 'rosso vermouth']
+      ['sweet vermouth (rosso)', 'sweet vermouth', 'red vermouth', 'rosso vermouth'],
+      // Fruit to juice equivalencies - if user has fruit, they can juice it
+      ['lemon', 'lemon juice'],
+      ['lime', 'lime juice'],
+      ['orange', 'orange juice'],
+      ['grapefruit', 'grapefruit juice'],
+      ['cranberry', 'cranberry juice']
     ];
 
     // For each equivalency group, if user has any ingredient, add all variants
