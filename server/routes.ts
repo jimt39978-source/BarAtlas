@@ -131,6 +131,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Parse bar photos to detect ingredients
   app.post("/api/vision/parse-bar", ...parseBarHandler);
 
+  // DEBUG: Check what ingredients a sessionId has
+  app.get("/api/debug/ingredients/:sessionId", async (req, res) => {
+    const { sessionId } = req.params;
+    const savedBars = await storage.getSavedBars();
+    const savedBar = savedBars.find(bar => bar.id === sessionId);
+    
+    if (savedBar) {
+      return res.json({ 
+        type: "saved_bar", 
+        name: savedBar.name, 
+        ingredients: savedBar.ingredients 
+      });
+    } else {
+      const session = await storage.getBarInventory(sessionId);
+      return res.json({ 
+        type: "session", 
+        name: session?.id || 'unknown',
+        ingredients: session?.ingredients || [] 
+      });
+    }
+  });
+
   // Generate cocktails based on bar inventory
   app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
     try {
@@ -142,11 +164,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (ingredients && Array.isArray(ingredients)) {
         sessionIngredients = ingredients;
       } else {
-        const session = await storage.getBarInventory(sessionId);
-        if (!session || session.ingredients.length === 0) {
-          return res.status(400).json({ message: "No ingredients found in bar inventory" });
+        // Try to get from saved bars first, then fall back to session inventory
+        const savedBars = await storage.getSavedBars();
+        const savedBar = savedBars.find(bar => bar.id === sessionId);
+        
+        if (savedBar) {
+          console.log("🔍 Using saved bar:", savedBar.name, "with", savedBar.ingredients.length, "ingredients");
+          sessionIngredients = savedBar.ingredients;
+        } else {
+          // Fall back to session-based inventory
+          const session = await storage.getBarInventory(sessionId);
+          console.log("🔍 Retrieved session:", session ? `${session.id || 'unknown'} with ${session.ingredients.length} ingredients` : "NULL");
+          if (!session || session.ingredients.length === 0) {
+            return res.status(400).json({ message: "No ingredients found in bar inventory" });
+          }
+          sessionIngredients = session.ingredients;
         }
-        sessionIngredients = session.ingredients;
+        console.log("🔍 Final ingredients:", sessionIngredients.slice(0, 10), `...and ${Math.max(0, sessionIngredients.length - 10)} more`);
       }
 
       console.log("🔍 Starting cocktail generation...");

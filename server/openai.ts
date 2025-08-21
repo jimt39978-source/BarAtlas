@@ -169,8 +169,21 @@ async function processSingleBatch(
 You are a precise cocktail expert. Return ONLY valid JSON.
 For each recipe, provide EXACTLY the required number of substitutions (1 or 2).
 NEVER return empty substitutions array [].
-Use only items from the provided inventory.
-No explanations outside JSON.`.trim();
+
+SUBSTITUTION RULES:
+- Spirits replace spirits (whiskey↔bourbon↔scotch, rum↔tequila, gin↔vodka)
+- Liqueurs replace similar liqueurs (coffee↔chocolate, citrus↔fruit, herbal↔bitter)
+- Wines replace wines (vermouth↔aperitif wine, champagne↔sparkling wine)
+- Mixers replace mixers (citrus juice↔citrus juice, soda↔soda)
+- Maintain alcohol content: alcoholic↔alcoholic, non-alcoholic↔non-alcoholic
+- Match flavor profiles: sweet↔sweet, bitter↔bitter, citrus↔citrus
+
+AVOID these bad substitutions:
+- Non-alcoholic for alcoholic (sparkling water ≠ champagne)  
+- Completely different categories (lime ≠ blackberry, elderflower ≠ apricot)
+- Dramatically different flavors (campari ≠ fernet, tequila ≠ apple brandy)
+
+Use only items from the provided inventory.`.trim();
 
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
@@ -201,10 +214,11 @@ CRITICAL RULES - MUST FOLLOW:
 - NEVER return empty substitutions array []
 - For recipes missing 1 item: provide EXACTLY 1 substitution (not 0, not 2)
 - For recipes missing 2 items: provide EXACTLY 2 substitutions (not 0, not 1)  
-- Use preferred substitutions: Lillet Blanc→Cocchi Americano (0.8), Aperol→Campari (0.7), Bourbon→Scotch Whisky (0.7)
-- Only use items from the inventory list above
-- If you cannot find a good substitution, use confidence 0.3-0.5 but STILL provide the substitution
-- Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"reason"}]}
+- Only suggest reasonable substitutions within same category
+- Use confidence 0.6+ for good matches, 0.3-0.5 for poor matches
+- If no reasonable substitution exists, use low confidence (0.3) but explain why it's poor
+- Preferred substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky
+- Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"category and flavor match"}]}
 `.trim();
 
   const resp = await openai.chat.completions.create({
