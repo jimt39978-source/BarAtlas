@@ -131,12 +131,14 @@ No prose outside JSON.`.trim();
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
 
-Recipes needing subs (prioritizing 1-ingredient substitutions, limit 15 total):
+Recipes needing subs (South Slope prioritized, limit 15 total):
 ${JSON.stringify([
-  // Prioritize 1-ingredient recipes for reliability
-  ...needs.filter(n => n.missing.length === 1).slice(0, 10),
-  // Include some 2-ingredient recipes including South Slope if found
-  ...needs.filter(n => n.missing.length === 2).slice(0, 5)
+  // Force South Slope to be first if it exists
+  ...needs.filter(n => n.name === 'South Slope'),
+  // Then 1-ingredient recipes for reliability  
+  ...needs.filter(n => n.missing.length === 1 && n.name !== 'South Slope').slice(0, 8),
+  // Then other 2-ingredient recipes
+  ...needs.filter(n => n.missing.length === 2 && n.name !== 'South Slope').slice(0, 6)
 ], null, 2)}
 
 Return JSON ONLY in this shape:
