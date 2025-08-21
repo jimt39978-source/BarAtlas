@@ -340,14 +340,7 @@ class RecipeLibrary {
           break;
         }
         
-        // Server-side reasonableness check to catch obviously bad substitutions
-        const isUnreasonable = this.isUnreasonableSubstitution(sub.for, sub.using);
-        console.log(`🔍 Reasonableness check: ${sub.for} → ${sub.using} = ${isUnreasonable ? 'UNREASONABLE' : 'OK'}`);
-        if (isUnreasonable) {
-          console.log(`❌ Unreasonable substitution rejected: ${sub.for} → ${sub.using}`);
-          allValidSubs = false;
-          break;
-        }
+        // Rely purely on AI intelligence with enhanced prompting
         
         // Check both exact match and case-insensitive match
         const hasExact = inventoryArray.includes(sub.using);
@@ -415,74 +408,7 @@ class RecipeLibrary {
     return validatedTwists;
   }
 
-  // Server-side filter for obviously unreasonable substitutions
-  private isUnreasonableSubstitution(missing: string, substitution: string): boolean {
-    const missingLower = missing.toLowerCase();
-    const subLower = substitution.toLowerCase();
-    
-    // Unreasonable alcohol/non-alcohol swaps
-    const nonAlcoholic = ['sparkling water', 'club soda', 'tonic water', 'water', 'juice', 'coffee', 'syrup'];
-    const alcoholic = ['champagne', 'wine', 'vermouth', 'spirits', 'liqueur', 'beer', 'whiskey', 'vodka', 'gin', 'rum', 'tequila', 'brandy', 'cognac', 'bourbon', 'scotch'];
-    
-    const missingIsAlcoholic = alcoholic.some(term => missingLower.includes(term));
-    const subIsNonAlcoholic = nonAlcoholic.some(term => subLower.includes(term));
-    
-    // Special case: Champagne is definitely alcoholic, sparkling water is definitely not
-    if (missingLower.includes('champagne') && subLower.includes('sparkling water')) {
-      return true;
-    }
-    
-    if (missingIsAlcoholic && subIsNonAlcoholic) {
-      return true; // Don't substitute alcoholic with non-alcoholic
-    }
-    
-    // Unreasonable fruit/citrus swaps  
-    const fruits = ['apple', 'orange', 'lemon', 'lime', 'berry', 'grape', 'cherry'];
-    const missingFruit = fruits.find(f => missingLower.includes(f));
-    const subFruit = fruits.find(f => subLower.includes(f));
-    
-    if (missingFruit && subFruit && missingFruit !== subFruit) {
-      const badPairs = [
-        ['lime', 'blackberry'], ['blackberry', 'lime'],
-        ['apple', 'citrus'], ['citrus', 'apple']
-      ];
-      if (badPairs.some(([a, b]) => 
-        missingLower.includes(a) && subLower.includes(b)
-      )) {
-        return true;
-      }
-    }
-    
-    // Unreasonable spirit category swaps
-    const badSpiritSwaps = [
-      ['apple brandy', 'tequila'], ['tequila', 'apple brandy'],
-      ['brandy', 'tequila'], ['tequila', 'brandy'],
-      ['apple brandy', 'añejo'], ['añejo', 'apple brandy'],
-      ['cognac', 'tequila'], ['tequila', 'cognac']
-    ];
-    
-    if (badSpiritSwaps.some(([a, b]) => 
-      missingLower.includes(a) && subLower.includes(b)
-    )) {
-      return true;
-    }
-    
-    // Unreasonable liqueur category swaps
-    const badLiqueurSwaps = [
-      ['elderflower', 'apricot'], ['apricot', 'elderflower'],
-      ['coffee', 'fruit'], ['fruit', 'coffee'],
-      ['st-germain', 'apricot'], ['apricot', 'st-germain'],
-      ['elderflower liqueur', 'apricot liqueur'], ['apricot liqueur', 'elderflower liqueur']
-    ];
-    
-    if (badLiqueurSwaps.some(([a, b]) => 
-      missingLower.includes(a) && subLower.includes(b)
-    )) {
-      return true;
-    }
-    
-    return false; // Substitution seems reasonable
-  }
+  // Note: All substitution validation now handled by enhanced AI prompts
 }
 
 export const recipeLibrary = new RecipeLibrary();

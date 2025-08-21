@@ -170,20 +170,47 @@ You are a precise cocktail expert. Return ONLY valid JSON.
 For each recipe, provide EXACTLY the required number of substitutions (1 or 2).
 NEVER return empty substitutions array [].
 
-SUBSTITUTION RULES:
-- Spirits replace spirits (whiskey↔bourbon↔scotch, rum↔tequila, gin↔vodka)
-- Liqueurs replace similar liqueurs (coffee↔chocolate, citrus↔fruit, herbal↔bitter)
-- Wines replace wines (vermouth↔aperitif wine, champagne↔sparkling wine)
-- Mixers replace mixers (citrus juice↔citrus juice, soda↔soda)
-- Maintain alcohol content: alcoholic↔alcoholic, non-alcoholic↔non-alcoholic
-- Match flavor profiles: sweet↔sweet, bitter↔bitter, citrus↔citrus
+CRITICAL SUBSTITUTION RULES - MUST FOLLOW:
 
-AVOID these bad substitutions:
-- Non-alcoholic for alcoholic (sparkling water ≠ champagne)  
-- Completely different categories (lime ≠ blackberry, elderflower ≠ apricot)
-- Dramatically different flavors (campari ≠ fernet, tequila ≠ apple brandy)
+1. ALCOHOL CATEGORY MATCHING (NEVER MIX THESE):
+   - Alcoholic ingredients → ONLY alcoholic substitutions
+   - Non-alcoholic ingredients → ONLY non-alcoholic substitutions
+   - EXAMPLES OF FORBIDDEN SWAPS: champagne→sparkling water, vodka→tonic water, vermouth→coffee
 
-Use only items from the provided inventory.`.trim();
+2. SPIRIT CATEGORY RULES:
+   - Base spirits stay within similar families: whiskey↔bourbon↔scotch, gin↔vodka (clear spirits)
+   - AVOID cross-category: tequila≠apple brandy, cognac≠tequila, brandy≠rum
+   - Aged spirits work better with aged spirits, clear with clear
+
+3. LIQUEUR FLAVOR MATCHING:
+   - Coffee liqueurs ↔ coffee liqueurs (not fruit liqueurs)
+   - Citrus liqueurs ↔ citrus liqueurs (not herbal/floral)
+   - FORBIDDEN: elderflower↔apricot, st-germain↔apricot liqueur, coffee↔fruit flavors
+
+4. WINE/APERITIF RULES:
+   - Vermouth ↔ other fortified wines (not spirits, not non-alcoholic)
+   - Champagne ↔ sparkling wines (NEVER sparkling water or soda)
+   - Aperitif wines stay within aperitif category
+
+5. CITRUS/FRUIT RULES:
+   - Similar citrus: lemon↔lime (both tart citrus)
+   - FORBIDDEN: lime↔blackberry, apple↔citrus, completely different fruit categories
+   - Berry flavors stay with berry flavors
+
+6. MIXER COMPATIBILITY:
+   - Sodas ↔ sodas (club soda↔tonic water)
+   - Juices ↔ similar juices (citrus↔citrus)
+   - Syrups ↔ syrups (simple↔agave↔honey for sweetening)
+
+CONFIDENCE SCORING GUIDE:
+- 0.8-0.9: Excellent match (same category, similar flavor)
+- 0.6-0.7: Good match (same category, different but compatible flavor)  
+- 0.4-0.5: Poor match (wrong category or incompatible flavors)
+- 0.3: Very poor match (should be avoided, use only if absolutely no alternatives)
+
+If NO reasonable substitution exists from inventory, assign confidence 0.3 and explain why it's a poor match.
+
+Use only items from the provided inventory. Be intelligent about substitution quality.`.trim();
 
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
@@ -214,11 +241,14 @@ CRITICAL RULES - MUST FOLLOW:
 - NEVER return empty substitutions array []
 - For recipes missing 1 item: provide EXACTLY 1 substitution (not 0, not 2)
 - For recipes missing 2 items: provide EXACTLY 2 substitutions (not 0, not 1)  
-- Only suggest reasonable substitutions within same category
-- Use confidence 0.6+ for good matches, 0.3-0.5 for poor matches
-- If no reasonable substitution exists, use low confidence (0.3) but explain why it's poor
-- Preferred substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky
-- Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"category and flavor match"}]}
+- RESPECT ALCOHOL/NON-ALCOHOL BOUNDARIES: Never substitute champagne→sparkling water, vodka→coffee, etc.
+- STAY WITHIN CATEGORIES: spirits→spirits, liqueurs→similar liqueurs, wines→wines
+- AVOID TERRIBLE MATCHES: tequila≠apple brandy, elderflower≠apricot, lime≠blackberry
+- Use confidence 0.6+ for good matches, 0.3-0.5 for poor/cross-category matches
+- If no reasonable substitution exists, use confidence 0.3 and explain the poor match
+- Examples of GOOD substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky, Vodka→Gin
+- Examples of BAD substitutions: Champagne→Sparkling Water, Campari→Coffee, Tequila→Apple Brandy
+- Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"same category, compatible flavor"}]}
 `.trim();
 
   const resp = await openai.chat.completions.create({
