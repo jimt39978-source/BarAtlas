@@ -8,7 +8,7 @@ interface BuyUsACocktailButtonProps {
 
 export function BuyUsACocktailButton({ variant = "header", className = "" }: BuyUsACocktailButtonProps) {
   const handleClick = () => {
-    window.open("https://buymeacoffee.com/your-username", "_blank", "noopener,noreferrer");
+    window.open("https://buymeacoffee.com/mybaratlas", "_blank", "noopener,noreferrer");
   };
 
   if (variant === "footer") {
