@@ -210,11 +210,13 @@ class RecipeLibrary {
         // Pre-build cocktail object efficiently
         const cocktail: Cocktail = {
           name: recipe.name,
-          ingredients: recipe.ingredients.map(ing => ({
-            ingredient: ing.name,
-            amount: ing.amount.toString(),
-            unit: ing.unit
-          })),
+          ingredients: recipe.ingredients
+            .filter(ing => ing.role !== "garnish") // Exclude garnish from ingredients list
+            .map(ing => ({
+              ingredient: ing.name,
+              amount: ing.amount.toString(),
+              unit: ing.unit
+            })),
           instructions: recipe.steps,
           glassware: recipe.glass,
           tags: recipe.tags,
@@ -476,7 +478,9 @@ export function loadRecipes(): RecipeSpec[] {
 export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "") {
   return {
     name: r.name,
-    ingredients: r.ingredients.map(i => ({ ingredient: i.name, amount: String(i.amount), unit: i.unit })),
+    ingredients: r.ingredients
+      .filter(i => i.role !== "garnish") // Exclude garnish from ingredients list
+      .map(i => ({ ingredient: i.name, amount: String(i.amount), unit: i.unit })),
     instructions: r.steps,
     notes,
     glassware: r.glass,
