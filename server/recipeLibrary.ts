@@ -191,6 +191,7 @@ class RecipeLibrary {
     
     // Add ingredient equivalencies that should be treated as the same
     this.addIngredientEquivalencies(userIngredientSet);
+    console.log("🔍 User ingredient set after equivalencies:", Array.from(userIngredientSet));
     
     const exactMatches: Cocktail[] = [];
 
@@ -205,6 +206,7 @@ class RecipeLibrary {
       );
 
       if (hasAllRequired) {
+        console.log(`✅ Found exact match: ${recipe.name}`);
         // Pre-build cocktail object efficiently
         const cocktail: Cocktail = {
           name: recipe.name,

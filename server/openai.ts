@@ -120,29 +120,26 @@ No prose outside JSON.`.trim();
   const user = `
 Inventory (exact names): [${inventoryNames.join(", ")}]
 
-Recipes needing subs:
-${JSON.stringify(needs, null, 2)}
+Recipes needing subs (limit to first 10 for reliability):
+${JSON.stringify(needs.slice(0, 10), null, 2)}
 
 Return JSON ONLY in this shape:
 {
   "twists": [
     {
-      "name": "String",
+      "name": "Recipe Name",
       "substitutions": [
-        { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.0, "note":"why it works" }
+        { "for":"Missing Item", "using":"Inventory Item", "confidence": 0.8, "note":"why it works" }
       ]
     }
   ]
 }
 
-Guidance (examples, optional to use):
-- Espresso ↔ Cold Brew Coffee (0.8)
-- Cocchi Americano ↔ Lillet Blanc (0.8)
-- Triple Sec ↔ Cointreau ↔ Grand Marnier (0.8)
-- Dry Vermouth ↔ Bianco Vermouth (0.7)
-- Club Soda ↔ Sparkling Water (1.0)
+Guidance:
+- Cocchi Americano ↔ Lillet Blanc (0.8)  
 - Campari ↔ Aperol (0.5; sweeter/less bitter)
-- Bourbon ↔ Rye (0.8)
+- Bourbon ↔ Scotch Whisky (0.7)
+- Only suggest substitutions using items from the inventory above
 `.trim();
 
   const resp = await openai.chat.completions.create({
