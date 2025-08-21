@@ -148,8 +148,6 @@ class RecipeLibrary {
     const equivalencies = [
       ['kahlúa', 'coffee liqueur'],
       ['triple sec', 'cointreau', 'grand marnier'],
-      ['lillet blanc', 'cocchi americano'],
-      ['dry vermouth', 'bianco vermouth'],
       ['club soda', 'sparkling water', 'soda water'],
       ['simple syrup', 'sugar syrup']
     ];
