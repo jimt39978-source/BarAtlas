@@ -327,7 +327,11 @@ class RecipeLibrary {
       }
 
       if (allValidSubs) {
-        // Create twist cocktail
+        // Create twist cocktail with detailed substitution notes
+        const substitutionNotes = twist.substitutions.map((sub: any) => 
+          `${sub.for} → ${sub.using}${sub.note ? ` (${sub.note})` : ''}`
+        ).join(', ');
+        
         const cocktail = {
           name: candidate.recipe.name,
           ingredients: candidate.recipe.ingredients.map(ing => ({
@@ -339,7 +343,7 @@ class RecipeLibrary {
           glassware: candidate.recipe.glass,
           tags: candidate.recipe.tags,
           source: "twist",
-          notes: `Ice: ${candidate.recipe.ice}. ${candidate.recipe.tags.join(", ")}`,
+          notes: `Twist: ${substitutionNotes}. Serve over ${candidate.recipe.ice}.`,
           substitutions: twist.substitutions
         };
 
