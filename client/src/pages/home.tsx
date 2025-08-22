@@ -1039,7 +1039,7 @@ export default function Home() {
                       <button
                         onClick={() => setShowLowCalorieOnly(!showLowCalorieOnly)}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 ${
-                          showLowCalorieOnly ? 'bg-brass' : 'bg-gray-600'
+                          showLowCalorieOnly ? 'bourbon-button' : 'bg-gray-600'
                         }`}
                       >
                         <span

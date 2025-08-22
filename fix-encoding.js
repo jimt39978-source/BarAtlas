@@ -11,6 +11,13 @@ let fixedContent = content
   .replace(/â€/g, '"') // Fix right curly quotes  
   .replace(/â€"/g, '-') // Fix em dashes
   .replace(/â€¦/g, '...') // Fix ellipsis
+  .replace(/â€˜/g, "'") // Fix left single quote
+  .replace(/â€™/g, "'") // Fix right single quote
+  .replace(/â€"/g, '-') // Fix en dash
+  .replace(/â€"/g, '-') // Fix em dash
+  .replace(/Ã©/g, 'e') // Fix accented e
+  .replace(/Ã¨/g, 'e') // Fix accented e
+  .replace(/Ã /g, 'a') // Fix accented a
   .replace(/[^\x20-\x7E\r\n\t]/g, '-'); // Replace any remaining non-ASCII with dash
 
 // Write the fixed content back
