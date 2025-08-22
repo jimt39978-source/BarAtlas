@@ -1039,7 +1039,7 @@ export default function Home() {
                       <button
                         onClick={() => setShowLowCalorieOnly(!showLowCalorieOnly)}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 ${
-                          showLowCalorieOnly ? 'bg-amber-700' : 'bg-gray-600'
+                          showLowCalorieOnly ? 'bg-brass' : 'bg-gray-600'
                         }`}
                       >
                         <span
@@ -1115,19 +1115,6 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
-                            {/* Flavor Palette */}
-                            {cocktail.flavor_palette && (
-                              <div className="mb-3">
-                                <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
-                                <div className="flex flex-wrap gap-1">
-                                  {cocktail.flavor_palette.split(';').map((flavor: string, i: number) => (
-                                    <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
-                                      {flavor.trim()}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
                             {cocktail.glassRinse && (
                               <div>
                                 <h4 className="font-medium mb-1 text-brass">Glass Preparation:</h4>
@@ -1234,19 +1221,6 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
-                            {/* Flavor Palette */}
-                            {cocktail.flavor_palette && (
-                              <div className="mb-3">
-                                <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
-                                <div className="flex flex-wrap gap-1">
-                                  {cocktail.flavor_palette.split(';').map((flavor: string, i: number) => (
-                                    <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
-                                      {flavor.trim()}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
                             {cocktail.glassRinse && (
                               <div>
                                 <h4 className="font-medium mb-1 text-brass">Glass Preparation:</h4>
