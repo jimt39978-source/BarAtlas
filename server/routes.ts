@@ -5,7 +5,6 @@ import { insertIngredientSchema, insertSavedBarSchema, type CocktailCategories }
 import { generateTwists } from "./openai";
 import { recipeLibrary } from "./recipeLibrary";
 import { z } from "zod";
-import { loadRecipes, exactMatches, twistCandidates, applyTwists } from "./recipeLibrary";
 import { openaiProposeSubs } from "./openai";
 import { parseBarHandler } from "./vision";
 import { VISION_AUTO_SELECT_CONFIDENCE } from "./config";
@@ -137,7 +136,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log(`📋 Inventory: ${inventory.ingredients.join(', ')}`);
 
       // Get exact matches from recipe library
-      const matches = exactMatches(inventory.ingredients);
+      const matches = recipeLibrary.findExactMatches(inventory.ingredients);
       console.log(`✅ Found ${matches.length} exact matches`);
 
       // Generate AI twists
