@@ -173,9 +173,9 @@ export async function openaiProposeSubs(
   
   // STAGE 1: Process more batches for full alphabet coverage
   // STAGE 2: Will filter best candidates in applyTwists()
-  // Aggressive performance optimization - process only top 5 batches
-  const maxBatches = Math.min(5, batches.length); // Process max 5 batches for speed
-  console.log(`🎯 Speed optimized: Processing only ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for sub-30s generation`);
+  // Balanced optimization - process 8 batches for good coverage and speed
+  const maxBatches = Math.min(8, batches.length); // Process 8 batches for balance
+  console.log(`🎯 Speed optimized: Processing ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for quality and speed balance`);
   
   // Process batches in parallel for 3x speed improvement
   const batchPromises = [];
@@ -418,7 +418,7 @@ CRITICAL RULES - MUST FOLLOW:
 
   const resp = await anthropic.messages.create({
     model: "claude-3-haiku-20240307",
-    max_tokens: 400, // Reduced for speed
+    max_tokens: 800, // Increased to prevent JSON truncation
     temperature: 0.0,
     system,
     messages: [
@@ -446,6 +446,33 @@ CRITICAL RULES - MUST FOLLOW:
   } catch (parseError) {
     console.error(`❌ Batch ${batchNumber} JSON parsing failed:`, parseError);
     console.error("Raw content:", raw);
+    
+    // Try to fix truncated JSON by adding missing closing braces/brackets
+    if (raw.includes('"twists":')) {
+      try {
+        let fixedRaw = raw;
+        // Count open vs closed braces and brackets
+        const openBraces = (fixedRaw.match(/{/g) || []).length;
+        const closeBraces = (fixedRaw.match(/}/g) || []).length;
+        const openBrackets = (fixedRaw.match(/\[/g) || []).length;
+        const closeBrackets = (fixedRaw.match(/\]/g) || []).length;
+        
+        // Add missing closing characters
+        for (let i = 0; i < openBrackets - closeBrackets; i++) {
+          fixedRaw += ']';
+        }
+        for (let i = 0; i < openBraces - closeBraces; i++) {
+          fixedRaw += '}';
+        }
+        
+        console.log(`🔧 Attempting to fix truncated JSON for batch ${batchNumber}`);
+        const parsed = JSON.parse(fixedRaw);
+        return parsed.twists || [];
+      } catch (fixError) {
+        console.error(`❌ Failed to fix JSON for batch ${batchNumber}:`, fixError);
+      }
+    }
+    
     return [];
   }
 }
