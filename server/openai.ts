@@ -405,21 +405,37 @@ CRITICAL RULES - MUST FOLLOW:
 - NEVER return empty substitutions array []
 - For recipes missing 1 item: provide EXACTLY 1 substitution (not 0, not 2)
 - For recipes missing 2 items: provide EXACTLY 2 substitutions (not 0, not 1)  
-- RESPECT ALCOHOL/NON-ALCOHOL BOUNDARIES: Never substitute champagne→sparkling water, vodka→coffee, etc.
-- STAY WITHIN CATEGORIES: spirits→spirits, liqueurs→similar liqueurs, wines→wines
-- AVOID TERRIBLE MATCHES: tequila≠apple brandy, elderflower≠apricot, lime≠blackberry
-- Use confidence 0.7+ for good matches, 0.6-0.7 for acceptable matches, 0.3-0.5 for poor/cross-category matches
-- If no reasonable substitution exists, use confidence 0.3 and explain the poor match
-- Be more generous with confidence scores - home bartenders are practical and flexible
-- Examples of GOOD substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky, Vodka→Gin
-- Examples of BAD substitutions: Champagne→Sparkling Water, Campari→Coffee, Tequila→Apple Brandy
+- STRICT CATEGORY RULES:
+  * Alcoholic → Alcoholic ONLY (never wine→sparkling water, beer→soda)
+  * Non-alcoholic → Non-alcoholic ONLY  
+  * Spirits → Spirits (vodka→gin OK, vodka→coffee NEVER)
+  * Liqueurs → Similar liqueurs (coffee→coffee, herbal→herbal, fruit→fruit)
+  * Wines → Wines (champagne→prosecco OK, champagne→beer NEVER)
+
+- FLAVOR FAMILY MATCHING:
+  * Coffee liqueurs: Kahlúa ↔ Coffee Liqueur ↔ Tia Maria (NOT chocolate/cacao)
+  * Chocolate liqueurs: Crème de Cacao ↔ Chocolate Liqueur (NOT coffee)
+  * Herbal liqueurs: St-Germain (elderflower) ↔ similar floral (NOT Chartreuse which is herbal-medicinal)
+  * Anise liqueurs: Sambuca ↔ Ouzo ↔ Pastis (NOT cherry/maraschino)
+
+- FORBIDDEN SUBSTITUTIONS:
+  * Lager → Sparkling Water (alcoholic to non-alcoholic)
+  * Kahlúa → Crème de Cacao (coffee vs chocolate)
+  * St-Germain → Yellow Chartreuse (floral vs herbal-bitter)
+  * Sambuca → Maraschino (anise vs cherry)
+  * Any spirit → Any mixer/juice
+  * Any wine → Any beer or soda
+
+- Use confidence 0.8+ for same-category matches, 0.6-0.7 for acceptable category matches, REJECT cross-category matches
+- Examples of GOOD substitutions: Kahlúa→Coffee Liqueur, Gin→Vodka, Champagne→Prosecco, Sweet Vermouth→Red Vermouth
+- Examples of FORBIDDEN substitutions: Lager→Sparkling Water, Kahlúa→Crème de Cacao, St-Germain→Chartreuse
 - Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"same category, compatible flavor"}]}
 `.trim();
 
   const resp = await anthropic.messages.create({
     model: "claude-3-haiku-20240307",
-    max_tokens: 800, // Increased to prevent JSON truncation
-    temperature: 0.0,
+    max_tokens: 1000, // Increased further for complex validation
+    temperature: 0.0, // Zero temperature for consistent logical rules
     system,
     messages: [
       { role: "user", content: user }

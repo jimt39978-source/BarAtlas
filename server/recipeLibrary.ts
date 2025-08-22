@@ -591,6 +591,65 @@ export function twistCandidates(recipes: RecipeSpec[], inventory: Set<string>) {
 export type TwistSub = { for: string; using: string; confidence: number; note?: string };
 export type TwistResp = { twists: { name: string; substitutions: TwistSub[] }[] };
 
+// Ingredient category validation
+const ALCOHOLIC_INGREDIENTS = new Set([
+  'vodka', 'gin', 'rum', 'whiskey', 'whisky', 'bourbon', 'scotch', 'irish whiskey', 'rye',
+  'tequila', 'brandy', 'cognac', 'armagnac', 'calvados', 'applejack',
+  'wine', 'red wine', 'white wine', 'rosé', 'champagne', 'prosecco', 'sparkling wine',
+  'beer', 'lager', 'ale', 'stout', 'porter',
+  'vermouth', 'dry vermouth', 'sweet vermouth', 'bianco vermouth',
+  'aperitif', 'aperol', 'campari', 'cynar', 'suze',
+  'liqueur', 'coffee liqueur', 'kahlúa', 'tia maria', 'baileys',
+  'crème de cacao', 'crème de menthe', 'crème de cassis', 'crème de mûre',
+  'triple sec', 'cointreau', 'grand marnier', 'curaçao',
+  'amaretto', 'sambuca', 'ouzo', 'pastis', 'absinthe',
+  'chartreuse', 'bénédictine', 'drambuie', 'st-germain', 'elderflower liqueur',
+  'maraschino liqueur', 'cherry heering', 'cherry liqueur',
+  'limoncello', 'frangelico', 'galliano', 'jägermeister'
+]);
+
+const FLAVOR_FAMILIES = {
+  coffee: ['kahlúa', 'coffee liqueur', 'tia maria', 'coffee'],
+  chocolate: ['crème de cacao', 'chocolate liqueur', 'chocolate syrup'],
+  herbal_bitter: ['chartreuse', 'yellow chartreuse', 'green chartreuse', 'jägermeister'],
+  floral: ['st-germain', 'elderflower liqueur', 'rose syrup'],
+  anise: ['sambuca', 'ouzo', 'pastis', 'absinthe'],
+  cherry: ['maraschino liqueur', 'cherry heering', 'cherry liqueur', 'grenadine'],
+  citrus: ['triple sec', 'cointreau', 'grand marnier', 'curaçao', 'limoncello']
+};
+
+function validateSubstitution(from: string, to: string): { valid: boolean; reason?: string } {
+  const fromLower = from.toLowerCase();
+  const toLower = to.toLowerCase();
+  
+  // Check if both are alcoholic or both non-alcoholic
+  const fromAlcoholic = ALCOHOLIC_INGREDIENTS.has(fromLower) || Array.from(ALCOHOLIC_INGREDIENTS).some(ing => fromLower.includes(ing));
+  const toAlcoholic = ALCOHOLIC_INGREDIENTS.has(toLower) || Array.from(ALCOHOLIC_INGREDIENTS).some(ing => toLower.includes(ing));
+  
+  if (fromAlcoholic !== toAlcoholic) {
+    return { valid: false, reason: `Cannot substitute ${fromAlcoholic ? 'alcoholic' : 'non-alcoholic'} with ${toAlcoholic ? 'alcoholic' : 'non-alcoholic'}` };
+  }
+  
+  // Check flavor family compatibility for liqueurs
+  for (const [family, ingredients] of Object.entries(FLAVOR_FAMILIES)) {
+    const fromInFamily = ingredients.some(ing => fromLower.includes(ing));
+    const toInFamily = ingredients.some(ing => toLower.includes(ing));
+    
+    if (fromInFamily && !toInFamily) {
+      // Find which family 'to' belongs to
+      const toFamily = Object.entries(FLAVOR_FAMILIES).find(([_, ings]) => 
+        ings.some(ing => toLower.includes(ing))
+      )?.[0];
+      
+      if (toFamily && toFamily !== family) {
+        return { valid: false, reason: `Cannot substitute ${family} (${from}) with ${toFamily} (${to})` };
+      }
+    }
+  }
+  
+  return { valid: true };
+}
+
 export function applyTwists(
   ai: TwistResp,
   candidates: { recipe: RecipeSpec; missing: string[] }[],
@@ -636,7 +695,8 @@ export function applyTwists(
         break; 
       }
       if (!inventory.has(s.using)) { 
-        console.log(`❌ ${s.using} not in inventory`);
+        console.log(`❌ User doesn't have substitution ingredient: ${s.using}`);
+        console.log(`❌ Available inventory: ${Array.from(inventory).join(', ')}`);
         ok = false; 
         break; 
       }
@@ -645,6 +705,15 @@ export function applyTwists(
         ok = false; 
         break; 
       }
+      
+      // NEW: Validate substitution logic
+      const validation = validateSubstitution(s.for, s.using);
+      if (!validation.valid) {
+        console.log(`❌ Invalid substitution: ${validation.reason}`);
+        ok = false;
+        break;
+      }
+      
       notes.push(`${s.for} → ${s.using} (${s.confidence})${s.note ? ` – ${s.note}` : ""}`);
     }
     if (!ok) {
