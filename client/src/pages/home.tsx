@@ -425,7 +425,7 @@ export default function Home() {
 
         {/* Hero Section */}
         <main className="flex-1 flex flex-col justify-center px-6 pt-8">
-          <div className="max-w-md mx-auto w-full space-y-6">
+          <div className="max-w-md mx-auto w-full space-y-4">
             <div className="text-center space-y-3">
               <h2 className="text-3xl font-semibold text-cream animate-fade-in">
                 Curate Your Cocktails.<br />
