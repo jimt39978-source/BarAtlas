@@ -555,8 +555,8 @@ export default function Home() {
     );
   }
 
-  // Ingredients Page View
-  if (currentView === "ingredients") {
+  // Ingredients Setup Page View (only show if no ingredients)
+  if (currentView === "ingredients" && userIngredients.length === 0) {
     return (
       <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header */}
@@ -718,7 +718,7 @@ export default function Home() {
     );
   }
 
-  // Three-Column Ingredient Selection View
+  // Three-Column Ingredient Selection View (Bar Inventory)
   if (currentView === "ingredients") {
     if (!ingredientsByType) {
       return (
