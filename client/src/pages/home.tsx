@@ -412,17 +412,14 @@ export default function Home() {
   if (currentView === "landing") {
     return (
       <div className="min-h-screen dim-lighting">
-        {/* Header */}
-        <header className="bg-hunter-green/20 backdrop-blur-sm p-4 sticky top-0 z-50 rounded-b-xl">
-          <div className="container mx-auto flex justify-between items-center px-4 md:px-6">
-            <h1 className="text-2xl md:text-3xl font-normal tracking-wide text-cream">Bar Atlas</h1>
-            <Button
-              onClick={() => setCurrentView("ingredients")}
-              variant="outline"
-              className="hidden sm:block px-5 py-2.5 border border-cream/20 text-cream text-sm rounded-lg hover:bg-cream/10 transition duration-300"
-            >
-              Begin Your Journey
-            </Button>
+        {/* Header Banner */}
+        <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
+          <div className="absolute inset-0 ambient-glow opacity-30" />
+          <div className="max-w-md mx-auto px-6 relative z-10">
+            <div className="text-center">
+              <h1 className="text-2xl font-bold text-cream">Bar Atlas</h1>
+              <p className="text-sm text-cream/70 mt-1">The modern home bartender's companion</p>
+            </div>
           </div>
         </header>
 
