@@ -435,7 +435,7 @@ export default function Home() {
                 Discover, create, and master the art of mixology with the spirits you own.
               </p>
             </div>
-            <div className="flex justify-center -mt-4">
+            <div className="flex justify-center -mt-6">
               <Button
                 onClick={() => setCurrentView("ingredients")}
                 className="px-8 py-3 bourbon-button animate-fade-in"
