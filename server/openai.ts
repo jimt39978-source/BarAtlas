@@ -36,7 +36,7 @@ export async function generateTwists(userIngredients: string[], exactMatches: Co
   const recipeNames = recipeLibrary.getRecipeNames();
   
   const userMessage = `
-Create 3-5 creative cocktail TWISTS using these ingredients: ${userIngredients.join(", ")}
+Create 2-3 creative cocktail TWISTS using these ingredients: ${userIngredients.join(", ")}
 
 Guidelines:
 - Create variations, riffs, or creative interpretations of classic cocktails
@@ -64,13 +64,33 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
       ],
       response_format: { type: "json_object" },
       temperature: 0.7, // Higher creativity for twists
-      max_tokens: 800
+      max_tokens: 1200
     });
 
-    const content = response.choices[0].message.content;
+    let content = response.choices[0].message.content;
     if (!content) throw new Error("No content received from OpenAI");
 
     console.log("🔎 RAW TWIST JSON:", content);
+
+    // Check if the JSON is truncated
+    if (!content.endsWith('}') && !content.endsWith(']')) {
+      console.warn("⚠️ JSON appears to be truncated, attempting to fix...");
+      // Try to fix truncated JSON by adding closing braces
+      const openBraces = (content.match(/{/g) || []).length;
+      const closeBraces = (content.match(/}/g) || []).length;
+      const openBrackets = (content.match(/\[/g) || []).length;
+      const closeBrackets = (content.match(/\]/g) || []).length;
+      
+      // Add missing closing brackets and braces
+      for (let i = 0; i < openBrackets - closeBrackets; i++) {
+        content += ']';
+      }
+      for (let i = 0; i < openBraces - closeBraces; i++) {
+        content += '}';
+      }
+      
+      console.log("🔧 Fixed JSON:", content);
+    }
 
     const parsed = JSON.parse(content);
     
