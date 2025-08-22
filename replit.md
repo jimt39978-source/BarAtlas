@@ -6,6 +6,13 @@ Bar Atlas is a cocktail recipe application built with React (frontend) and Expre
 
 Preferred communication style: Simple, everyday language.
 
+## Page Naming Conventions
+- **Landing page**: The main intro page with hero section, "How It Works", value props
+- **Setup page**: The "Welcome to your home bar" page with "Setup My Bar" and "Scan Bar" options
+- **Subtype-selection page**: Where users choose ingredient categories
+- **Item-selection page**: Where users select specific ingredients
+- **Cocktails page**: Final page showing cocktail recommendations
+
 # Recent Changes (January 2025)
 
 ## Substitute Index Optimization (August 2025)
