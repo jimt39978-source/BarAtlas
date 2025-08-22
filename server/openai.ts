@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { type Cocktail, twistRespSchema, type TwistResp } from "@shared/schema";
 import { recipeLibrary } from "./recipeLibrary";
+import { substituteIndexManager, type SubstituteEntry } from './substituteIndex';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -132,8 +133,85 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
   }
 }
 
-// Enhanced substitution function with multi-batch processing
+// Enhanced substitution function with substitute index lookup + API fallback
 export async function openaiProposeSubs(
+  inventoryNames: string[],
+  needs: { name: string; missing: string[] }[]
+): Promise<TwistResp> {
+  
+  const userInventory = new Set(inventoryNames);
+  
+  // PHASE 1: Try substitute index for high-confidence matches
+  console.log(`🔍 Phase 1: Checking substitute index for ${needs.length} candidates`);
+  const indexMatches: Array<{name: string, substitutions: Array<{for: string, using: string, confidence: number, note: string}>}> = [];
+  const needsApiCall: Array<{name: string, missing: string[]}> = [];
+  
+  for (const candidate of needs) {
+    const recipeSubstitutions: Array<{for: string, using: string, confidence: number, note: string}> = [];
+    let foundAllSubs = true;
+    
+    for (const missingIngredient of candidate.missing) {
+      const indexSub = substituteIndexManager.findSubstitute(missingIngredient, userInventory);
+      if (indexSub) {
+        recipeSubstitutions.push({
+          for: missingIngredient,
+          using: indexSub.using,
+          confidence: indexSub.confidence,
+          note: indexSub.note
+        });
+        console.log(`📋 Index match: ${missingIngredient} → ${indexSub.using} (${indexSub.confidence}) for ${candidate.name}`);
+      } else {
+        foundAllSubs = false;
+        break;
+      }
+    }
+    
+    if (foundAllSubs && recipeSubstitutions.length > 0) {
+      indexMatches.push({
+        name: candidate.name,
+        substitutions: recipeSubstitutions
+      });
+    } else {
+      needsApiCall.push(candidate);
+    }
+  }
+  
+  console.log(`📊 Index results: ${indexMatches.length} recipes solved, ${needsApiCall.length} need API calls`);
+  
+  // PHASE 2: API calls for remaining candidates
+  let apiTwists: Array<{name: string, substitutions: Array<{for: string, using: string, confidence: number, note?: string}>}> = [];
+  
+  if (needsApiCall.length > 0) {
+    console.log(`🤖 Phase 2: API calls for remaining ${needsApiCall.length} candidates`);
+    const apiResult = await processApiCalls(inventoryNames, needsApiCall);
+    apiTwists = apiResult.twists || [];
+    
+    // PHASE 3: Learn from API results and update index
+    console.log(`📚 Phase 3: Learning from API results to update substitute index`);
+    for (const twist of apiTwists) {
+      for (const sub of twist.substitutions || []) {
+        if (sub.confidence >= 0.8) {
+          const substituteEntry: SubstituteEntry = {
+            using: sub.using,
+            confidence: sub.confidence,
+            note: sub.note || `Auto-learned from API: ${twist.name}`,
+            context: `Auto-learned from ${twist.name} recipe`
+          };
+          substituteIndexManager.addSubstitute(sub.for, substituteEntry);
+        }
+      }
+    }
+  }
+  
+  // Combine index matches and API results
+  const allTwists = [...indexMatches, ...apiTwists];
+  console.log(`🎯 Final results: ${indexMatches.length} from index + ${apiTwists.length} from API = ${allTwists.length} total`);
+  
+  return { twists: allTwists };
+}
+
+// Separate function for API processing (existing logic)
+async function processApiCalls(
   inventoryNames: string[],
   needs: { name: string; missing: string[] }[]
 ): Promise<TwistResp> {

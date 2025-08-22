@@ -173,5 +173,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/vision/recognize", parseBarHandler);
 
+  // Get substitute index statistics
+  app.get("/api/substitute-index/stats", async (req, res) => {
+    try {
+      const { substituteIndexManager } = await import("./substituteIndex");
+      const stats = substituteIndexManager.getStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get substitute index stats" });
+    }
+  });
+
   return createServer(app);
 }
