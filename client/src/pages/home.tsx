@@ -572,19 +572,20 @@ export default function Home() {
         {/* Header */}
         <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
           <div className="absolute inset-0 ambient-glow opacity-30" />
-          <div className="max-w-md mx-auto px-6 relative z-10">
-            <div className="flex items-center justify-between">
-              <Button
-                onClick={() => setCurrentView("landing")}
-                variant="ghost"
-                size="icon"
-                className="text-cream hover:bg-cream/10"
-                data-testid="button-home"
-              >
-                <HomeIcon className="w-5 h-5" />
-              </Button>
-              <h1 className="text-2xl font-bold text-secondary-foreground">Bar Atlas</h1>
-              <div className="w-10" /> {/* Spacer for centering */}
+          <div className="relative z-10">
+            {/* Home Button - Absolute positioned in top left */}
+            <Button
+              onClick={() => setCurrentView("landing")}
+              variant="ghost"
+              size="icon"
+              className="absolute top-4 left-4 text-cream hover:bg-cream/10 z-20"
+              data-testid="button-home"
+            >
+              <HomeIcon className="w-5 h-5" />
+            </Button>
+            {/* Centered Title */}
+            <div className="max-w-md mx-auto px-6">
+              <h1 className="text-2xl font-bold text-center text-secondary-foreground">Bar Atlas</h1>
             </div>
           </div>
         </header>
