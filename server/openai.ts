@@ -56,7 +56,7 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: SYSTEM_MESSAGE },
         { role: "developer", content: TWIST_SCHEMA },
@@ -343,7 +343,7 @@ CRITICAL RULES - MUST FOLLOW:
 `.trim();
 
   const resp = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-4o-mini",
     response_format: { type: "json_object" },
     temperature: 0.0, // Maximum consistency and conservatism
     // @ts-ignore seed may be ignored on older SDKs
@@ -401,7 +401,7 @@ Return JSON ONLY:
 `;
 
   const r = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-4o-mini",
     response_format: { type: "json_object" },
     temperature: 0.0,
     max_tokens: 600,
@@ -448,7 +448,7 @@ Return JSON ONLY:
 `;
 
   const r = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-4o-mini",
     response_format: { type: "json_object" },
     temperature: 0.0,
     max_tokens: 800,
