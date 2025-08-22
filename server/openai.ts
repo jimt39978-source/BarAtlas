@@ -64,7 +64,7 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
       ],
       response_format: { type: "json_object" },
       temperature: 0.7, // Higher creativity for twists
-      max_tokens: 1500
+      max_tokens: 800
     });
 
     const content = response.choices[0].message.content;
@@ -352,7 +352,7 @@ CRITICAL RULES - MUST FOLLOW:
       { role: "system", content: system },
       { role: "user", content: user }
     ],
-    max_tokens: 1200
+    max_tokens: 600
   });
 
   const raw = resp.choices[0].message.content ?? "{}";
