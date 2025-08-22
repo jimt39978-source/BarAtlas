@@ -900,9 +900,24 @@ export default function Home() {
         <main className="flex-1 px-6 py-6">
           <div className="max-w-4xl mx-auto space-y-8">
             
+            {/* Total Count */}
+            <div className="text-center">
+              <p className="text-lg text-cream font-medium">
+                We found a total of <span className="text-brass font-bold">{filterCocktails(cocktails.exactMatches).length + filterCocktails(cocktails.twists).length}</span> cocktails possible with your ingredients
+                {(selectedBaseSpirits.size > 0 || selectedFlavors.size > 0 || selectedDifficulty.size > 0 || showLowCalorieOnly) && (
+                  <span className="text-muted text-base ml-2">
+                    (filtered from {cocktails.exactMatches.length + cocktails.twists.length} total)
+                  </span>
+                )}
+              </p>
+            </div>
+
             {/* Filter Controls */}
             <Card className="stock-card">
-              <CardHeader className="py-3">
+              <CardHeader 
+                className="py-3 cursor-pointer hover:bg-brass-10 transition-colors"
+                onClick={() => setShowFilters(!showFilters)}
+              >
                 <CardTitle className="text-base flex items-center justify-between text-cream">
                   <div className="flex items-center gap-2">
                     <Settings className="w-4 h-4 text-brass" />
@@ -913,20 +928,16 @@ export default function Home() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={clearAllFilters}
-                        className="text-brass hover:text-cream text-xs"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          clearAllFilters();
+                        }}
+                        className="text-brass hover:text-brass text-xs"
                       >
                         Clear All
                       </Button>
                     )}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowFilters(!showFilters)}
-                      className="text-brass hover:text-cream"
-                    >
-                      {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </Button>
+                    <ChevronDown className={`w-4 h-4 text-brass transition-transform ${showFilters ? 'rotate-180' : ''}`} />
                   </div>
                 </CardTitle>
               </CardHeader>
@@ -937,15 +948,26 @@ export default function Home() {
                     {/* Base Spirit Filter */}
                     <div>
                       <h4 className="font-medium mb-2 text-brass text-sm">Base Spirit</h4>
-                      <div className="space-y-1 max-h-32 overflow-y-auto">
-                        {baseSpirits.map(spirit => (
-                          <label key={spirit} className="flex items-center space-x-2 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={selectedBaseSpirits.has(spirit)}
-                              onChange={() => toggleBaseSpirit(spirit)}
-                              className="rounded border-brass text-brass focus:ring-brass"
-                            />
+                      <div className="space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
+                        {baseSpirits.map((spirit: string) => (
+                          <label key={spirit} className="flex items-center space-x-2 cursor-pointer group">
+                            <div className="relative">
+                              <input
+                                type="checkbox"
+                                checked={selectedBaseSpirits.has(spirit)}
+                                onChange={() => toggleBaseSpirit(spirit)}
+                                className="sr-only"
+                              />
+                              <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+                                selectedBaseSpirits.has(spirit) 
+                                  ? 'bg-brass border-brass' 
+                                  : 'border-brass bg-transparent'
+                              }`}>
+                                {selectedBaseSpirits.has(spirit) && (
+                                  <Check className="w-3 h-3 text-hunter-green" />
+                                )}
+                              </div>
+                            </div>
                             <span className="text-sm text-cream">{spirit}</span>
                           </label>
                         ))}
@@ -955,15 +977,26 @@ export default function Home() {
                     {/* Flavor Filter */}
                     <div>
                       <h4 className="font-medium mb-2 text-brass text-sm">Flavor</h4>
-                      <div className="space-y-1 max-h-32 overflow-y-auto">
-                        {flavors.map(flavor => (
-                          <label key={flavor} className="flex items-center space-x-2 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={selectedFlavors.has(flavor)}
-                              onChange={() => toggleFlavor(flavor)}
-                              className="rounded border-brass text-brass focus:ring-brass"
-                            />
+                      <div className="space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
+                        {flavors.map((flavor: string) => (
+                          <label key={flavor} className="flex items-center space-x-2 cursor-pointer group">
+                            <div className="relative">
+                              <input
+                                type="checkbox"
+                                checked={selectedFlavors.has(flavor)}
+                                onChange={() => toggleFlavor(flavor)}
+                                className="sr-only"
+                              />
+                              <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+                                selectedFlavors.has(flavor) 
+                                  ? 'bg-brass border-brass' 
+                                  : 'border-brass bg-transparent'
+                              }`}>
+                                {selectedFlavors.has(flavor) && (
+                                  <Check className="w-3 h-3 text-hunter-green" />
+                                )}
+                              </div>
+                            </div>
                             <span className="text-sm text-cream">{flavor}</span>
                           </label>
                         ))}
@@ -974,14 +1007,25 @@ export default function Home() {
                     <div>
                       <h4 className="font-medium mb-2 text-brass text-sm">Difficulty</h4>
                       <div className="space-y-1">
-                        {difficulties.map(difficulty => (
-                          <label key={difficulty} className="flex items-center space-x-2 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={selectedDifficulty.has(difficulty)}
-                              onChange={() => toggleDifficulty(difficulty)}
-                              className="rounded border-brass text-brass focus:ring-brass"
-                            />
+                        {difficulties.map((difficulty: string) => (
+                          <label key={difficulty} className="flex items-center space-x-2 cursor-pointer group">
+                            <div className="relative">
+                              <input
+                                type="checkbox"
+                                checked={selectedDifficulty.has(difficulty)}
+                                onChange={() => toggleDifficulty(difficulty)}
+                                className="sr-only"
+                              />
+                              <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+                                selectedDifficulty.has(difficulty) 
+                                  ? 'bg-brass border-brass' 
+                                  : 'border-brass bg-transparent'
+                              }`}>
+                                {selectedDifficulty.has(difficulty) && (
+                                  <Check className="w-3 h-3 text-hunter-green" />
+                                )}
+                              </div>
+                            </div>
                             <span className="text-sm text-cream">{difficulty}</span>
                           </label>
                         ))}
@@ -991,15 +1035,21 @@ export default function Home() {
 
                   {/* Low Calorie Toggle */}
                   <div className="border-t border-brass-20 pt-3">
-                    <label className="flex items-center space-x-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={showLowCalorieOnly}
-                        onChange={(e) => setShowLowCalorieOnly(e.target.checked)}
-                        className="rounded border-brass text-brass focus:ring-brass"
-                      />
-                      <span className="text-sm text-cream font-medium">Show only low calorie cocktails</span>
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-cream font-medium">Low calorie cocktails</span>
+                      <button
+                        onClick={() => setShowLowCalorieOnly(!showLowCalorieOnly)}
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 ${
+                          showLowCalorieOnly ? 'bg-brass' : 'bg-gray-600'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                            showLowCalorieOnly ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
                   </div>
                 </CardContent>
               )}
@@ -1160,12 +1210,12 @@ export default function Home() {
             )}
 
             {/* Creative Twists */}
-            {cocktails.twists.length > 0 && (
+            {filterCocktails(cocktails.twists).length > 0 && (
               <div>
-                <h2 className="text-2xl font-bold text-brass mb-4">Creative Twists ({cocktails.twists.length})</h2>
+                <h2 className="text-2xl font-bold text-brass mb-4">Creative Twists ({filterCocktails(cocktails.twists).length})</h2>
                 <p className="text-muted mb-4">AI-generated variations and creative interpretations</p>
                 <div className="grid gap-4">
-                  {cocktails.twists.map((cocktail, index) => {
+                  {filterCocktails(cocktails.twists).map((cocktail, index) => {
                     const recipeId = `twist-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
                     
