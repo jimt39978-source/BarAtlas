@@ -398,8 +398,9 @@ CRITICAL RULES - MUST FOLLOW:
 - RESPECT ALCOHOL/NON-ALCOHOL BOUNDARIES: Never substitute champagne→sparkling water, vodka→coffee, etc.
 - STAY WITHIN CATEGORIES: spirits→spirits, liqueurs→similar liqueurs, wines→wines
 - AVOID TERRIBLE MATCHES: tequila≠apple brandy, elderflower≠apricot, lime≠blackberry
-- Use confidence 0.6+ for good matches, 0.3-0.5 for poor/cross-category matches
+- Use confidence 0.6+ for good matches, 0.5-0.6 for acceptable matches, 0.3-0.4 for poor/cross-category matches
 - If no reasonable substitution exists, use confidence 0.3 and explain the poor match
+- Be more generous with confidence scores - home bartenders are practical and flexible
 - Examples of GOOD substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky, Vodka→Gin
 - Examples of BAD substitutions: Champagne→Sparkling Water, Campari→Coffee, Tequila→Apple Brandy
 - Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"same category, compatible flavor"}]}
