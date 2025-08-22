@@ -55,11 +55,16 @@ export const recipeIngredientSchema = z.object({
 export const recipeSchema = z.object({
   id: z.string(),
   name: z.string(),
-  tags: z.array(z.string()),
   glass: z.string(),
   ice: z.string(),
   ingredients: z.array(recipeIngredientSchema),
-  steps: z.array(z.string())
+  steps: z.array(z.string()),
+  // New tag structure
+  strength: z.string(),
+  base_spirit: z.string(),
+  flavor_palette: z.string(),
+  complexity: z.string(),
+  low_calorie: z.string()
 });
 
 // Display cocktail schema (unified format for UI)
@@ -73,6 +78,12 @@ export const cocktailSchema = z.object({
   instructions: z.array(z.string()),
   notes: z.string().optional(),
   glassware: z.string().optional(),
+  // New tag structure for UI display
+  strength: z.string().optional(),
+  base_spirit: z.string().optional(),
+  flavor_palette: z.string().optional(),
+  complexity: z.string().optional(),
+  low_calorie: z.string().optional(),
   glassRinse: z.string().optional(),
   garnish: z.string().optional(),
   tags: z.array(z.string()).optional(),

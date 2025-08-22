@@ -7,6 +7,7 @@
 :root {
   --burgundy: #1A4D3A;         /* Porsche Irish Green for headers */
   --burgundy-2: #2D5F4C;       /* Medium Irish green for header gradients */
+  --burgundy-20: rgba(26,77,58,0.20); /* Light burgundy for tags */
   --brass: #D4A574;            /* Bronze/gold accents and borders */
   --brass-10: rgba(212,165,116,0.10);
   --brass-20: rgba(212,165,116,0.20);
@@ -15,6 +16,7 @@
   --brass-35: rgba(212,165,116,0.35);
   --brass-45: rgba(212,165,116,0.45);
   --cream: #F5F1E8;            /* Cream text on dark backgrounds */
+  --cream-20: rgba(245,241,232,0.20); /* Light cream for tags */
   --cream-35: rgba(245,241,232,0.35);
   --walnut: #2E2E2E;           /* Dark charcoal for cards */
   --charcoal: #F5F1E8;         /* Light text on dark theme */

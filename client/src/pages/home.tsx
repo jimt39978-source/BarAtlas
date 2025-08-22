@@ -830,13 +830,40 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
-                            {cocktail.tags && (
-                              <div className="flex flex-wrap gap-1">
-                                {cocktail.tags.map((tag, i) => (
-                                  <span key={i} className="text-xs bg-brass-25 text-cream px-2 py-1 rounded">
-                                    {tag}
-                                  </span>
-                                ))}
+                            {/* New Tag System */}
+                            <div className="flex flex-wrap gap-2 mb-3">
+                              {cocktail.strength && (
+                                <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                  {cocktail.strength}
+                                </span>
+                              )}
+                              {cocktail.base_spirit && (
+                                <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                  {cocktail.base_spirit}
+                                </span>
+                              )}
+                              {cocktail.complexity && (
+                                <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                  {cocktail.complexity}
+                                </span>
+                              )}
+                              {cocktail.low_calorie === "Yes" && (
+                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                  Low Calorie
+                                </span>
+                              )}
+                            </div>
+                            {/* Flavor Palette */}
+                            {cocktail.flavor_palette && (
+                              <div className="mb-3">
+                                <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
+                                <div className="flex flex-wrap gap-1">
+                                  {cocktail.flavor_palette.split(';').map((flavor, i) => (
+                                    <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
+                                      {flavor.trim()}
+                                    </span>
+                                  ))}
+                                </div>
                               </div>
                             )}
                             {cocktail.glassRinse && (
@@ -915,6 +942,42 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
+                            {/* New Tag System */}
+                            <div className="flex flex-wrap gap-2 mb-3">
+                              {cocktail.strength && (
+                                <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                  {cocktail.strength}
+                                </span>
+                              )}
+                              {cocktail.base_spirit && (
+                                <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                  {cocktail.base_spirit}
+                                </span>
+                              )}
+                              {cocktail.complexity && (
+                                <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                  {cocktail.complexity}
+                                </span>
+                              )}
+                              {cocktail.low_calorie === "Yes" && (
+                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                  Low Calorie
+                                </span>
+                              )}
+                            </div>
+                            {/* Flavor Palette */}
+                            {cocktail.flavor_palette && (
+                              <div className="mb-3">
+                                <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
+                                <div className="flex flex-wrap gap-1">
+                                  {cocktail.flavor_palette.split(';').map((flavor, i) => (
+                                    <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
+                                      {flavor.trim()}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
                             {cocktail.glassRinse && (
                               <div>
                                 <h4 className="font-medium mb-1 text-brass">Glass Preparation:</h4>

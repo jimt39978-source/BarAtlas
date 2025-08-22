@@ -13,7 +13,7 @@ class RecipeLibrary {
 
   private loadRecipes() {
     try {
-      const recipePath = join(process.cwd(), "attached_assets", "recipes_library.json_1755722657521.json");
+      const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755823841460.json");
       let rawFileContent = readFileSync(recipePath, "utf-8");
       
       // Fix encoding issues in the raw file content before JSON parsing
@@ -41,11 +41,16 @@ class RecipeLibrary {
           recipeMap.set(recipeId, {
             id: recipeId,
             name: String(record.name),
-            tags: record.tags ? String(record.tags).split(',').map((t: string) => t.trim()) : [],
             glass: record.glass || "rocks",
             ice: record.ice || "cubed ice",
             ingredients: [],
-            steps: record.steps ? String(record.steps).split('|').map((s: string) => s.trim()) : []
+            steps: record.steps ? String(record.steps).split('|').map((s: string) => s.trim()) : [],
+            // New tag structure
+            strength: record.strength || "Balanced",
+            base_spirit: record.base_spirit || "Unknown",
+            flavor_palette: record.flavor_palette || "",
+            complexity: record.complexity || "Intermediate",
+            low_calorie: record.low_calorie || "No"
           });
         }
         
@@ -225,9 +230,14 @@ class RecipeLibrary {
             })),
           instructions: recipe.steps,
           glassware: recipe.glass,
-          tags: recipe.tags,
           source: "exact",
-          notes: `Ice: ${recipe.ice}. ${recipe.tags.join(", ")}`
+          notes: `Ice: ${recipe.ice}.`,
+          // New tag structure
+          strength: recipe.strength,
+          base_spirit: recipe.base_spirit,
+          flavor_palette: recipe.flavor_palette,
+          complexity: recipe.complexity,
+          low_calorie: recipe.low_calorie
         };
 
         // Efficiently find garnish (avoid multiple loops)
@@ -406,10 +416,15 @@ class RecipeLibrary {
           glassware: candidate.recipe.glass,
           glassRinse: twist.glassRinse || undefined,
           garnish: candidate.recipe.ingredients.find(ing => ing.role === "garnish")?.name ?? "",
-          tags: candidate.recipe.tags,
           source: "twist",
           notes: `Twist: ${substitutionNotes}. Serve over ${candidate.recipe.ice}.`,
-          substitutions: twist.substitutions
+          substitutions: twist.substitutions,
+          // New tag structure  
+          strength: candidate.recipe.strength,
+          base_spirit: candidate.recipe.base_spirit,
+          flavor_palette: candidate.recipe.flavor_palette,
+          complexity: candidate.recipe.complexity,
+          low_calorie: candidate.recipe.low_calorie
         };
 
         console.log(`✅ Adding twist: ${twist.name}`);
