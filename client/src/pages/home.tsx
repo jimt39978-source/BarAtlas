@@ -740,12 +740,12 @@ export default function Home() {
               variant="ghost"
               onClick={() => {
                 setCameFromScan(false);
-                setCurrentView("landing");
+                setCurrentView("setup");
               }}
               className="text-brass font-medium p-0 h-auto hover:bg-transparent hover:text-cream"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
-              Home
+              Previous
             </Button>
             <h1 className="text-xl font-semibold text-secondary-foreground">Bar Inventory</h1>
             <div className="flex items-center gap-2">
