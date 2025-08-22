@@ -9,8 +9,8 @@ Preferred communication style: Simple, everyday language.
 # Recent Changes (January 2025)
 
 ## Anthropic Claude Migration (August 2025)
-- **Migrated AI System**: Successfully switched from OpenAI GPT-4o-mini to Anthropic Claude 3.5 Sonnet (cost-optimized)
-- **Model Performance**: Claude 3.5 Sonnet (`claude-3-5-sonnet-20241022`) provides excellent reasoning at lower cost
+- **Migrated AI System**: Successfully switched from OpenAI GPT-4o-mini to Anthropic Claude 3 Haiku (ultra cost-optimized)
+- **Model Performance**: Claude 3 Haiku (`claude-3-haiku-20240307`) provides 12x cost reduction (~$0.25/$1.25 vs $3/$15 per million tokens)
 - **JSON Parsing Fix**: Added markdown code block removal for Claude's response format (```json wrapping)
 - **Performance Optimization**: Increased batch sizes (8 recipes per batch) and limited to 15 batches maximum for faster generation
 - **Error Handling**: Enhanced debugging for all 4 AI functions (twists, substitutions, disambiguation, classification)
