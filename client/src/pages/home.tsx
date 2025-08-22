@@ -457,7 +457,7 @@ export default function Home() {
               {/* Step 1 */}
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <Camera className="w-5 h-5 mr-2 text-brass" />
                     Scan Your Bar
                   </h4>
@@ -467,7 +467,7 @@ export default function Home() {
               {/* Step 2 */}
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <Sparkles className="w-5 h-5 mr-2 text-brass" />
                     Discover Cocktails
                   </h4>
@@ -477,7 +477,7 @@ export default function Home() {
               {/* Step 3 */}
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <Wine className="w-5 h-5 mr-2 text-brass" />
                     Create & Enjoy
                   </h4>
@@ -495,7 +495,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <Package className="w-5 h-5 mr-2 text-brass" />
                     Your Bar, Your Rules
                   </h4>
@@ -504,7 +504,7 @@ export default function Home() {
               </Card>
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <Brain className="w-5 h-5 mr-2 text-brass" />
                     AI-Powered Alchemy
                   </h4>
@@ -513,7 +513,7 @@ export default function Home() {
               </Card>
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
-                  <h4 className="text-lg font-normal flex items-center justify-center text-cream">
+                  <h4 className="text-lg font-semibold flex items-center justify-center text-cream">
                     <BookOpen className="w-5 h-5 mr-2 text-brass" />
                     Curated Library
                   </h4>
