@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X, Search } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X, Search, Camera, Wine, Package, Brain, BookOpen } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -410,6 +410,139 @@ export default function Home() {
 
   // Landing Page View
   if (currentView === "landing") {
+    return (
+      <div className="min-h-screen dim-lighting">
+        {/* Header */}
+        <header className="bg-hunter-green/20 backdrop-blur-sm p-4 sticky top-0 z-50 rounded-b-xl">
+          <div className="container mx-auto flex justify-between items-center px-4 md:px-6">
+            <h1 className="text-2xl md:text-3xl font-normal tracking-wide text-cream">Bar Atlas</h1>
+            <Button
+              onClick={() => setCurrentView("ingredients")}
+              variant="outline"
+              className="hidden sm:block px-5 py-2.5 border border-cream/20 text-cream text-sm rounded-lg hover:bg-cream/10 transition duration-300"
+            >
+              Begin Your Journey
+            </Button>
+          </div>
+        </header>
+
+        {/* Hero Section */}
+        <main className="py-20 md:py-32 text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-5xl md:text-7xl font-light text-cream mb-6 animate-fade-in">
+              Curate Your Cocktails.<br />
+              <span className="font-normal">Master Your Bar.</span>
+            </h2>
+            <p className="text-base md:text-lg max-w-3xl mx-auto mb-12 text-cream/70 animate-fade-in">
+              The modern home bartender's companion. Discover, create, and master the art of mixology with the spirits you own, refined for your discerning taste.
+            </p>
+            <Button
+              onClick={() => setCurrentView("ingredients")}
+              className="inline-block px-10 py-5 bourbon-button text-cream font-semibold rounded-2xl transition duration-300 transform hover:scale-105"
+            >
+              Begin Your Journey
+            </Button>
+          </div>
+        </main>
+
+        {/* How It Works Section */}
+        <section className="py-16 md:py-24">
+          <div className="container mx-auto px-4 md:px-6 text-center">
+            <h3 className="text-3xl md:text-4xl font-light text-cream mb-12">How It Works</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-6xl mx-auto">
+              {/* Step 1 */}
+              <div className="flex flex-col items-center animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-hunter-green/20 flex items-center justify-center mb-4 border border-brass/50">
+                  <Camera className="w-8 h-8 text-brass" />
+                </div>
+                <h4 className="text-xl font-light text-cream mb-2">Scan Your Bar</h4>
+                <p className="text-sm text-cream/60">Use your device to scan bottles or manually input ingredients from your pantry.</p>
+              </div>
+              {/* Step 2 */}
+              <div className="flex flex-col items-center animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-hunter-green/20 flex items-center justify-center mb-4 border border-brass/50">
+                  <Sparkles className="w-8 h-8 text-brass" />
+                </div>
+                <h4 className="text-xl font-light text-cream mb-2">Discover Possibilities</h4>
+                <p className="text-sm text-cream/60">The app intelligently suggests classic and innovative cocktails you can make right now.</p>
+              </div>
+              {/* Step 3 */}
+              <div className="flex flex-col items-center animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-hunter-green/20 flex items-center justify-center mb-4 border border-brass/50">
+                  <Wine className="w-8 h-8 text-brass" />
+                </div>
+                <h4 className="text-xl font-light text-cream mb-2">Create with Confidence</h4>
+                <p className="text-sm text-cream/60">Follow simple, elegant instructions to craft your perfect drink every time.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Value Proposition Section */}
+        <section className="bg-hunter-green/10 backdrop-blur-sm py-16 md:py-20 rounded-t-3xl border-t border-cream/10">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+              <div className="flex items-start bg-cream/5 p-6 rounded-2xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-4">
+                  <Package className="w-6 h-6 text-brass" />
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-light text-cream mb-1">Your Bar, Your Rules</h3>
+                  <p className="text-sm text-cream/60">Our app understands your unique collection, ensuring every suggestion is perfectly tailored to your inventory.</p>
+                </div>
+              </div>
+              <div className="flex items-start bg-cream/5 p-6 rounded-2xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-4">
+                  <Brain className="w-6 h-6 text-brass" />
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-light text-cream mb-1">AI-Powered Alchemy</h3>
+                  <p className="text-sm text-cream/60">Go beyond the basics. Our AI suggests sophisticated twists and intelligent swaps for a truly bespoke experience.</p>
+                </div>
+              </div>
+              <div className="flex items-start bg-cream/5 p-6 rounded-2xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-4">
+                  <BookOpen className="w-6 h-6 text-brass" />
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-light text-cream mb-1">A Curated Library</h3>
+                  <p className="text-sm text-cream/60">Access a meticulously curated library of classic and contemporary cocktails, constantly updated for the modern connoisseur.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 md:py-24 text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-4xl md:text-5xl font-normal text-cream mb-4">
+              Master the Moment.
+            </h2>
+            <p className="text-lg max-w-3xl mx-auto mb-8 text-cream/70">
+              Start with Bar Atlas and turn every pour into a perfect experience.
+            </p>
+            <Button
+              onClick={() => setCurrentView("ingredients")}
+              className="inline-block px-12 py-6 bourbon-button text-cream font-semibold rounded-2xl transition duration-300 transform hover:scale-105"
+            >
+              Get Started Now
+            </Button>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-hunter-green/20 backdrop-blur-sm py-8 text-center rounded-t-xl">
+          <div className="container mx-auto px-4 md:px-6">
+            <p className="text-cream/50 text-sm">© 2025 Bar Atlas. Craft your legacy, one cocktail at a time.</p>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  // Ingredients Page View
+  if (currentView === "ingredients") {
     return (
       <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header */}
