@@ -611,11 +611,19 @@ const ALCOHOLIC_INGREDIENTS = new Set([
 const FLAVOR_FAMILIES = {
   coffee: ['kahlúa', 'coffee liqueur', 'tia maria', 'coffee'],
   chocolate: ['crème de cacao', 'chocolate liqueur', 'chocolate syrup'],
-  herbal_bitter: ['chartreuse', 'yellow chartreuse', 'green chartreuse', 'jägermeister'],
+  herbal_bitter: ['chartreuse', 'yellow chartreuse', 'green chartreuse', 'jägermeister', 'suze'],
   floral: ['st-germain', 'elderflower liqueur', 'rose syrup'],
   anise: ['sambuca', 'ouzo', 'pastis', 'absinthe'],
   cherry: ['maraschino liqueur', 'cherry heering', 'cherry liqueur', 'grenadine'],
-  citrus: ['triple sec', 'cointreau', 'grand marnier', 'curaçao', 'limoncello']
+  citrus: ['triple sec', 'cointreau', 'grand marnier', 'curaçao', 'limoncello'],
+  bitter_aperitif: ['campari', 'aperol', 'cynar'],
+  honey_herbal: ['drambuie', 'bénédictine', 'honey liqueur'],
+  mint_herbs: ['mint leaves', 'spearmint', 'peppermint'],
+  other_herbs: ['basil leaves', 'rosemary', 'thyme'],
+  ginger_spice: ['ginger beer', 'ginger ale', 'ginger syrup'],
+  sparkling_alcoholic: ['champagne', 'prosecco', 'sparkling wine', 'cava'],
+  sparkling_non_alcoholic: ['sparkling water', 'club soda', 'tonic water'],
+  beer: ['lager', 'ale', 'stout', 'porter']
 };
 
 function validateSubstitution(from: string, to: string): { valid: boolean; reason?: string } {
@@ -650,15 +658,36 @@ function validateSubstitution(from: string, to: string): { valid: boolean; reaso
   
   // Specific forbidden substitutions based on user examples
   const forbiddenPairs = [
-    ['lager', 'sparkling water'],
-    ['kahlúa', 'crème de cacao'],
-    ['crème de cacao', 'kahlúa'], 
-    ['st-germain', 'chartreuse'],
-    ['sambuca', 'maraschino'],
-    ['maraschino', 'sambuca'],
-    ['champagne', 'sparkling water'],
-    ['wine', 'beer'],
-    ['beer', 'wine']
+    // Alcoholic vs non-alcoholic
+    ['lager', 'sparkling water'], ['sparkling water', 'lager'],
+    ['champagne', 'sparkling water'], ['sparkling water', 'champagne'],
+    ['wine', 'sparkling water'], ['sparkling water', 'wine'],
+    ['beer', 'sparkling water'], ['sparkling water', 'beer'],
+    
+    // Coffee vs chocolate flavor clash
+    ['kahlúa', 'crème de cacao'], ['crème de cacao', 'kahlúa'],
+    ['coffee liqueur', 'chocolate'], ['chocolate', 'coffee liqueur'],
+    
+    // Floral vs herbal-bitter clash
+    ['st-germain', 'chartreuse'], ['chartreuse', 'st-germain'],
+    ['elderflower', 'suze'], ['suze', 'elderflower'],
+    
+    // Anise vs cherry clash
+    ['sambuca', 'maraschino'], ['maraschino', 'sambuca'],
+    ['ouzo', 'cherry'], ['cherry', 'ouzo'],
+    
+    // Color profile violations
+    ['campari', 'suze'], ['suze', 'campari'], // red vs yellow
+    ['red wine', 'white wine'], ['white wine', 'red wine'],
+    
+    // ABV mismatch (liqueurs vs syrups)
+    ['drambuie', 'honey syrup'], ['honey syrup', 'drambuie'],
+    ['bénédictine', 'simple syrup'], ['simple syrup', 'bénédictine'],
+    
+    // Major flavor profile violations
+    ['lager', 'ginger beer'], ['ginger beer', 'lager'],
+    ['mint', 'basil'], ['basil', 'mint'], // different herb families
+    ['wine', 'beer'], ['beer', 'wine']
   ];
   
   for (const [forbidden1, forbidden2] of forbiddenPairs) {

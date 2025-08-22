@@ -496,17 +496,19 @@ CRITICAL RULES - MUST FOLLOW:
   * Herbal liqueurs: St-Germain (elderflower) ↔ similar floral (NOT Chartreuse which is herbal-medicinal)
   * Anise liqueurs: Sambuca ↔ Ouzo ↔ Pastis (NOT cherry/maraschino)
 
-- FORBIDDEN SUBSTITUTIONS:
-  * Lager → Sparkling Water (alcoholic to non-alcoholic)
-  * Kahlúa → Crème de Cacao (coffee vs chocolate)
-  * St-Germain → Yellow Chartreuse (floral vs herbal-bitter)
-  * Sambuca → Maraschino (anise vs cherry)
-  * Any spirit → Any mixer/juice
-  * Any wine → Any beer or soda
+- FORBIDDEN SUBSTITUTIONS (NEVER DO THESE):
+  * Alcoholic ↔ Non-alcoholic: Lager→Sparkling Water, Champagne→Club Soda
+  * Coffee ↔ Chocolate: Kahlúa→Crème de Cacao, Coffee Liqueur→Chocolate Syrup
+  * Floral ↔ Herbal-bitter: St-Germain→Chartreuse, Elderflower→Suze
+  * Anise ↔ Cherry: Sambuca→Maraschino, Ouzo→Cherry Liqueur
+  * Color violations: Campari→Suze (red vs yellow), Red Wine→White Wine
+  * ABV mismatches: Drambuie→Honey Syrup (40% ABV vs 0%), Liqueurs→Syrups
+  * Flavor clashes: Lager→Ginger Beer, Mint→Basil (different herb families)
+  * Spirit category jumps: Wine→Beer, Brandy→Whiskey, Tequila→Rum
 
 - Use confidence 0.8+ for same-category matches, 0.6-0.7 for acceptable category matches, REJECT cross-category matches
 - Examples of GOOD substitutions: Kahlúa→Coffee Liqueur, Gin→Vodka, Champagne→Prosecco, Sweet Vermouth→Red Vermouth
-- Examples of FORBIDDEN substitutions: Lager→Sparkling Water, Kahlúa→Crème de Cacao, St-Germain→Chartreuse
+- Examples of FORBIDDEN substitutions: Lager→Sparkling Water, Kahlúa→Crème de Cacao, St-Germain→Chartreuse, Campari→Suze, Drambuie→Honey Syrup, Mint→Basil
 - Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"same category, compatible flavor"}]}
 `.trim();
 
