@@ -56,7 +56,7 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
 
   try {
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-3-5-sonnet-20241022",
       max_tokens: 1200,
       temperature: 0.7,
       system: `${SYSTEM_MESSAGE}\n\n${TWIST_SCHEMA}`,
@@ -407,7 +407,7 @@ CRITICAL RULES - MUST FOLLOW:
 `.trim();
 
   const resp = await anthropic.messages.create({
-    model: "claude-sonnet-4-20250514",
+    model: "claude-3-5-sonnet-20241022",
     max_tokens: 600,
     temperature: 0.0, // Maximum consistency and conservatism
     system,
@@ -473,7 +473,7 @@ Return JSON ONLY:
 `;
 
   const r = await anthropic.messages.create({
-    model: "claude-sonnet-4-20250514",
+    model: "claude-3-5-sonnet-20241022",
     max_tokens: 600,
     temperature: 0.0,
     system,
@@ -530,7 +530,7 @@ Return JSON ONLY:
 `;
 
   const r = await anthropic.messages.create({
-    model: "claude-sonnet-4-20250514",
+    model: "claude-3-5-sonnet-20241022",
     max_tokens: 800,
     temperature: 0.0,
     system,
