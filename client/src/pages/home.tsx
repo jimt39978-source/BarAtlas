@@ -947,7 +947,7 @@ export default function Home() {
                     
                     {/* Base Spirit Filter */}
                     <div>
-                      <h4 className="font-medium mb-2 text-brass text-sm">Base Spirit</h4>
+                      <h4 className="font-medium mb-2 text-brass text-base">Base Spirit</h4>
                       <div className="space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
                         {baseSpirits.map((spirit: string) => (
                           <label key={spirit} className="flex items-center space-x-2 cursor-pointer group">
@@ -976,7 +976,7 @@ export default function Home() {
 
                     {/* Flavor Filter */}
                     <div>
-                      <h4 className="font-medium mb-2 text-brass text-sm">Flavor</h4>
+                      <h4 className="font-medium mb-2 text-brass text-base">Flavor</h4>
                       <div className="space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
                         {flavors.map((flavor: string) => (
                           <label key={flavor} className="flex items-center space-x-2 cursor-pointer group">
@@ -1005,7 +1005,7 @@ export default function Home() {
 
                     {/* Difficulty Filter */}
                     <div>
-                      <h4 className="font-medium mb-2 text-brass text-sm">Difficulty</h4>
+                      <h4 className="font-medium mb-2 text-brass text-base">Difficulty</h4>
                       <div className="space-y-1">
                         {difficulties.map((difficulty: string) => (
                           <label key={difficulty} className="flex items-center space-x-2 cursor-pointer group">
@@ -1034,13 +1034,12 @@ export default function Home() {
                   </div>
 
                   {/* Low Calorie Toggle */}
-                  <div className="border-t border-brass-20 pt-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-cream font-medium">Low calorie cocktails</span>
+                  <div className="border-t border-brass pt-3">
+                    <div className="flex items-center gap-3">
                       <button
                         onClick={() => setShowLowCalorieOnly(!showLowCalorieOnly)}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 ${
-                          showLowCalorieOnly ? 'bg-brass' : 'bg-gray-600'
+                          showLowCalorieOnly ? 'bg-amber-600' : 'bg-gray-600'
                         }`}
                       >
                         <span
@@ -1049,6 +1048,7 @@ export default function Home() {
                           }`}
                         />
                       </button>
+                      <span className="text-sm text-cream font-medium">Low calorie cocktails</span>
                     </div>
                   </div>
                 </CardContent>
