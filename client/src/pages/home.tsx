@@ -38,6 +38,14 @@ export default function Home() {
   const [savedBarFilter, setSavedBarFilter] = useState("");
   const [showSavedBarDropdown, setShowSavedBarDropdown] = useState(false);
   const savedBarDropdownRef = useRef<HTMLDivElement>(null);
+  
+  // Filter states
+  const [selectedBaseSpirits, setSelectedBaseSpirits] = useState<Set<string>>(new Set());
+  const [selectedFlavors, setSelectedFlavors] = useState<Set<string>>(new Set());
+  const [selectedDifficulty, setSelectedDifficulty] = useState<Set<string>>(new Set());
+  const [showLowCalorieOnly, setShowLowCalorieOnly] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -69,6 +77,105 @@ export default function Home() {
   useEffect(() => {
     setExpandedRecipes({});
   }, [cocktails]);
+
+  // Filter cocktails based on selected filters
+  const filterCocktails = (cocktailList: any[]) => {
+    return cocktailList.filter(cocktail => {
+      // Base spirit filter
+      if (selectedBaseSpirits.size > 0 && (!cocktail.base_spirit || !selectedBaseSpirits.has(cocktail.base_spirit))) {
+        return false;
+      }
+      
+      // Flavor filter - check if any selected flavor matches any flavor in the cocktail's palette
+      if (selectedFlavors.size > 0) {
+        if (!cocktail.flavor_palette) return false;
+        const cocktailFlavors = cocktail.flavor_palette.split(';').map((f: string) => f.trim());
+        const hasMatchingFlavor = cocktailFlavors.some((flavor: string) => selectedFlavors.has(flavor));
+        if (!hasMatchingFlavor) return false;
+      }
+      
+      // Difficulty filter
+      if (selectedDifficulty.size > 0 && (!cocktail.complexity || !selectedDifficulty.has(cocktail.complexity))) {
+        return false;
+      }
+      
+      // Low calorie filter
+      if (showLowCalorieOnly && cocktail.low_calorie !== "Yes") {
+        return false;
+      }
+      
+      return true;
+    });
+  };
+
+  // Get unique values for filter options
+  const getFilterOptions = () => {
+    if (!cocktails) return { baseSpirits: [], flavors: [], difficulties: [] };
+    
+    const allCocktails = [...cocktails.exactMatches, ...cocktails.twists];
+    
+    const baseSpirits = Array.from(new Set(allCocktails.map(c => c.base_spirit).filter(Boolean))).sort();
+    const difficulties = Array.from(new Set(allCocktails.map(c => c.complexity).filter(Boolean))).sort();
+    
+    // Extract all unique flavors from flavor palettes
+    const allFlavors = new Set<string>();
+    allCocktails.forEach(cocktail => {
+      if (cocktail.flavor_palette) {
+        cocktail.flavor_palette.split(';').forEach((flavor: string) => {
+          allFlavors.add(flavor.trim());
+        });
+      }
+    });
+    const flavors = Array.from(allFlavors).sort();
+    
+    return { baseSpirits, flavors, difficulties };
+  };
+
+  const { baseSpirits, flavors, difficulties } = getFilterOptions();
+
+  // Toggle filter selections
+  const toggleBaseSpirit = (spirit: string) => {
+    setSelectedBaseSpirits(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(spirit)) {
+        newSet.delete(spirit);
+      } else {
+        newSet.add(spirit);
+      }
+      return newSet;
+    });
+  };
+
+  const toggleFlavor = (flavor: string) => {
+    setSelectedFlavors(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(flavor)) {
+        newSet.delete(flavor);
+      } else {
+        newSet.add(flavor);
+      }
+      return newSet;
+    });
+  };
+
+  const toggleDifficulty = (difficulty: string) => {
+    setSelectedDifficulty(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(difficulty)) {
+        newSet.delete(difficulty);
+      } else {
+        newSet.add(difficulty);
+      }
+      return newSet;
+    });
+  };
+
+  const clearAllFilters = () => {
+    setSelectedBaseSpirits(new Set());
+    setSelectedFlavors(new Set());
+    setSelectedDifficulty(new Set());
+    setShowLowCalorieOnly(false);
+  };
 
   // Fetch grouped ingredients by type
   const { data: ingredientsByType } = useQuery<IngredientsByType>({
@@ -793,20 +900,130 @@ export default function Home() {
         <main className="flex-1 px-6 py-6">
           <div className="max-w-4xl mx-auto space-y-8">
             
+            {/* Filter Controls */}
+            <Card className="stock-card">
+              <CardHeader className="py-3">
+                <CardTitle className="text-base flex items-center justify-between text-cream">
+                  <div className="flex items-center gap-2">
+                    <Settings className="w-4 h-4 text-brass" />
+                    <span>Filter Cocktails</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {(selectedBaseSpirits.size > 0 || selectedFlavors.size > 0 || selectedDifficulty.size > 0 || showLowCalorieOnly) && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={clearAllFilters}
+                        className="text-brass hover:text-cream text-xs"
+                      >
+                        Clear All
+                      </Button>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowFilters(!showFilters)}
+                      className="text-brass hover:text-cream"
+                    >
+                      {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    </Button>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              {showFilters && (
+                <CardContent className="space-y-4 py-3">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    
+                    {/* Base Spirit Filter */}
+                    <div>
+                      <h4 className="font-medium mb-2 text-brass text-sm">Base Spirit</h4>
+                      <div className="space-y-1 max-h-32 overflow-y-auto">
+                        {baseSpirits.map(spirit => (
+                          <label key={spirit} className="flex items-center space-x-2 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={selectedBaseSpirits.has(spirit)}
+                              onChange={() => toggleBaseSpirit(spirit)}
+                              className="rounded border-brass text-brass focus:ring-brass"
+                            />
+                            <span className="text-sm text-cream">{spirit}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Flavor Filter */}
+                    <div>
+                      <h4 className="font-medium mb-2 text-brass text-sm">Flavor</h4>
+                      <div className="space-y-1 max-h-32 overflow-y-auto">
+                        {flavors.map(flavor => (
+                          <label key={flavor} className="flex items-center space-x-2 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={selectedFlavors.has(flavor)}
+                              onChange={() => toggleFlavor(flavor)}
+                              className="rounded border-brass text-brass focus:ring-brass"
+                            />
+                            <span className="text-sm text-cream">{flavor}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Difficulty Filter */}
+                    <div>
+                      <h4 className="font-medium mb-2 text-brass text-sm">Difficulty</h4>
+                      <div className="space-y-1">
+                        {difficulties.map(difficulty => (
+                          <label key={difficulty} className="flex items-center space-x-2 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={selectedDifficulty.has(difficulty)}
+                              onChange={() => toggleDifficulty(difficulty)}
+                              className="rounded border-brass text-brass focus:ring-brass"
+                            />
+                            <span className="text-sm text-cream">{difficulty}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Low Calorie Toggle */}
+                  <div className="border-t border-brass-20 pt-3">
+                    <label className="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={showLowCalorieOnly}
+                        onChange={(e) => setShowLowCalorieOnly(e.target.checked)}
+                        className="rounded border-brass text-brass focus:ring-brass"
+                      />
+                      <span className="text-sm text-cream font-medium">Show only low calorie cocktails</span>
+                    </label>
+                  </div>
+                </CardContent>
+              )}
+            </Card>
+            
             {/* Total Count */}
             <div className="text-center">
               <p className="text-lg text-cream font-medium">
-                We found a total of <span className="text-brass font-bold">{cocktails.exactMatches.length + cocktails.twists.length}</span> cocktails possible with your ingredients
+                We found a total of <span className="text-brass font-bold">{filterCocktails(cocktails.exactMatches).length + filterCocktails(cocktails.twists).length}</span> cocktails possible with your ingredients
+                {(selectedBaseSpirits.size > 0 || selectedFlavors.size > 0 || selectedDifficulty.size > 0 || showLowCalorieOnly) && (
+                  <span className="text-muted text-base ml-2">
+                    (filtered from {cocktails.exactMatches.length + cocktails.twists.length} total)
+                  </span>
+                )}
               </p>
             </div>
             
             {/* Exact Matches */}
-            {cocktails.exactMatches.length > 0 && (
+            {filterCocktails(cocktails.exactMatches).length > 0 && (
               <div>
-                <h2 className="text-2xl font-bold text-brass mb-4">Exact Matches ({cocktails.exactMatches.length})</h2>
+                <h2 className="text-2xl font-bold text-brass mb-4">Exact Matches ({filterCocktails(cocktails.exactMatches).length})</h2>
                 <p className="text-muted mb-4">Classic recipes you can make right now with your ingredients</p>
                 <div className="grid gap-4">
-                  {cocktails.exactMatches.map((cocktail, index) => {
+                  {filterCocktails(cocktails.exactMatches).map((cocktail, index) => {
                     const recipeId = `exact-${cocktail.name}-${index}`;
                     const isExpanded = expandedRecipes[recipeId];
                     
