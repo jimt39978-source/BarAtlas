@@ -587,7 +587,10 @@ export default function Home() {
             </Button>
             {/* Centered Title */}
             <div className="max-w-md mx-auto px-6">
-              <h1 className="text-2xl font-bold text-center text-secondary-foreground">Bar Atlas</h1>
+              <div className="text-center">
+                <h1 className="text-2xl font-bold text-cream">Bar Atlas</h1>
+                <p className="text-sm text-cream/70 mt-1">The modern home bartender's companion</p>
+              </div>
             </div>
           </div>
         </header>
