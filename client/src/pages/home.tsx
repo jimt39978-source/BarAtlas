@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X, Search, Camera, Wine, Package, Brain, BookOpen } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Save, FolderOpen, Martini, Sparkles, Settings, BarChart3, X, Search, Camera, Wine, Package, Brain, BookOpen, Home as HomeIcon } from "lucide-react";
 import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
@@ -573,7 +573,19 @@ export default function Home() {
         <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
           <div className="absolute inset-0 ambient-glow opacity-30" />
           <div className="max-w-md mx-auto px-6 relative z-10">
-            <h1 className="text-2xl font-bold text-center text-secondary-foreground">Bar Atlas</h1>
+            <div className="flex items-center justify-between">
+              <Button
+                onClick={() => setCurrentView("landing")}
+                variant="ghost"
+                size="icon"
+                className="text-cream hover:bg-cream/10"
+                data-testid="button-home"
+              >
+                <HomeIcon className="w-5 h-5" />
+              </Button>
+              <h1 className="text-2xl font-bold text-secondary-foreground">Bar Atlas</h1>
+              <div className="w-10" /> {/* Spacer for centering */}
+            </div>
           </div>
         </header>
 
