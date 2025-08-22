@@ -424,9 +424,9 @@ export default function Home() {
         </header>
 
         {/* Hero Section */}
-        <main className="flex-1 flex flex-col justify-center px-6 pt-8">
-          <div className="max-w-md mx-auto w-full space-y-8">
-            <div className="text-center space-y-3">
+        <main className="flex-1 px-6 pt-8 pb-12">
+          <div className="max-w-md mx-auto w-full">
+            <div className="text-center space-y-3 mb-12">
               <h2 className="text-3xl font-semibold text-cream animate-fade-in">
                 Curate Your Cocktails.<br />
                 Master Your Bar.
@@ -435,7 +435,9 @@ export default function Home() {
                 Discover, create, and master the art of mixology with the spirits you own.
               </p>
             </div>
-            <div className="flex justify-center -mt-6">
+            
+            {/* Centered Button */}
+            <div className="flex justify-center mb-12">
               <Button
                 onClick={() => setCurrentView("ingredients")}
                 className="px-8 py-3 bourbon-button animate-fade-in"
