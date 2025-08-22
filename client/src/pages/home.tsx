@@ -578,7 +578,7 @@ export default function Home() {
               onClick={() => setCurrentView("landing")}
               variant="ghost"
               size="icon"
-              className="absolute top-6 left-4 text-cream hover:bg-cream/10 z-20"
+              className="absolute top-2 left-4 text-cream hover:bg-cream/10 z-20"
               data-testid="button-home"
             >
               <HomeIcon className="w-5 h-5" />
