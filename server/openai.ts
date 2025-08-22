@@ -1,8 +1,8 @@
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
 import { type Cocktail, twistRespSchema, type TwistResp } from "@shared/schema";
 import { recipeLibrary } from "./recipeLibrary";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 const SYSTEM_MESSAGE = `
 You are a creative cocktail expert specializing in variations and twists on classic recipes.
@@ -55,20 +55,20 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
 `.trim();
 
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+    const response = await anthropic.messages.create({
+      model: "claude-3-5-sonnet-20241022",
+      max_tokens: 1200,
+      temperature: 0.7,
+      system: `${SYSTEM_MESSAGE}\n\n${TWIST_SCHEMA}`,
       messages: [
-        { role: "system", content: SYSTEM_MESSAGE },
-        { role: "developer", content: TWIST_SCHEMA },
         { role: "user", content: userMessage }
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.7, // Higher creativity for twists
-      max_tokens: 1200
+      ]
     });
 
-    let content = response.choices[0].message.content;
-    if (!content) throw new Error("No content received from OpenAI");
+    const textBlock = response.content[0];
+    if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
+    let content = textBlock.text;
+    if (!content) throw new Error("No content received from Anthropic");
 
     console.log("🔎 RAW TWIST JSON:", content);
 
@@ -398,20 +398,19 @@ CRITICAL RULES - MUST FOLLOW:
 - Format: {"name":"Recipe","substitutions":[{"for":"Missing","using":"Available","confidence":0.7,"note":"same category, compatible flavor"}]}
 `.trim();
 
-  const resp = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
-    response_format: { type: "json_object" },
+  const resp = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20241022",
+    max_tokens: 600,
     temperature: 0.0, // Maximum consistency and conservatism
-    // @ts-ignore seed may be ignored on older SDKs
-    seed: 7,
+    system,
     messages: [
-      { role: "system", content: system },
       { role: "user", content: user }
-    ],
-    max_tokens: 600
+    ]
   });
 
-  const raw = resp.choices[0].message.content ?? "{}";
+  const textBlock = resp.content[0];
+  if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
+  const raw = textBlock.text ?? "{}";
   // Log for debugging:
   console.log("🔎 AI subs raw:", raw.substring(0, 500) + "...");
 
@@ -456,18 +455,19 @@ Return JSON ONLY:
 }
 `;
 
-  const r = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
-    response_format: { type: "json_object" },
-    temperature: 0.0,
+  const r = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20241022",
     max_tokens: 600,
+    temperature: 0.0,
+    system,
     messages: [
-      { role: "system", content: system },
       { role: "user", content: user }
     ]
   });
 
-  return JSON.parse(r.choices[0].message.content || `{"resolved":[],"rejects":[]}`);
+  const textBlock = r.content[0];
+  if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
+  return JSON.parse(textBlock.text || `{"resolved":[],"rejects":[]}`);
 }
 
 /**
@@ -503,16 +503,17 @@ Return JSON ONLY:
 }
 `;
 
-  const r = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
-    response_format: { type: "json_object" },
-    temperature: 0.0,
+  const r = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20241022",
     max_tokens: 800,
+    temperature: 0.0,
+    system,
     messages: [
-      { role: "system", content: system },
       { role: "user", content: user }
     ]
   });
 
-  return JSON.parse(r.choices[0].message.content || `{"additions":[]}`);
+  const textBlock = r.content[0];
+  if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
+  return JSON.parse(textBlock.text || `{"additions":[]}`);
 }
