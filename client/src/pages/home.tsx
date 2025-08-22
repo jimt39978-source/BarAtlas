@@ -819,24 +819,33 @@ export default function Home() {
                           <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span>{cocktail.name}</span>
-                              <div className="flex flex-wrap gap-1">
-                                {cocktail.strength && (
-                                  <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
-                                    {cocktail.strength}
-                                  </span>
-                                )}
+                              <div className="flex items-center gap-2 text-xs text-cream">
                                 {cocktail.base_spirit && (
-                                  <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
-                                    {cocktail.base_spirit}
-                                  </span>
+                                  <>
+                                    <span className="bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                      {cocktail.base_spirit}
+                                    </span>
+                                    <span className="text-brass">|</span>
+                                  </>
+                                )}
+                                {cocktail.flavor_palette && (
+                                  <>
+                                    <span className="bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                      {cocktail.flavor_palette.split(';')[0].trim()}
+                                    </span>
+                                    <span className="text-brass">|</span>
+                                  </>
                                 )}
                                 {cocktail.complexity && (
-                                  <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
-                                    {cocktail.complexity}
-                                  </span>
+                                  <>
+                                    <span className="bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                      {cocktail.complexity}
+                                    </span>
+                                    {cocktail.low_calorie === "Yes" && <span className="text-brass">|</span>}
+                                  </>
                                 )}
                                 {cocktail.low_calorie === "Yes" && (
-                                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                  <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
                                     Low Cal
                                   </span>
                                 )}
@@ -952,24 +961,33 @@ export default function Home() {
                           <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span>{cocktail.name}</span>
-                              <div className="flex flex-wrap gap-1">
-                                {cocktail.strength && (
-                                  <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
-                                    {cocktail.strength}
-                                  </span>
-                                )}
+                              <div className="flex items-center gap-2 text-xs text-cream">
                                 {cocktail.base_spirit && (
-                                  <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
-                                    {cocktail.base_spirit}
-                                  </span>
+                                  <>
+                                    <span className="bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                      {cocktail.base_spirit}
+                                    </span>
+                                    <span className="text-brass">|</span>
+                                  </>
+                                )}
+                                {cocktail.flavor_palette && (
+                                  <>
+                                    <span className="bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                      {cocktail.flavor_palette.split(';')[0].trim()}
+                                    </span>
+                                    <span className="text-brass">|</span>
+                                  </>
                                 )}
                                 {cocktail.complexity && (
-                                  <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
-                                    {cocktail.complexity}
-                                  </span>
+                                  <>
+                                    <span className="bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                      {cocktail.complexity}
+                                    </span>
+                                    {cocktail.low_calorie === "Yes" && <span className="text-brass">|</span>}
+                                  </>
                                 )}
                                 {cocktail.low_calorie === "Yes" && (
-                                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                  <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
                                     Low Cal
                                   </span>
                                 )}
