@@ -371,10 +371,17 @@ export default function Home() {
   };
 
   const toggleSubType = (subType: string) => {
-    setExpandedSubTypes(prev => ({
-      ...prev,
-      [subType]: !prev[subType]
-    }));
+    setExpandedSubTypes(prev => {
+      const isCurrentlyExpanded = prev[subType];
+      if (isCurrentlyExpanded) {
+        // If clicking on an expanded subtype, just close it
+        const { [subType]: _, ...rest } = prev;
+        return rest;
+      } else {
+        // If clicking on a collapsed subtype, close all others and open this one
+        return { [subType]: true };
+      }
+    });
   };
 
   // Helper function to count ingredients by type
