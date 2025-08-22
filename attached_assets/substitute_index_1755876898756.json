@@ -1,0 +1,124 @@
+{
+  "Bourbon": [
+    { "using": "Rye Whiskey", "confidence": 0.9, "note": "Similar whiskey profile, spicier; good for Whiskey Sour or 100 Year Punch", "context": "Any whiskey-based recipe, base spirit" },
+    { "using": "Tennessee Whiskey", "confidence": 0.85, "note": "Smooth, sweet; works in sweet cocktails", "context": "Sweet or refreshing recipes" },
+    { "using": "Irish Whiskey", "confidence": 0.7, "note": "Lighter; use in lighter cocktails", "context": "Light / Refreshing flavor_palette" }
+  ],
+  "Rye Whiskey": [
+    { "using": "Bourbon", "confidence": 0.9, "note": "Similar whiskey, sweeter; good for base spirit", "context": "Any whiskey-based recipe" },
+    { "using": "Canadian Whisky", "confidence": 0.75, "note": "Milder, works in bold recipes", "context": "Complex or spicy recipes" }
+  ],
+  "London Dry Gin": [
+    { "using": "Plymouth Gin", "confidence": 0.9, "note": "Similar dry profile; good for Aviation or White Negroni", "context": "Citrusy or clear cocktails" },
+    { "using": "Old Tom Gin", "confidence": 0.7, "note": "Slightly sweeter; use in sweeter recipes", "context": "Sweet or Fruity flavor_palette" }
+  ],
+  "Vodka": [
+    { "using": "Citrus Vodka", "confidence": 0.85, "note": "Adds citrus note; good for Vodka Soda", "context": "Citrusy or refreshing recipes" },
+    { "using": "White Rum", "confidence": 0.7, "note": "Neutral, slightly sweet; avoid in clear cocktails if color matters", "context": "Neutral base spirit" }
+  ],
+  "White Rum": [
+    { "using": "Vodka", "confidence": 0.7, "note": "Neutral, less sweet; good for light cocktails", "context": "Refreshing or Citrusy recipes" },
+    { "using": "Tequila Blanco", "confidence": 0.65, "note": "Earthy note; use in bold recipes", "context": "Complex or spicy recipes" }
+  ],
+  "Tequila Blanco": [
+    { "using": "White Rum", "confidence": 0.7, "note": "Neutral, sweeter; good for light cocktails", "context": "Refreshing recipes" },
+    { "using": "Mezcal", "confidence": 0.6, "note": "Smoky; use in bold recipes", "context": "Complex or smoky recipes" }
+  ],
+  "Lemon Juice": [
+    { "using": "Lime Juice", "confidence": 0.8, "note": "Similar citrus, tart; good for Aviation or Whiskey Sour", "context": "Citrusy, not color-critical" },
+    { "using": "Orange Juice", "confidence": 0.5, "note": "Sweeter; avoid in clear cocktails like White Negroni", "context": "Sweet or Fruity recipes" }
+  ],
+  "Lime Juice": [
+    { "using": "Lemon Juice", "confidence": 0.8, "note": "Similar citrus, less tart; good for modifier roles", "context": "Citrusy recipes" },
+    { "using": "Tangerine", "confidence": 0.6, "note": "Sweeter citrus; use in sweet recipes", "context": "Sweet or Fruity recipes" }
+  ],
+  "Tonic Water": [
+    { "using": "Club Soda", "confidence": 0.9, "note": "Neutral fizz; good for 100 Year Punch or Vodka Soda", "context": "Refreshing modifier" },
+    { "using": "Sparkling Water", "confidence": 0.85, "note": "Similar fizz, no flavor", "context": "Any fizzy modifier" }
+  ],
+  "Club Soda": [
+    { "using": "Tonic Water", "confidence": 0.85, "note": "Adds quinine flavor; good for refreshing recipes", "context": "Refreshing modifier" },
+    { "using": "Sparkling Water", "confidence": 0.9, "note": "Neutral fizz; universal substitute", "context": "Any fizzy modifier" }
+  ],
+  "Ginger Beer": [
+    { "using": "Ginger Ale", "confidence": 0.8, "note": "Milder ginger; good for spicy cocktails", "context": "Spicy or refreshing recipes" },
+    { "using": "Club Soda", "confidence": 0.6, "note": "Less flavor; add ginger syrup if available", "context": "Refreshing modifier" }
+  ],
+  "Orange Juice": [
+    { "using": "Tangerine", "confidence": 0.7, "note": "Similar citrus, sweeter; good for sweet recipes", "context": "Sweet or Fruity recipes" },
+    { "using": "Lemon Juice", "confidence": 0.5, "note": "Tarter; avoid in sweet-heavy recipes", "context": "Citrusy recipes" }
+  ],
+  "Simple Syrup": [
+    { "using": "Honey Syrup", "confidence": 0.85, "note": "Sweeter, floral; good for Whiskey Sour", "context": "Sweet modifier" },
+    { "using": "Agave Syrup", "confidence": 0.8, "note": "Neutral sweetness; works in most recipes", "context": "Any modifier" },
+    { "using": "Maple Syrup", "confidence": 0.6, "note": "Distinct flavor; use in bold recipes", "context": "Complex or sweet recipes" }
+  ],
+  "Honey Syrup": [
+    { "using": "Simple Syrup", "confidence": 0.85, "note": "Neutral sweetness; good for any modifier role", "context": "Any sweet recipe" },
+    { "using": "Agave Syrup", "confidence": 0.8, "note": "Similar viscosity; good for cocktails", "context": "Sweet modifier" }
+  ],
+  "Agave Syrup": [
+    { "using": "Simple Syrup", "confidence": 0.8, "note": "Neutral sweetness; universal substitute", "context": "Any modifier" },
+    { "using": "Honey Syrup", "confidence": 0.8, "note": "Floral, thicker; good for bold recipes", "context": "Sweet or complex recipes" }
+  ],
+  "Grenadine": [
+    { "using": "Raspberry Syrup", "confidence": 0.7, "note": "Similar fruit sweetness, red color; good for colorful cocktails", "context": "Sweet or Fruity recipes" },
+    { "using": "Simple Syrup", "confidence": 0.6, "note": "Neutral sweetness, loses red color", "context": "Non-color-critical recipes" }
+  ],
+  "Angostura Bitters": [
+    { "using": "Peychaud’s Bitters", "confidence": 0.8, "note": "Anise note; good for complex cocktails", "context": "Herbal or complex recipes" },
+    { "using": "Orange Bitters", "confidence": 0.7, "note": "Citrus note; use in lighter cocktails", "context": "Citrusy or refreshing recipes" }
+  ],
+  "Peychaud’s Bitters": [
+    { "using": "Angostura Bitters", "confidence": 0.8, "note": "Similar bitters; good for most recipes", "context": "Any bitters role" },
+    { "using": "Aromatic Bitters", "confidence": 0.75, "note": "Broad flavor; universal substitute", "context": "Any bitters role" }
+  ],
+  "Orange Bitters": [
+    { "using": "Angostura Bitters", "confidence": 0.7, "note": "Less citrus, more spice; good for bold recipes", "context": "Complex recipes" },
+    { "using": "Peychaud’s Bitters", "confidence": 0.7, "note": "Anise note; use in herbal cocktails", "context": "Herbal recipes" }
+  ],
+  "Lemon": [
+    { "using": "Lime", "confidence": 0.8, "note": "Similar citrus; good for garnishes or juice", "context": "Citrusy recipes or garnishes" },
+    { "using": "Orange", "confidence": 0.6, "note": "Sweeter; avoid in clear cocktails", "context": "Sweet or garnish roles" }
+  ],
+  "Lime": [
+    { "using": "Lemon", "confidence": 0.8, "note": "Similar citrus; good for garnishes or juice", "context": "Citrusy recipes or garnishes" },
+    { "using": "Tangerine", "confidence": 0.6, "note": "Sweeter citrus; use for garnishes", "context": "Sweet or garnish roles" }
+  ],
+  "Orange": [
+    { "using": "Lemon", "confidence": 0.6, "note": "Tarter; use for garnishes or juice", "context": "Citrusy recipes or garnishes" },
+    { "using": "Tangerine", "confidence": 0.85, "note": "Similar citrus, sweeter; good for garnishes", "context": "Sweet or garnish roles" }
+  ],
+  "Cherry": [
+    { "using": "Luxardo Maraschino Cherries", "confidence": 0.9, "note": "Premium cherry; good for garnishes", "context": "Any garnish role" },
+    { "using": "Raspberry", "confidence": 0.6, "note": "Similar fruit garnish; use in colorful cocktails", "context": "Fruity recipes or garnishes" }
+  ],
+  "Mint Leaves": [
+    { "using": "Basil Leaves", "confidence": 0.7, "note": "Herbal, different flavor; good for refreshing cocktails", "context": "Herbal or refreshing recipes" },
+    { "using": "Rosemary Sprigs", "confidence": 0.5, "note": "Stronger herb; use in bold cocktails", "context": "Complex or herbal recipes" }
+  ],
+  "Crème de Violette": [
+    { "using": "St-Germain (Elderflower Liqueur)", "confidence": 0.7, "note": "Floral, light; good for Aviation", "context": "Floral or Citrusy recipes" },
+    { "using": "Maraschino Liqueur", "confidence": 0.6, "note": "Cherry note; use in fruity cocktails", "context": "Fruity recipes" }
+  ],
+  "Cointreau": [
+    { "using": "Triple Sec", "confidence": 0.9, "note": "Similar orange liqueur; good for any recipe", "context": "Any orange liqueur role" },
+    { "using": "Grand Marnier", "confidence": 0.8, "note": "Richer, brandy note; use in bold recipes", "context": "Complex or sweet recipes" }
+  ],
+  "Campari": [
+    { "using": "Aperol", "confidence": 0.85, "note": "Lighter, sweeter; good for Negroni-like cocktails", "context": "Bitter or refreshing recipes" },
+    { "using": "Cynar", "confidence": 0.7, "note": "Earthier; use in complex recipes", "context": "Complex or herbal recipes" }
+  ],
+  "Sweet Vermouth (Rosso)": [
+    { "using": "Dry Vermouth", "confidence": 0.7, "note": "Less sweet; avoid in sweet-heavy recipes", "context": "Herbal or complex recipes" },
+    { "using": "Cocchi Americano", "confidence": 0.65, "note": "Lighter, citrusy; use in lighter cocktails", "context": "Citrusy or refreshing recipes" }
+  ],
+  "Ice Cubes": [
+    { "using": "Crushed Ice", "confidence": 0.9, "note": "Similar cooling; good for most recipes", "context": "Any ice role" },
+    { "using": "Large Ice Sphere", "confidence": 0.8, "note": "Slower melt; good for sipping cocktails", "context": "Sipping or spirit-forward recipes" }
+  ],
+  "Crushed Ice": [
+    { "using": "Ice Cubes", "confidence": 0.9, "note": "Similar cooling; good for most recipes", "context": "Any ice role" },
+    { "using": "Large Ice Sphere", "confidence": 0.7, "note": "Slower melt; use in slower-drinking cocktails", "context": "Sipping recipes" }
+  ]
+}
