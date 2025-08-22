@@ -8,6 +8,13 @@ Preferred communication style: Simple, everyday language.
 
 # Recent Changes (January 2025)
 
+## Anthropic Claude Migration (August 2025)
+- **Migrated AI System**: Successfully switched from OpenAI GPT-4o-mini to Anthropic Claude Sonnet 4
+- **Model Performance**: Claude Sonnet 4 (`claude-sonnet-4-20250514`) provides superior reasoning for complex substitution logic
+- **JSON Parsing Fix**: Added markdown code block removal for Claude's response format (```json wrapping)
+- **Performance Optimization**: Increased batch sizes (8 recipes per batch) and limited to 15 batches maximum for faster generation
+- **Error Handling**: Enhanced debugging for all 4 AI functions (twists, substitutions, disambiguation, classification)
+
 ## Ingredient Equivalency System Enhancement
 - **Fixed Espresso Martini Issue**: Added comprehensive ingredient equivalencies to handle brand/descriptor variations
 - **Key Equivalencies Added**:

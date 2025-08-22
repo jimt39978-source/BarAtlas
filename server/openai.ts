@@ -70,6 +70,13 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
     let content = textBlock.text;
     if (!content) throw new Error("No content received from Anthropic");
 
+    // Claude often wraps JSON in markdown code blocks - remove them
+    if (content.startsWith('```json\n')) {
+      content = content.replace(/^```json\n/, '').replace(/\n```$/, '');
+    } else if (content.startsWith('```\n')) {
+      content = content.replace(/^```\n/, '').replace(/\n```$/, '');
+    }
+
     console.log("🔎 RAW TWIST JSON:", content);
 
     // Check if the JSON is truncated
@@ -142,8 +149,8 @@ export async function openaiProposeSubs(
     }
   });
 
-  // Use much smaller batches for better AI compliance
-  const BATCH_SIZE = 4; // Very small batches = better compliance
+  // Use larger batches for better performance  
+  const BATCH_SIZE = 8; // Larger batches = fewer API calls = faster performance
   const batches: Array<{name: string, missing: string[]}[]> = [];
   
   // Create batches: prioritize 1-ingredient recipes, then 2-ingredient
@@ -157,8 +164,8 @@ export async function openaiProposeSubs(
   for (let i = 0; i < oneIngredient.length; i += BATCH_SIZE) {
     batches.push(oneIngredient.slice(i, i + BATCH_SIZE));
   }
-  for (let i = 0; i < twoIngredient.length; i += 2) { // Only 2 per batch for 2-ingredient recipes
-    batches.push(twoIngredient.slice(i, i + 2));
+  for (let i = 0; i < twoIngredient.length; i += 4) { // 4 per batch for 2-ingredient recipes
+    batches.push(twoIngredient.slice(i, i + 4));
   }
   
   console.log(`🔄 Created ${batches.length} batches from ${needs.length} total candidate recipes`);
@@ -166,9 +173,9 @@ export async function openaiProposeSubs(
   
   // STAGE 1: Process more batches for full alphabet coverage
   // STAGE 2: Will filter best candidates in applyTwists()
-  // Process ALL batches to guarantee complete A-Z coverage
-  const maxBatches = batches.length; // Process ALL available batches for guaranteed complete coverage
-  console.log(`🎯 Two-stage approach: Processing ALL ${maxBatches} batches (${needs.length} total recipes) for guaranteed A-Z coverage`);
+  // Limit batches for performance - process top 15 batches maximum
+  const maxBatches = Math.min(15, batches.length); // Process max 15 batches for performance
+  console.log(`🎯 Performance optimized: Processing ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for speed`);
   
   const allTwists: any[] = [];
   for (let i = 0; i < maxBatches; i++) {
@@ -410,7 +417,15 @@ CRITICAL RULES - MUST FOLLOW:
 
   const textBlock = resp.content[0];
   if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
-  const raw = textBlock.text ?? "{}";
+  let raw = textBlock.text ?? "{}";
+  
+  // Claude often wraps JSON in markdown code blocks - remove them
+  if (raw.startsWith('```json\n')) {
+    raw = raw.replace(/^```json\n/, '').replace(/\n```$/, '');
+  } else if (raw.startsWith('```\n')) {
+    raw = raw.replace(/^```\n/, '').replace(/\n```$/, '');
+  }
+  
   // Log for debugging:
   console.log("🔎 AI subs raw:", raw.substring(0, 500) + "...");
 
@@ -419,6 +434,7 @@ CRITICAL RULES - MUST FOLLOW:
     return parsed.twists || [];
   } catch (parseError) {
     console.error(`❌ Batch ${batchNumber} JSON parsing failed:`, parseError);
+    console.error("Raw content:", raw);
     return [];
   }
 }
@@ -467,7 +483,16 @@ Return JSON ONLY:
 
   const textBlock = r.content[0];
   if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
-  return JSON.parse(textBlock.text || `{"resolved":[],"rejects":[]}`);
+  let text = textBlock.text || `{"resolved":[],"rejects":[]}`;
+  
+  // Remove markdown code blocks if present
+  if (text.startsWith('```json\n')) {
+    text = text.replace(/^```json\n/, '').replace(/\n```$/, '');
+  } else if (text.startsWith('```\n')) {
+    text = text.replace(/^```\n/, '').replace(/\n```$/, '');
+  }
+  
+  return JSON.parse(text);
 }
 
 /**
@@ -515,5 +540,14 @@ Return JSON ONLY:
 
   const textBlock = r.content[0];
   if (textBlock.type !== 'text') throw new Error("Expected text response from Anthropic");
-  return JSON.parse(textBlock.text || `{"additions":[]}`);
+  let text = textBlock.text || `{"additions":[]}`;
+  
+  // Remove markdown code blocks if present
+  if (text.startsWith('```json\n')) {
+    text = text.replace(/^```json\n/, '').replace(/\n```$/, '');
+  } else if (text.startsWith('```\n')) {
+    text = text.replace(/^```\n/, '').replace(/\n```$/, '');
+  }
+  
+  return JSON.parse(text);
 }
