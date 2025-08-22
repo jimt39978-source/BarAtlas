@@ -10,7 +10,7 @@ import { openaiProposeSubs } from "./openai";
 import { parseBarHandler } from "./vision";
 import { VISION_AUTO_SELECT_CONFIDENCE } from "./config";
 import { normalizeInventory } from "./canonicalize";
-import { openaiClassifyUnknowns } from "./openai"; // we'll use this in step 5
+import { openaiClassifyUnknowns } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all ingredients
@@ -123,180 +123,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get vision configuration
-  app.get("/api/vision/config", (req, res) => {
-    res.json({ autoSelectConfidence: VISION_AUTO_SELECT_CONFIDENCE });
-  });
-
-  // Parse bar photos to detect ingredients
-  app.post("/api/vision/parse-bar", ...parseBarHandler);
-
-  // DEBUG: Check what ingredients a sessionId has
-  app.get("/api/debug/ingredients/:sessionId", async (req, res) => {
-    const { sessionId } = req.params;
-    const savedBars = await storage.getSavedBars();
-    const savedBar = savedBars.find(bar => bar.id === sessionId);
-    
-    if (savedBar) {
-      return res.json({ 
-        type: "saved_bar", 
-        name: savedBar.name, 
-        ingredients: savedBar.ingredients 
-      });
-    } else {
-      const session = await storage.getBarInventory(sessionId);
-      return res.json({ 
-        type: "session", 
-        name: session?.id || 'unknown',
-        ingredients: session?.ingredients || [] 
-      });
-    }
-  });
-
   // Generate cocktails based on bar inventory
   app.post("/api/cocktails/generate/:sessionId", async (req, res) => {
     try {
       const { sessionId } = req.params;
-      const { ingredients } = req.body;
+      const inventory = await storage.getBarInventory(sessionId);
       
-      // Use ingredients from request body if provided, otherwise get from session
-      let sessionIngredients: string[];
-      if (ingredients && Array.isArray(ingredients)) {
-        sessionIngredients = ingredients;
-      } else {
-        // Try to get from saved bars first, then fall back to session inventory
-        const savedBars = await storage.getSavedBars();
-        const savedBar = savedBars.find(bar => bar.id === sessionId);
-        
-        if (savedBar) {
-          console.log("🔍 Using saved bar:", savedBar.name, "with", savedBar.ingredients.length, "ingredients");
-          sessionIngredients = savedBar.ingredients;
-        } else {
-          // Fall back to session-based inventory
-          const session = await storage.getBarInventory(sessionId);
-          console.log("🔍 Retrieved session:", session ? `${session.id || 'unknown'} with ${session.ingredients.length} ingredients` : "NULL");
-          if (!session || session.ingredients.length === 0) {
-            return res.status(400).json({ message: "No ingredients found in bar inventory" });
-          }
-          sessionIngredients = session.ingredients;
-        }
-        console.log("🔍 Final ingredients:", sessionIngredients.slice(0, 10), `...and ${Math.max(0, sessionIngredients.length - 10)} more`);
+      if (!inventory || inventory.ingredients.length === 0) {
+        return res.json({ exactMatches: [], twists: [] });
       }
 
-      console.log("🔍 Starting cocktail generation...");
-      
-      // Use literal inventory names for exact matching (no canonical normalization)
-      console.log("🔍 Original inventory:", sessionIngredients);
+      console.log(`🍸 Generating cocktails for session ${sessionId}`);
+      console.log(`📋 Inventory: ${inventory.ingredients.join(', ')}`);
 
-      // 1) EXACT MATCHES (NO AI CALLS - purely deterministic string matching)
-      const ready = recipeLibrary.findExactMatches(sessionIngredients);
-      console.log(`📖 Found ${ready.length} exact matches:`, ready.map(r => r.name).join(", "));
-      console.log(`📖 Found ${ready.length} exact matches`);
+      // Get exact matches from recipe library
+      const matches = exactMatches(inventory.ingredients);
+      console.log(`✅ Found ${matches.length} exact matches`);
 
-      // 2) AI FALLBACK + TWIST CANDIDATES (with ingredient normalization for unknown ingredients)
-      let inventory = new Set(sessionIngredients.map(ing => ing.toLowerCase()));
-      
-      try {
-        // Get recipe vocabulary for AI normalization
-        const allowedNames = recipeLibrary.getAllIngredients().map(s => s.toLowerCase());
-        console.log("🔍 AI Fallback - Recipe vocabulary has", allowedNames.length, "ingredients");
+      // Generate AI twists
+      const twists = await generateTwists(inventory.ingredients, matches);
+      console.log(`🎭 Generated ${twists.length} creative twists`);
 
-        // Find any inventory items that don't directly appear in allowedNames
-        const inventoryArray = Array.from(inventory);
-        const unknownLabels = inventoryArray.filter(n => !allowedNames.includes(n));
-        console.log("🔍 AI Fallback - Unknown labels found:", unknownLabels.length, unknownLabels);
-
-        if (unknownLabels.length) {
-          console.log("🔎 Classifying unknown labels via AI:", unknownLabels);
-          const { additions } = await openaiClassifyUnknowns(allowedNames, unknownLabels);
-          console.log("🔍 AI Fallback - AI returned additions:", additions?.length || 0);
-
-          // Add confident mappings into inventory as canonical tokens
-          for (const a of additions || []) {
-            const mapped = (a.mapped_to || "").toLowerCase().trim();
-            const conf = typeof a.confidence === "number" ? a.confidence : 0;
-
-            console.log(`🔍 AI Fallback - Processing: "${a.label}" -> "${mapped}" (conf ${conf})`);
-            
-            if (mapped && conf >= 0.8) {
-              inventory.add(mapped);
-              console.log(`✅ Promoted "${a.label}" -> "${mapped}" (conf ${conf})`);
-            } else {
-              console.log(`❌ Rejected "${a.label}" -> "${mapped}" (conf ${conf} < 0.8)`);
-            }
-          }
-        } else {
-          console.log("🔍 AI Fallback - No unknown ingredients found, skipping AI classification");
-        }
-      } catch (err) {
-        console.warn("AI classification fallback skipped due to error:", err);
-      }
-
-      // Find twist candidates using the expanded inventory
-      const inventoryNames = Array.from(inventory);
-      console.log(`🍹 Final inventory for recipe matching (${inventoryNames.length} items):`, inventoryNames);
-      
-      // Debug: Check South Slope specifically
-      console.log('🔍 Checking for South Slope in candidates...');
-      
-      const candidates = recipeLibrary.findTwistCandidates(inventoryNames);
-      
-      // Debug: Check if South Slope is in candidates
-      const southSlopeCandidate = candidates.find(c => c.recipe.name === 'South Slope');
-      if (southSlopeCandidate) {
-        console.log(`✅ South Slope found in candidates, missing: [${southSlopeCandidate.missing.join(', ')}]`);
-      } else {
-        console.log('❌ South Slope NOT in candidates');
-        // Log first few candidate names for context
-        const candidateNames = candidates.slice(0, 10).map(c => c.recipe.name);
-        console.log(`📋 Sample candidates: [${candidateNames.join(', ')}]`);
-      }
-
-      // If no candidates, return early
-      if (!candidates.length) {
-        const result: CocktailCategories = {
-          exactMatches: ready,
-          twists: []
-        };
-        return res.json(result);
-      }
-
-      // 3) Ask AI for substitutions for the missing items only
-      const needs = candidates.map(c => ({ name: c.recipe.name, missing: c.missing }));
-      console.log("📝 Twist candidates:", candidates.length, "recipes");
-      let twists: any[] = [];
-      
-      if (candidates.length > 0) {
-        try {
-          console.log("🤖 Calling AI for substitutions...");
-          const inventoryArray = Array.from(inventory);
-          console.log("📦 Passing inventory to AI:", inventoryArray);
-          console.log("📝 Recipes needing substitutions:", needs);
-          const ai = await openaiProposeSubs(inventoryArray, needs);
-          // 4) Verify subs server-side and build twist cards
-          twists = recipeLibrary.applyTwists(ai, candidates, inventory, /*minConfidence=*/0.7);
-          console.log(`🎭 Generated ${twists.length} validated twists`);
-        } catch (e) {
-          console.warn("AI substitutions failed; continuing with exact only:", e);
-        }
-      }
-
-      // 5) Return both categories
       const result: CocktailCategories = {
-        exactMatches: ready,
-        twists
+        exactMatches: matches,
+        twists: twists
       };
 
       res.json(result);
     } catch (error) {
       console.error("Error generating cocktails:", error);
-      res.status(500).json({ 
-        message: "Failed to generate cocktails",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
+      res.status(500).json({ message: "Failed to generate cocktails" });
     }
   });
 
-  const httpServer = createServer(app);
-  return httpServer;
+  // Vision API endpoints
+  app.get("/api/vision/config", (req, res) => {
+    res.json({ autoSelectConfidence: VISION_AUTO_SELECT_CONFIDENCE });
+  });
+
+  app.post("/api/vision/recognize", parseBarHandler);
+
+  return createServer(app);
 }
