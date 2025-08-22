@@ -461,7 +461,7 @@ export default function Home() {
                     <Camera className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">Scan Your Bar</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">Scan Your Bar</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">Scan bottles or add ingredients manually.</p>
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export default function Home() {
                     <Sparkles className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">Discover Cocktails</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">Discover Cocktails</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">Get AI-powered classic and creative suggestions.</p>
                   </div>
                 </div>
@@ -485,7 +485,7 @@ export default function Home() {
                     <Wine className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">Create & Enjoy</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">Create & Enjoy</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">Follow step-by-step instructions to craft.</p>
                   </div>
                 </div>
@@ -505,7 +505,7 @@ export default function Home() {
                     <Package className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">Your Bar, Your Rules</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">Your Bar, Your Rules</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">Perfectly tailored suggestions based on your unique collection.</p>
                   </div>
                 </div>
@@ -516,7 +516,7 @@ export default function Home() {
                     <Brain className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">AI-Powered Alchemy</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">AI-Powered Alchemy</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">Sophisticated twists and intelligent ingredient swaps.</p>
                   </div>
                 </div>
@@ -527,7 +527,7 @@ export default function Home() {
                     <BookOpen className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold">Curated Library</h4>
+                    <h4 className="text-lg font-semibold text-muted-foreground">Curated Library</h4>
                     <p className="text-sm text-muted-foreground mt-1 leading-snug">221+ classic and contemporary cocktail recipes.</p>
                   </div>
                 </div>
