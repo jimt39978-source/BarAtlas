@@ -274,6 +274,11 @@ ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 • NEVER: elderflower ↔ orange (St-Germain≠Cointreau, floral vs citrus - nothing in common)
 • NEVER: grenadine ↔ simple syrup (pomegranate flavor vs plain sweet - different functions)
 • NEVER: sweet vermouth ↔ bianco vermouth (red/dark vs clear - changes cocktail color and visual identity)
+• NEVER: Cointreau ↔ Aperol (Cointreau is sweet orange liqueur, Aperol is bitter orange aperitif - different functions)
+• NEVER: Green Chartreuse ↔ Aperol (herbal green vs bitter orange - completely different colors and flavors)
+• NEVER: Irish Whiskey ↔ Tequila (grain whiskey vs agave spirit - different families entirely)
+• NEVER: Prosecco ↔ Lillet Blanc (sparkling wine vs still fortified wine - carbonation difference)
+• NEVER: whiskey ↔ beer (spirit vs beer - different alcohol categories and strengths)
 • NEVER: champagne ↔ white wine (sparkling vs flat - different textures)
 • NEVER: coffee liqueur ↔ fruit liqueur (Kahlúa≠maraschino, coffee vs fruit)
 • NEVER: ginger beer ↔ tonic water (ginger spice vs quinine bitter)
@@ -296,11 +301,20 @@ Ask yourself: "Would a home bartender taste this substitution and think it makes
 • Illogical: Green Chartreuse→sambuca (complex herbal vs simple anise)
 
 CONFIDENCE SCORING - BE EXTREMELY CONSERVATIVE:
-- 0.9: Perfect substitution (bourbon→rye whiskey, gin→vodka)
-- 0.8: Excellent substitution within same family (scotch→bourbon, sweet vermouth→another sweet vermouth)
-- 0.7: MINIMUM THRESHOLD - good substitution with same function (lime→lemon juice, Cointreau→Grand Marnier)
-- 0.6: Questionable - noticeable change but still workable 
-- Below 0.7: REJECT - will be filtered out automatically
+- 0.9: Perfect substitution (bourbon→rye whiskey, same whiskey family)
+- 0.8: Excellent substitution within same subfamily (london dry gin→plymouth gin, sweet vermouth→another sweet vermouth of same color)
+- 0.7: MINIMUM THRESHOLD - good substitution with identical function (lime→lemon juice ONLY, both tart citrus)
+- Below 0.7: AUTOMATIC REJECTION - will be filtered out
+
+AUTOMATIC 0.3 CONFIDENCE (REJECTION) FOR THESE COMMON MISTAKES:
+• ANY vermouth color change: sweet vermouth(red)→bianco vermouth(clear), bianco→sweet
+• ANY spirit family jump: whiskey→tequila, gin→rum, vodka→brandy  
+• ANY major color shift: clear→red, red→orange, clear→dark
+• ANY function change: liqueur→juice, syrup→liqueur, sweet→bitter
+• ANY Cointreau→Aperol (orange sweet liqueur vs orange bitter aperitif)
+• ANY Green Chartreuse→anything colored differently (herbal green vs orange/red)
+• ANY carbonated→flat: prosecco→wine, ginger beer→juice
+• ANY spirit→beer substitution: whiskey→stout, gin→IPA
 
 STRICT VALIDATION RULE:
 If ANY of the forbidden swaps listed above are attempted, automatically assign confidence 0.3 and explain why it's wrong.
@@ -311,11 +325,14 @@ Before assigning ANY confidence score, ask these questions:
 1. Is the ingredient I'm substituting mentioned in the cocktail's NAME? → Confidence 0.3
 2. Is this a base spirit swap in a simple 2-3 ingredient cocktail? → Confidence 0.3
 3. Does this consolidate/eliminate spirits in a dual-spirit cocktail? → Confidence 0.3
-4. Does this break the cocktail's color/visual identity? → Confidence 0.3  
-5. Are these ingredients in completely different flavor families (juice↔syrup, citrus↔bitter)? → Confidence 0.3
-6. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
-7. Does this fundamentally change what the cocktail is? → Confidence 0.3
-Only if ALL answers are "NO", then proceed with normal confidence scoring.
+4. Does this break the cocktail's color/visual identity (red→clear, clear→orange, etc.)? → Confidence 0.3  
+5. Are these ingredients in completely different families (whiskey↔tequila, liqueur↔juice)? → Confidence 0.3
+6. Are these ingredients different functions (sweet liqueur↔bitter aperitif, carbonated↔flat)? → Confidence 0.3
+7. Is this in the ABSOLUTELY FORBIDDEN list above? → Confidence 0.3
+8. Does this fundamentally change what the cocktail is? → Confidence 0.3
+
+ZERO TOLERANCE: If ANY answer is "YES", immediately assign confidence 0.3 and explain why it's wrong.
+Only if ALL answers are "NO", then proceed with scoring 0.7+ for acceptable substitutions.
 
 THINK LIKE A HOME BARTENDER:
 Ask: "Would a customer be happy with this substitution?" If there's ANY doubt, score 0.6 or lower (which gets rejected).

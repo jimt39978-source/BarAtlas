@@ -464,7 +464,7 @@ class RecipeLibrary {
     
     try {
       const aiResponse = await openaiProposeSubs(userIngredients, needs);
-      const validatedTwists = this.applyTwists(aiResponse, candidates, new Set(userIngredients), 0.5);
+      const validatedTwists = this.applyTwists(aiResponse, candidates, new Set(userIngredients), 0.7);
       
       console.log(`✅ Generated ${validatedTwists.length} twists with substitutions and tags`);
       return validatedTwists;
