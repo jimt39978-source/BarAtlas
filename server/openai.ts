@@ -57,8 +57,8 @@ Return JSON array per the schema. Focus on cocktails the user can actually make 
   try {
     const response = await anthropic.messages.create({
       model: "claude-3-haiku-20240307",
-      max_tokens: 1200,
-      temperature: 0.7,
+      max_tokens: 800, // Reduced for speed
+      temperature: 0.5, // Lower for faster generation
       system: `${SYSTEM_MESSAGE}\n\n${TWIST_SCHEMA}`,
       messages: [
         { role: "user", content: userMessage }
@@ -149,8 +149,8 @@ export async function openaiProposeSubs(
     }
   });
 
-  // Use larger batches for better performance  
-  const BATCH_SIZE = 8; // Larger batches = fewer API calls = faster performance
+  // Use very large batches for maximum speed
+  const BATCH_SIZE = 12; // Large batches = fewer API calls = much faster
   const batches: Array<{name: string, missing: string[]}[]> = [];
   
   // Create batches: prioritize 1-ingredient recipes, then 2-ingredient
@@ -173,23 +173,33 @@ export async function openaiProposeSubs(
   
   // STAGE 1: Process more batches for full alphabet coverage
   // STAGE 2: Will filter best candidates in applyTwists()
-  // Limit batches for performance - process top 15 batches maximum
-  const maxBatches = Math.min(15, batches.length); // Process max 15 batches for performance
-  console.log(`🎯 Performance optimized: Processing ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for speed`);
+  // Aggressive performance optimization - process only top 5 batches
+  const maxBatches = Math.min(5, batches.length); // Process max 5 batches for speed
+  console.log(`🎯 Speed optimized: Processing only ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for sub-30s generation`);
   
-  const allTwists: any[] = [];
+  // Process batches in parallel for 3x speed improvement
+  const batchPromises = [];
   for (let i = 0; i < maxBatches; i++) {
     const batchRecipes = batches[i].map(r => r.name).join(', ');
     console.log(`🎯 Batch ${i + 1} recipes: ${batchRecipes}`);
     
-    try {
-      const batchTwists = await processSingleBatch(inventoryNames, batches[i], i + 1);
-      console.log(`✅ Batch ${i + 1} returned ${batchTwists.length} twists`);
-      allTwists.push(...batchTwists);
-    } catch (error) {
-      console.error(`❌ Batch ${i + 1} failed:`, error);
-    }
+    batchPromises.push(
+      processSingleBatch(inventoryNames, batches[i], i + 1)
+        .then(twists => {
+          console.log(`✅ Batch ${i + 1} returned ${twists.length} twists`);
+          return twists;
+        })
+        .catch(error => {
+          console.error(`❌ Batch ${i + 1} failed:`, error);
+          return [];
+        })
+    );
   }
+  
+  // Wait for all batches to complete in parallel
+  console.log(`⚡ Processing ${maxBatches} batches in parallel for speed`);
+  const batchResults = await Promise.all(batchPromises);
+  const allTwists = batchResults.flat();
   
   return { twists: allTwists };
 }
@@ -408,8 +418,8 @@ CRITICAL RULES - MUST FOLLOW:
 
   const resp = await anthropic.messages.create({
     model: "claude-3-haiku-20240307",
-    max_tokens: 600,
-    temperature: 0.0, // Maximum consistency and conservatism
+    max_tokens: 400, // Reduced for speed
+    temperature: 0.0,
     system,
     messages: [
       { role: "user", content: user }

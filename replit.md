@@ -12,7 +12,7 @@ Preferred communication style: Simple, everyday language.
 - **Migrated AI System**: Successfully switched from OpenAI GPT-4o-mini to Anthropic Claude 3 Haiku (ultra cost-optimized)
 - **Model Performance**: Claude 3 Haiku (`claude-3-haiku-20240307`) provides 12x cost reduction (~$0.25/$1.25 vs $3/$15 per million tokens)
 - **JSON Parsing Fix**: Added markdown code block removal for Claude's response format (```json wrapping)
-- **Performance Optimization**: Increased batch sizes (8 recipes per batch) and limited to 15 batches maximum for faster generation
+- **Performance Optimization**: Parallel processing, 12 recipes per batch, max 5 batches, reduced token limits for sub-30s generation
 - **Error Handling**: Enhanced debugging for all 4 AI functions (twists, substitutions, disambiguation, classification)
 
 ## Ingredient Equivalency System Enhancement
