@@ -631,19 +631,39 @@ function validateSubstitution(from: string, to: string): { valid: boolean; reaso
   }
   
   // Check flavor family compatibility for liqueurs
+  let fromFamily: string | null = null;
+  let toFamily: string | null = null;
+  
   for (const [family, ingredients] of Object.entries(FLAVOR_FAMILIES)) {
-    const fromInFamily = ingredients.some(ing => fromLower.includes(ing));
-    const toInFamily = ingredients.some(ing => toLower.includes(ing));
-    
-    if (fromInFamily && !toInFamily) {
-      // Find which family 'to' belongs to
-      const toFamily = Object.entries(FLAVOR_FAMILIES).find(([_, ings]) => 
-        ings.some(ing => toLower.includes(ing))
-      )?.[0];
-      
-      if (toFamily && toFamily !== family) {
-        return { valid: false, reason: `Cannot substitute ${family} (${from}) with ${toFamily} (${to})` };
-      }
+    if (ingredients.some(ing => fromLower.includes(ing))) {
+      fromFamily = family;
+    }
+    if (ingredients.some(ing => toLower.includes(ing))) {
+      toFamily = family;
+    }
+  }
+  
+  // If both ingredients belong to flavor families and they're different, reject
+  if (fromFamily && toFamily && fromFamily !== toFamily) {
+    return { valid: false, reason: `Cannot substitute ${fromFamily} (${from}) with ${toFamily} (${to})` };
+  }
+  
+  // Specific forbidden substitutions based on user examples
+  const forbiddenPairs = [
+    ['lager', 'sparkling water'],
+    ['kahlúa', 'crème de cacao'],
+    ['crème de cacao', 'kahlúa'], 
+    ['st-germain', 'chartreuse'],
+    ['sambuca', 'maraschino'],
+    ['maraschino', 'sambuca'],
+    ['champagne', 'sparkling water'],
+    ['wine', 'beer'],
+    ['beer', 'wine']
+  ];
+  
+  for (const [forbidden1, forbidden2] of forbiddenPairs) {
+    if (fromLower.includes(forbidden1) && toLower.includes(forbidden2)) {
+      return { valid: false, reason: `Forbidden substitution: ${from} → ${to}` };
     }
   }
   
@@ -654,7 +674,7 @@ export function applyTwists(
   ai: TwistResp,
   candidates: { recipe: RecipeSpec; missing: string[] }[],
   inventory: Set<string>,
-  minConfidence = 0.6
+  minConfidence = 0.7
 ) {
   const byName = new Map(candidates.map(c => [c.recipe.name, c]));
   const out: ReturnType<typeof toUICocktail>[] = [];
