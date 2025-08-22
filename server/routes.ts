@@ -139,9 +139,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const matches = recipeLibrary.findExactMatches(inventory.ingredients);
       console.log(`✅ Found ${matches.length} exact matches`);
 
-      // Generate AI twists
-      const twists = await generateTwists(inventory.ingredients, matches);
-      console.log(`🎭 Generated ${twists.length} creative twists`);
+      // Generate AI twists using class-based approach for proper substitutions and tags
+      const twistCandidates = recipeLibrary.findTwistCandidates(inventory.ingredients);
+      console.log(`🔍 Found ${twistCandidates.length} twist candidates`);
+      
+      let twists: any[] = [];
+      if (twistCandidates.length > 0) {
+        const aiTwists = await recipeLibrary.generateTwists(inventory.ingredients, twistCandidates);
+        twists = aiTwists;
+        console.log(`🎭 Generated ${twists.length} creative twists with substitutions and tags`);
+      } else {
+        console.log(`🎭 No twist candidates found, skipping AI twists`);
+        // No fallback - if there are no candidates, there should be no twists
+        twists = [];
+      }
 
       const result: CocktailCategories = {
         exactMatches: matches,

@@ -444,6 +444,36 @@ class RecipeLibrary {
     return validatedTwists;
   }
 
+  /**
+   * Generate AI-powered twists using the substitution-based approach
+   * Returns cocktails with proper tags and substitution highlighting
+   */
+  async generateTwists(userIngredients: string[], candidates: Array<{recipe: Recipe, missing: string[]}>): Promise<any[]> {
+    if (candidates.length === 0) {
+      console.log("🎭 No twist candidates available");
+      return [];
+    }
+
+    console.log(`🎭 GENERATING TWISTS WITH SUBSTITUTIONS 🎭`);
+    console.log(`User ingredients: ${userIngredients.join(", ")}`);
+    console.log(`Twist candidates: ${candidates.map(c => `${c.recipe.name} (missing: ${c.missing.join(', ')})`).join(', ')}`);
+
+    // Use the existing substitution system
+    const { openaiProposeSubs } = await import("./openai");
+    const needs = candidates.map(c => ({ name: c.recipe.name, missing: c.missing }));
+    
+    try {
+      const aiResponse = await openaiProposeSubs(userIngredients, needs);
+      const validatedTwists = this.applyTwists(aiResponse, candidates, new Set(userIngredients), 0.5);
+      
+      console.log(`✅ Generated ${validatedTwists.length} twists with substitutions and tags`);
+      return validatedTwists;
+    } catch (error) {
+      console.error("Error generating substitution-based twists:", error);
+      return [];
+    }
+  }
+
   // Note: All substitution validation now handled by enhanced AI prompts
 }
 
