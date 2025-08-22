@@ -220,14 +220,29 @@ For cocktails that specifically use two different spirits as their defining char
 • NEVER: Sazerac with rye+cognac rinse, substituting rye→cognac → eliminates the whiskey component
 Think: "Does this substitution eliminate a key spirit that defines this cocktail's character?"
 
-COCKTAIL-SPECIFIC CONTEXT RULE:
-Always consider WHY a cocktail exists and what makes it unique before substituting:
-• White Negroni: EXISTS to be clear/white - NEVER use colored ingredients (Aperol→orange, Campari→red)
-• Paper Plane: Balance of bourbon, Aperol, Amaro, lemon - color harmony matters
-• Blood & Sand: Named for its red color - don't use clear substitutions for Cherry Heering
-• Aviation: Should be clear/pale - don't use dark/colored liqueurs
-• Corpse Reviver #2: Classic balance requires clear spirits - avoid colored substitutions
-Think: "Does this substitution respect what makes this specific cocktail special?"
+COCKTAIL-SPECIFIC CONTEXT RULE - INGREDIENT-NAME MATCHING:
+When a cocktail's NAME contains an ingredient, that ingredient is SACRED and defines the cocktail:
+• "Campari Soda" → Campari cannot be substituted with Aperol (becomes "Aperol Soda" - different drink)
+• "Negroni" → Gin, Campari, Sweet Vermouth are the holy trinity - no base substitutions
+• "Manhattan" → Whiskey and Sweet Vermouth define it - substituting either changes the drink fundamentally
+• "Martini" → Gin (or vodka) and Dry Vermouth are essential - not optional
+• "Cuba Libre" → RUM is in the essence (Cuba = rum country) - tequila makes it a different cocktail entirely
+
+VISUAL/COLOR PRESERVATION RULE:
+Consider the cocktail's intended appearance and don't break it:
+• White Negroni: EXISTS to be clear/white - colored ingredients ruin the concept
+• Blood & Sand: Named for red color - clear substitutions eliminate its identity
+• Paper Plane: Color balance of amber bourbon + orange Aperol - don't break the visual
+• Aviation: Should remain clear/pale - dark liqueurs ruin the aesthetic
+Think: "Does this substitution dramatically change how the cocktail looks?"
+
+FLAVOR PROFILE LOGIC:
+Stay within logical flavor families and don't cross major boundaries:
+• Citrus Family: Lemon ≈ Lime (both tart citrus) BUT Lemon ≠ Grapefruit (bitter vs tart)
+• Sweet vs Flavored: Simple Syrup ≠ Grenadine (plain sweet vs pomegranate flavored)
+• Bitter Aperitifs: Campari ≈ Aperol (both Italian bitters) BUT consider intensity differences
+• Amari: Stay within similar bitterness/sweetness levels - don't go herbal→fruity
+Think: "Would these ingredients behave similarly in the cocktail's flavor balance?"
 
 FUNDAMENTAL BOUNDARIES - NEVER CROSS THESE:
 • Alcoholic ingredients → ONLY alcoholic substitutions (vodka≠tonic water)
@@ -251,12 +266,14 @@ ABSOLUTELY FORBIDDEN SWAPS - NEVER DO THESE (EXAMPLES, NOT EXHAUSTIVE):
 • NEVER: Spirit consolidation in dual-spirit cocktails (vodka→gin in Vesper, rum→vodka in Long Island Iced Tea)
 • NEVER: Context-breaking color swaps (Aperol in White Negroni→orange drink, clear liqueur in Blood & Sand→loses red color)
 • NEVER: sambuca ↔ absinthe (different strength: 38% vs 70% ABV, sambuca is sweet anise, absinthe is bitter wormwood)
-• NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different)
-• NEVER: orange juice ↔ ruby red grapefruit juice (orange is sweet, grapefruit is bitter - opposite flavors)
+• NEVER: lemon juice ↔ grapefruit juice (lemon is tart/bright, grapefruit is bitter/complex - completely different flavor profiles)
+• NEVER: orange juice ↔ grapefruit juice (orange is sweet, grapefruit is bitter - opposite flavors)
+• NEVER: juice ↔ syrup (orange juice≠simple syrup, different functions: fruit flavor vs sweetening)
 • NEVER: orange juice ↔ pineapple juice (orange is citrus, pineapple is tropical fruit - different families)
 • NEVER: scotch ↔ cognac (scotch is grain whiskey, cognac is grape brandy - different base ingredients)
 • NEVER: elderflower ↔ orange (St-Germain≠Cointreau, floral vs citrus - nothing in common)
-• NEVER: grenadine ↔ simple syrup (pomegranate flavor vs plain sweet)
+• NEVER: grenadine ↔ simple syrup (pomegranate flavor vs plain sweet - different functions)
+• NEVER: sweet vermouth ↔ bianco vermouth (red/dark vs clear - changes cocktail color and visual identity)
 • NEVER: champagne ↔ white wine (sparkling vs flat - different textures)
 • NEVER: coffee liqueur ↔ fruit liqueur (Kahlúa≠maraschino, coffee vs fruit)
 • NEVER: ginger beer ↔ tonic water (ginger spice vs quinine bitter)
@@ -291,11 +308,13 @@ Before scoring ANY substitution, check the ABSOLUTELY FORBIDDEN list first.
 
 MANDATORY PRE-SCORING CHECKLIST:
 Before assigning ANY confidence score, ask these questions:
-1. Is this a base spirit swap in a simple 2-3 ingredient cocktail? → Confidence 0.3
-2. Does this consolidate/eliminate spirits in a dual-spirit cocktail? → Confidence 0.3
-3. Does this break the cocktail's color/visual identity? → Confidence 0.3  
-4. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
-5. Does this fundamentally change what the cocktail is? → Confidence 0.3
+1. Is the ingredient I'm substituting mentioned in the cocktail's NAME? → Confidence 0.3
+2. Is this a base spirit swap in a simple 2-3 ingredient cocktail? → Confidence 0.3
+3. Does this consolidate/eliminate spirits in a dual-spirit cocktail? → Confidence 0.3
+4. Does this break the cocktail's color/visual identity? → Confidence 0.3  
+5. Are these ingredients in completely different flavor families (juice↔syrup, citrus↔bitter)? → Confidence 0.3
+6. Is this in the ABSOLUTELY FORBIDDEN list? → Confidence 0.3
+7. Does this fundamentally change what the cocktail is? → Confidence 0.3
 Only if ALL answers are "NO", then proceed with normal confidence scoring.
 
 THINK LIKE A HOME BARTENDER:
