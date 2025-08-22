@@ -173,9 +173,9 @@ export async function openaiProposeSubs(
   
   // STAGE 1: Process more batches for full alphabet coverage
   // STAGE 2: Will filter best candidates in applyTwists()
-  // Balanced optimization - process 8 batches for good coverage and speed
-  const maxBatches = Math.min(8, batches.length); // Process 8 batches for balance
-  console.log(`🎯 Speed optimized: Processing ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) for quality and speed balance`);
+  // Restore full coverage with parallel processing for speed
+  const maxBatches = Math.min(20, batches.length); // Process up to 20 batches for full coverage
+  console.log(`🎯 Full coverage: Processing ${maxBatches} batches (up to ${maxBatches * BATCH_SIZE} recipes) with parallel processing for speed`);
   
   // Process batches in parallel for 3x speed improvement
   const batchPromises = [];
@@ -408,7 +408,7 @@ CRITICAL RULES - MUST FOLLOW:
 - RESPECT ALCOHOL/NON-ALCOHOL BOUNDARIES: Never substitute champagne→sparkling water, vodka→coffee, etc.
 - STAY WITHIN CATEGORIES: spirits→spirits, liqueurs→similar liqueurs, wines→wines
 - AVOID TERRIBLE MATCHES: tequila≠apple brandy, elderflower≠apricot, lime≠blackberry
-- Use confidence 0.6+ for good matches, 0.5-0.6 for acceptable matches, 0.3-0.4 for poor/cross-category matches
+- Use confidence 0.7+ for good matches, 0.6-0.7 for acceptable matches, 0.3-0.5 for poor/cross-category matches
 - If no reasonable substitution exists, use confidence 0.3 and explain the poor match
 - Be more generous with confidence scores - home bartenders are practical and flexible
 - Examples of GOOD substitutions: Lillet Blanc→Cocchi Americano, Aperol→Campari, Bourbon→Scotch Whisky, Vodka→Gin
