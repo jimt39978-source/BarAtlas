@@ -478,5 +478,21 @@
       "note": "both orange liqueurs, similar sweet citrus character",
       "context": "Auto-learned from Derby recipe"
     }
+  ],
+  "Triple Sec": [
+    {
+      "using": "Cointreau",
+      "confidence": 0.8,
+      "note": "both orange liqueurs, similar flavor profile",
+      "context": "Auto-learned from Long Island Iced Tea recipe"
+    }
+  ],
+  "Sparkling Wine": [
+    {
+      "using": "Prosecco",
+      "confidence": 0.8,
+      "note": "both sparkling wines, similar function",
+      "context": "Auto-learned from Aperol Spritz recipe"
+    }
   ]
 }

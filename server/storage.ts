@@ -56,19 +56,43 @@ export class MemStorage implements IStorage {
       const csvPath = join(process.cwd(), "attached_assets", "bar_inventory_catalog_1755722042713.csv");
       let csvContent = readFileSync(csvPath, "utf-8");
       
-      // Fix text encoding issues in CSV content (same as recipe library fix)
+      // Apply the same comprehensive encoding fixes to CSV content
       csvContent = csvContent
-        .replace(/\uFFFD/g, "'")  // Fix Unicode replacement character (likely apostrophes)
-        .replace(/'/g, "'")       // Fix corrupted apostrophes
+        // Unicode replacement character
+        .replace(/\uFFFD/g, '-')
+        // Smart apostrophes and quotes
         .replace(/'/g, "'")
-        .replace(/"/g, '"')       // Fix corrupted smart quotes
+        .replace(/'/g, "'")
         .replace(/"/g, '"')
-        .replace(/…/g, '...')     // Fix corrupted ellipsis
-        .replace(/–/g, '-')       // Fix en-dash
-        .replace(/—/g, '-')       // Fix em-dash
-        // Fix line break issues within CSV fields
-        .replace(/Pimm\ns No\. 1/g, "Pimm's No. 1")  // Specific fix for Pimm's
-        .replace(/Cr\nme de /g, "Crème de ");          // Fix other broken accented words
+        .replace(/"/g, '"')
+        // Special characters
+        .replace(/…/g, '...')
+        .replace(/–/g, '-')
+        .replace(/—/g, '-')
+        .replace(/â€™/g, "'")     // Another encoding for apostrophe
+        .replace(/â€œ/g, '"')     // Another encoding for left quote
+        .replace(/â€\u009d/g, '"') // Another encoding for right quote
+        .replace(/Ã¢â‚¬â„¢/g, "'") // Yet another apostrophe encoding
+        .replace(/Ã¢â‚¬Å"/g, '"')  // Left quote encoding
+        .replace(/Ã¢â‚¬\u009d/g, '"') // Right quote encoding
+        .replace(/Ã¨/g, 'è')      // Fix accented characters
+        .replace(/Ã©/g, 'é')
+        .replace(/Ã¡/g, 'á')
+        .replace(/Ã­/g, 'í')
+        .replace(/Ã³/g, 'ó')
+        .replace(/Ãº/g, 'ú')
+        .replace(/Ã±/g, 'ñ')
+        .replace(/Ã¤/g, 'ä')
+        .replace(/Ã¶/g, 'ö')
+        .replace(/Ã¼/g, 'ü')
+        .replace(/Ã§/g, 'ç')
+        // Fix any remaining encoded characters
+        .replace(/BÃ©nÃ©dictine/g, 'Bénédictine')
+        .replace(/CrÃ¨me/g, 'Crème')
+        .replace(/Ã\u0080/g, 'À')
+        .replace(/Ã\u0081/g, 'Á')
+        .replace(/Ã\u0082/g, 'Â')
+        .replace(/Ã\u0083/g, 'Ã');
       
       console.log("🔧 Applied text encoding fixes to ingredients CSV");
       const lines = csvContent.split("\n").slice(1); // Skip header

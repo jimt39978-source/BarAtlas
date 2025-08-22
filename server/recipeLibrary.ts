@@ -16,16 +16,43 @@ class RecipeLibrary {
       const recipePath = join(process.cwd(), "attached_assets", "recipes_library_1755823841460.json");
       let rawFileContent = readFileSync(recipePath, "utf-8");
       
-      // Fix encoding issues in the raw file content before JSON parsing
+      // Comprehensive fix for all encoding issues
       rawFileContent = rawFileContent
-        .replace(/\uFFFD/g, '-')  // Fix Unicode replacement character (�)
-        .replace(/'/g, "'")       // Fix corrupted apostrophes
+        // Unicode replacement character
+        .replace(/\uFFFD/g, '-')
+        // Smart apostrophes and quotes
         .replace(/'/g, "'")
-        .replace(/"/g, '"')       // Fix corrupted smart quotes
+        .replace(/'/g, "'")
         .replace(/"/g, '"')
-        .replace(/…/g, '...')     // Fix corrupted ellipsis
-        .replace(/–/g, '-')       // Fix en-dash (but not in JSON numbers)
-        .replace(/—/g, '-');      // Fix em-dash (but not in JSON numbers)
+        .replace(/"/g, '"')
+        // Special characters
+        .replace(/…/g, '...')
+        .replace(/–/g, '-')
+        .replace(/—/g, '-')
+        .replace(/â€™/g, "'")     // Another encoding for apostrophe
+        .replace(/â€œ/g, '"')     // Another encoding for left quote
+        .replace(/â€\u009d/g, '"') // Another encoding for right quote
+        .replace(/Ã¢â‚¬â„¢/g, "'") // Yet another apostrophe encoding
+        .replace(/Ã¢â‚¬Å"/g, '"')  // Left quote encoding
+        .replace(/Ã¢â‚¬\u009d/g, '"') // Right quote encoding
+        .replace(/Ã¨/g, 'è')      // Fix accented characters
+        .replace(/Ã©/g, 'é')
+        .replace(/Ã¡/g, 'á')
+        .replace(/Ã­/g, 'í')
+        .replace(/Ã³/g, 'ó')
+        .replace(/Ãº/g, 'ú')
+        .replace(/Ã±/g, 'ñ')
+        .replace(/Ã¤/g, 'ä')
+        .replace(/Ã¶/g, 'ö')
+        .replace(/Ã¼/g, 'ü')
+        .replace(/Ã§/g, 'ç')
+        // Fix any remaining encoded characters
+        .replace(/BÃ©nÃ©dictine/g, 'Bénédictine')
+        .replace(/CrÃ¨me/g, 'Crème')
+        .replace(/Ã\u0080/g, 'À')
+        .replace(/Ã\u0081/g, 'Á')
+        .replace(/Ã\u0082/g, 'Â')
+        .replace(/Ã\u0083/g, 'Ã');
       
       console.log("🔧 Applied text encoding fixes to recipe data");
       

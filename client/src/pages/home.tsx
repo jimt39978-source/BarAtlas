@@ -67,10 +67,17 @@ export default function Home() {
 
   // Toggle recipe expansion
   const toggleRecipe = (recipeId: string) => {
-    setExpandedRecipes(prev => ({
-      ...prev,
-      [recipeId]: !prev[recipeId]
-    }));
+    setExpandedRecipes(prev => {
+      const isCurrentlyExpanded = prev[recipeId];
+      if (isCurrentlyExpanded) {
+        // If clicking on an expanded card, just close it
+        const { [recipeId]: _, ...rest } = prev;
+        return rest;
+      } else {
+        // If clicking on a collapsed card, close all others and open this one
+        return { [recipeId]: true };
+      }
+    });
   };
 
   // Clear expanded recipes when cocktails change
