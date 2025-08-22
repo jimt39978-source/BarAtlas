@@ -450,9 +450,9 @@ export default function Home() {
         </main>
 
         {/* How It Works Section */}
-        <section className="px-6 pb-8">
+        <section className="px-6 pb-4">
           <div className="max-w-4xl mx-auto w-full">
-            <h3 className="text-2xl font-semibold text-cream mb-6 text-center">How It Works</h3>
+            <h3 className="text-2xl font-semibold text-cream mb-4 text-center">How It Works</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Step 1 */}
               <Card className="p-3 stock-card animate-fade-in">
@@ -489,9 +489,9 @@ export default function Home() {
         </section>
 
         {/* Why Bar Atlas Section */}
-        <section className="px-6 pb-8">
+        <section className="px-6 pb-4">
           <div className="max-w-4xl mx-auto w-full">
-            <h3 className="text-2xl font-semibold text-cream mb-6 text-center">Why Bar Atlas?</h3>
+            <h3 className="text-2xl font-semibold text-cream mb-4 text-center">Why Bar Atlas?</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Card className="p-3 stock-card animate-fade-in">
                 <div className="text-center">
@@ -527,13 +527,13 @@ export default function Home() {
 
 
         {/* CTA Section */}
-        <section className="px-6 pb-8">
+        <section className="px-6 pb-4">
           <div className="max-w-md mx-auto w-full">
             <Card className="p-4 stock-card text-center animate-fade-in">
               <h2 className="text-2xl font-semibold text-cream mb-2">
                 Master the Moment.
               </h2>
-              <p className="text-lg text-muted mb-4">
+              <p className="text-lg text-muted mb-3">
                 Start with Bar Atlas and turn every pour into a perfect experience.
               </p>
               <Button
@@ -548,7 +548,7 @@ export default function Home() {
         </section>
 
         {/* Footer */}
-        <footer className="px-6 py-4 text-center">
+        <footer className="px-6 py-3 text-center">
           <p className="text-cream/50 text-sm">© 2025 Bar Atlas. Craft your legacy, one cocktail at a time.</p>
         </footer>
       </div>
