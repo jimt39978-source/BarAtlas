@@ -13,7 +13,7 @@ import type { Ingredient, CocktailCategories, SavedBar } from "@shared/schema";
 import { ScanBarCard } from "@/components/ScanBarCard";
 import { BuyUsACocktailButton } from "@/components/BuyUsACocktailButton";
 
-type View = "landing" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
+type View = "landing" | "setup" | "ingredients" | "subtype-selection" | "item-selection" | "cocktails";
 type IngredientsByType = Record<string, Record<string, Ingredient[]>>;
 
 export default function Home() {
@@ -439,7 +439,7 @@ export default function Home() {
             {/* Centered Button */}
             <div className="flex justify-center">
               <Button
-                onClick={() => setCurrentView("ingredients")}
+                onClick={() => setCurrentView("setup")}
                 className="px-8 py-3 bourbon-button animate-fade-in"
                 data-testid="button-begin-journey"
               >
@@ -537,7 +537,7 @@ export default function Home() {
                 Start with Bar Atlas and turn every pour into a perfect experience.
               </p>
               <Button
-                onClick={() => setCurrentView("ingredients")}
+                onClick={() => setCurrentView("setup")}
                 className="w-full bourbon-button"
                 data-testid="button-get-started"
               >
@@ -555,8 +555,8 @@ export default function Home() {
     );
   }
 
-  // Ingredients Setup Page View (only show if no ingredients)
-  if (currentView === "ingredients" && userIngredients.length === 0) {
+  // Ingredients Setup Page View (Welcome to your home bar)
+  if (currentView === "setup") {
     return (
       <div className="min-h-screen flex flex-col dim-lighting">
         {/* Header */}
