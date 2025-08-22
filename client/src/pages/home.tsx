@@ -455,38 +455,38 @@ export default function Home() {
             <h3 className="text-2xl font-semibold text-cream mb-6 text-center">How It Works</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Step 1 */}
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-3 border border-brass/50">
-                    <Camera className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                    <Camera className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">Scan Your Bar</h4>
-                    <p className="text-sm text-muted-foreground">Scan bottles or add ingredients manually.</p>
+                    <h4 className="text-lg font-semibold">Scan Your Bar</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">Scan bottles or add ingredients manually.</p>
                   </div>
                 </div>
               </Card>
               {/* Step 2 */}
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-3 border border-brass/50">
-                    <Sparkles className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                    <Sparkles className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">Discover Cocktails</h4>
-                    <p className="text-sm text-muted-foreground">Get AI-powered classic and creative suggestions.</p>
+                    <h4 className="text-lg font-semibold">Discover Cocktails</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">Get AI-powered classic and creative suggestions.</p>
                   </div>
                 </div>
               </Card>
               {/* Step 3 */}
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-3 border border-brass/50">
-                    <Wine className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                    <Wine className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">Create & Enjoy</h4>
-                    <p className="text-sm text-muted-foreground">Follow step-by-step instructions to craft.</p>
+                    <h4 className="text-lg font-semibold">Create & Enjoy</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">Follow step-by-step instructions to craft.</p>
                   </div>
                 </div>
               </Card>
@@ -499,36 +499,36 @@ export default function Home() {
           <div className="max-w-4xl mx-auto w-full">
             <h3 className="text-2xl font-semibold text-cream mb-6 text-center">Why Bar Atlas?</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-3">
-                    <Package className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-2">
+                    <Package className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">Your Bar, Your Rules</h4>
-                    <p className="text-sm text-muted-foreground">Perfectly tailored suggestions based on your unique collection.</p>
+                    <h4 className="text-lg font-semibold">Your Bar, Your Rules</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">Perfectly tailored suggestions based on your unique collection.</p>
                   </div>
                 </div>
               </Card>
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-3">
-                    <Brain className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-2">
+                    <Brain className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">AI-Powered Alchemy</h4>
-                    <p className="text-sm text-muted-foreground">Sophisticated twists and intelligent ingredient swaps.</p>
+                    <h4 className="text-lg font-semibold">AI-Powered Alchemy</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">Sophisticated twists and intelligent ingredient swaps.</p>
                   </div>
                 </div>
               </Card>
-              <Card className="p-4 stock-card animate-fade-in">
+              <Card className="p-3 stock-card animate-fade-in">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-3">
-                    <BookOpen className="w-5 h-5 text-brass" />
+                  <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mb-2">
+                    <BookOpen className="w-4 h-4 text-brass" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-cream mb-1">Curated Library</h4>
-                    <p className="text-sm text-muted-foreground">221+ classic and contemporary cocktail recipes.</p>
+                    <h4 className="text-lg font-semibold">Curated Library</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">221+ classic and contemporary cocktail recipes.</p>
                   </div>
                 </div>
               </Card>
