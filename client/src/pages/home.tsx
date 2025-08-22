@@ -817,8 +817,30 @@ export default function Home() {
                           onClick={() => toggleRecipe(recipeId)}
                         >
                           <CardTitle className="text-base flex items-center justify-between text-cream">
-                            <div className="flex items-center gap-2">
-                              {cocktail.name}
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span>{cocktail.name}</span>
+                              <div className="flex flex-wrap gap-1">
+                                {cocktail.strength && (
+                                  <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                    {cocktail.strength}
+                                  </span>
+                                )}
+                                {cocktail.base_spirit && (
+                                  <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                    {cocktail.base_spirit}
+                                  </span>
+                                )}
+                                {cocktail.complexity && (
+                                  <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                    {cocktail.complexity}
+                                  </span>
+                                )}
+                                {cocktail.low_calorie === "Yes" && (
+                                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                    Low Cal
+                                  </span>
+                                )}
+                              </div>
                             </div>
                             {isExpanded ? (
                               <ChevronUp className="w-5 h-5 text-brass" />
@@ -928,8 +950,30 @@ export default function Home() {
                           onClick={() => toggleRecipe(recipeId)}
                         >
                           <CardTitle className="text-base flex items-center justify-between text-cream">
-                            <div className="flex items-center gap-2">
-                              {cocktail.name}
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span>{cocktail.name}</span>
+                              <div className="flex flex-wrap gap-1">
+                                {cocktail.strength && (
+                                  <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
+                                    {cocktail.strength}
+                                  </span>
+                                )}
+                                {cocktail.base_spirit && (
+                                  <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
+                                    {cocktail.base_spirit}
+                                  </span>
+                                )}
+                                {cocktail.complexity && (
+                                  <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
+                                    {cocktail.complexity}
+                                  </span>
+                                )}
+                                {cocktail.low_calorie === "Yes" && (
+                                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
+                                    Low Cal
+                                  </span>
+                                )}
+                              </div>
                             </div>
                             {isExpanded ? (
                               <ChevronUp className="w-5 h-5 text-brass" />
