@@ -411,7 +411,7 @@ export default function Home() {
   // Landing Page View
   if (currentView === "landing") {
     return (
-      <div className="min-h-screen flex flex-col dim-lighting">
+      <div className="min-h-screen dim-lighting">
         {/* Header Banner */}
         <header className="forest-panel ambient-shadow relative overflow-hidden pt-8 pb-4">
           <div className="absolute inset-0 ambient-glow opacity-30" />
@@ -424,13 +424,13 @@ export default function Home() {
         </header>
 
         {/* Hero Section */}
-        <main className="py-8 md:py-12 text-center">
-          <div className="max-w-md mx-auto px-6">
-            <h2 className="text-3xl font-semibold text-cream mb-3 animate-fade-in">
+        <main className="py-12 md:py-16 text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-3xl md:text-5xl font-light text-cream mb-4 animate-fade-in">
               Curate Your Cocktails.<br />
-              <span className="font-semibold">Master Your Bar.</span>
+              <span className="font-normal">Master Your Bar.</span>
             </h2>
-            <p className="text-lg text-cream/70 mb-6 animate-fade-in">
+            <p className="text-sm md:text-base max-w-2xl mx-auto mb-6 text-cream/70 animate-fade-in">
               The modern home bartender's companion. Discover, create, and master the art of mixology with the spirits you own.
             </p>
             <Button
@@ -443,67 +443,67 @@ export default function Home() {
         </main>
 
         {/* How It Works Section */}
-        <section className="py-6 md:py-8">
-          <div className="max-w-md mx-auto px-6 text-center">
-            <h3 className="text-lg font-semibold text-cream mb-4">How It Works</h3>
-            <div className="grid grid-cols-3 gap-3 mx-auto">
+        <section className="py-8 md:py-12">
+          <div className="container mx-auto px-4 md:px-6 text-center">
+            <h3 className="text-2xl md:text-3xl font-light text-cream mb-6">How It Works</h3>
+            <div className="grid grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto">
               {/* Step 1 */}
               <div className="flex flex-col items-center animate-fade-in">
-                <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
-                  <Camera className="w-5 h-5 text-brass" />
+                <div className="w-12 h-12 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                  <Camera className="w-6 h-6 text-brass" />
                 </div>
-                <h4 className="text-sm font-semibold text-cream mb-1">Scan Your Bar</h4>
-                <p className="text-xs text-cream/60">Scan bottles or add manually</p>
+                <h4 className="text-sm md:text-lg font-light text-cream mb-1">Scan Your Bar</h4>
+                <p className="text-xs md:text-sm text-cream/60">Scan bottles or add ingredients manually.</p>
               </div>
               {/* Step 2 */}
               <div className="flex flex-col items-center animate-fade-in">
-                <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
-                  <Sparkles className="w-5 h-5 text-brass" />
+                <div className="w-12 h-12 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                  <Sparkles className="w-6 h-6 text-brass" />
                 </div>
-                <h4 className="text-sm font-semibold text-cream mb-1">Discover Cocktails</h4>
-                <p className="text-xs text-cream/60">AI-powered suggestions</p>
+                <h4 className="text-sm md:text-lg font-light text-cream mb-1">Discover Cocktails</h4>
+                <p className="text-xs md:text-sm text-cream/60">Get AI-powered classic and creative suggestions.</p>
               </div>
               {/* Step 3 */}
               <div className="flex flex-col items-center animate-fade-in">
-                <div className="w-10 h-10 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
-                  <Wine className="w-5 h-5 text-brass" />
+                <div className="w-12 h-12 rounded-full bg-hunter-green/20 flex items-center justify-center mb-2 border border-brass/50">
+                  <Wine className="w-6 h-6 text-brass" />
                 </div>
-                <h4 className="text-sm font-semibold text-cream mb-1">Create & Enjoy</h4>
-                <p className="text-xs text-cream/60">Follow step-by-step guides</p>
+                <h4 className="text-sm md:text-lg font-light text-cream mb-1">Create & Enjoy</h4>
+                <p className="text-xs md:text-sm text-cream/60">Follow step-by-step instructions to craft.</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Value Proposition Section */}
-        <section className="bg-hunter-green/10 backdrop-blur-sm py-6 md:py-8 rounded-t-3xl border-t border-cream/10">
-          <div className="max-w-md mx-auto px-6">
-            <div className="grid gap-3">
-              <div className="flex items-start bg-cream/5 p-3 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
-                <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
-                  <Package className="w-4 h-4 text-brass" />
+        <section className="bg-hunter-green/10 backdrop-blur-sm py-8 md:py-12 rounded-t-3xl border-t border-cream/10">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              <div className="flex items-start bg-cream/5 p-4 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
+                  <Package className="w-5 h-5 text-brass" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-cream mb-1">Your Bar, Your Rules</h3>
-                  <p className="text-xs text-cream/60">Perfectly tailored suggestions based on your unique collection.</p>
+                  <h3 className="text-base md:text-lg font-light text-cream mb-1">Your Bar, Your Rules</h3>
+                  <p className="text-xs md:text-sm text-cream/60">Perfectly tailored suggestions based on your unique collection.</p>
                 </div>
               </div>
-              <div className="flex items-start bg-cream/5 p-3 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
-                <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
-                  <Brain className="w-4 h-4 text-brass" />
+              <div className="flex items-start bg-cream/5 p-4 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
+                  <Brain className="w-5 h-5 text-brass" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-cream mb-1">AI-Powered Alchemy</h3>
-                  <p className="text-xs text-cream/60">Sophisticated twists and intelligent ingredient swaps.</p>
+                  <h3 className="text-base md:text-lg font-light text-cream mb-1">AI-Powered Alchemy</h3>
+                  <p className="text-xs md:text-sm text-cream/60">Sophisticated twists and intelligent ingredient swaps.</p>
                 </div>
               </div>
-              <div className="flex items-start bg-cream/5 p-3 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
-                <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
-                  <BookOpen className="w-4 h-4 text-brass" />
+              <div className="flex items-start bg-cream/5 p-4 rounded-xl border border-cream/10 shadow-lg backdrop-blur-sm animate-fade-in">
+                <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-hunter-green/20 border border-brass/50 mr-3">
+                  <BookOpen className="w-5 h-5 text-brass" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-cream mb-1">Curated Library</h3>
-                  <p className="text-xs text-cream/60">221+ classic and contemporary cocktail recipes.</p>
+                  <h3 className="text-base md:text-lg font-light text-cream mb-1">Curated Library</h3>
+                  <p className="text-xs md:text-sm text-cream/60">221+ classic and contemporary cocktail recipes.</p>
                 </div>
               </div>
             </div>
@@ -511,12 +511,12 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-6 md:py-8 text-center">
-          <div className="max-w-md mx-auto px-6">
-            <h2 className="text-lg font-semibold text-cream mb-2">
+        <section className="py-8 md:py-12 text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-2xl md:text-3xl font-normal text-cream mb-2">
               Master the Moment.
             </h2>
-            <p className="text-sm text-cream/70 mb-4">
+            <p className="text-sm md:text-base max-w-2xl mx-auto mb-4 text-cream/70">
               Start with Bar Atlas and turn every pour into a perfect experience.
             </p>
             <Button
@@ -528,9 +528,12 @@ export default function Home() {
           </div>
         </section>
 
-
-
-
+        {/* Footer */}
+        <footer className="bg-hunter-green/20 backdrop-blur-sm py-4 text-center rounded-t-xl">
+          <div className="container mx-auto px-4 md:px-6">
+            <p className="text-cream/50 text-xs">© 2025 Bar Atlas. Craft your legacy, one cocktail at a time.</p>
+          </div>
+        </footer>
       </div>
     );
   }
