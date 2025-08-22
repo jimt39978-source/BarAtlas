@@ -819,7 +819,6 @@ export default function Home() {
                           <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2">
                               {cocktail.name}
-                              <span className="text-xs bg-brass text-burgundy px-2 py-1 rounded-full font-medium">Classic</span>
                             </div>
                             {isExpanded ? (
                               <ChevronUp className="w-5 h-5 text-brass" />
@@ -931,7 +930,6 @@ export default function Home() {
                           <CardTitle className="text-base flex items-center justify-between text-cream">
                             <div className="flex items-center gap-2">
                               {cocktail.name}
-                              <span className="text-xs bg-burgundy text-brass px-2 py-1 rounded-full font-medium">AI Twist</span>
                             </div>
                             {isExpanded ? (
                               <ChevronUp className="w-5 h-5 text-brass" />
