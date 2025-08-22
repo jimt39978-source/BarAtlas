@@ -245,32 +245,69 @@ class RecipeLibrary {
       );
 
       if (hasAllRequired) {
-        // Pre-build cocktail object efficiently
+        // Helper function to fix character encoding
+        const fixEncoding = (text: string): string => {
+          if (!text) return text;
+          return text
+            .replace(/\uFFFD/g, '-')
+            .replace(/'/g, "'")
+            .replace(/'/g, "'")
+            .replace(/"/g, '"')
+            .replace(/"/g, '"')
+            .replace(/…/g, '...')
+            .replace(/–/g, '-')
+            .replace(/—/g, '-')
+            .replace(/â€™/g, "'")
+            .replace(/â€œ/g, '"')
+            .replace(/â€\u009d/g, '"')
+            .replace(/Ã¢â‚¬â„¢/g, "'")
+            .replace(/Ã¢â‚¬Å"/g, '"')
+            .replace(/Ã¢â‚¬\u009d/g, '"')
+            .replace(/Ã¨/g, 'è')
+            .replace(/Ã©/g, 'é')
+            .replace(/Ã¡/g, 'á')
+            .replace(/Ã­/g, 'í')
+            .replace(/Ã³/g, 'ó')
+            .replace(/Ãº/g, 'ú')
+            .replace(/Ã±/g, 'ñ')
+            .replace(/Ã¤/g, 'ä')
+            .replace(/Ã¶/g, 'ö')
+            .replace(/Ã¼/g, 'ü')
+            .replace(/Ã§/g, 'ç')
+            .replace(/BÃ©nÃ©dictine/g, 'Bénédictine')
+            .replace(/CrÃ¨me/g, 'Crème')
+            .replace(/Ã\u0080/g, 'À')
+            .replace(/Ã\u0081/g, 'Á')
+            .replace(/Ã\u0082/g, 'Â')
+            .replace(/Ã\u0083/g, 'Ã');
+        };
+
+        // Pre-build cocktail object efficiently with encoding fixes
         const cocktail: Cocktail = {
-          name: recipe.name,
+          name: fixEncoding(recipe.name),
           ingredients: recipe.ingredients
             .filter(ing => ing.role !== "garnish") // Exclude garnish from ingredients list
             .map(ing => ({
-              ingredient: ing.name,
+              ingredient: fixEncoding(ing.name),
               amount: ing.amount.toString(),
               unit: ing.unit
             })),
-          instructions: recipe.steps,
-          glassware: recipe.glass,
+          instructions: recipe.steps.map(step => fixEncoding(step)),
+          glassware: fixEncoding(recipe.glass),
           source: "exact",
-          notes: `Ice: ${recipe.ice}.`,
-          // New tag structure
-          strength: recipe.strength,
-          base_spirit: recipe.base_spirit,
-          flavor_palette: recipe.flavor_palette,
-          complexity: recipe.complexity,
+          notes: `Ice: ${fixEncoding(recipe.ice)}.`,
+          // New tag structure with encoding fixes
+          strength: fixEncoding(recipe.strength || ""),
+          base_spirit: fixEncoding(recipe.base_spirit || ""),
+          flavor_palette: fixEncoding(recipe.flavor_palette || ""),
+          complexity: fixEncoding(recipe.complexity || ""),
           low_calorie: recipe.low_calorie
         };
 
-        // Efficiently find garnish (avoid multiple loops)
+        // Efficiently find garnish (avoid multiple loops) with encoding fix
         const garnish = recipe.ingredients.find(ing => ing.role === "garnish");
         if (garnish) {
-          cocktail.garnish = `${garnish.name}${garnish.optional ? " (optional)" : ""}`;
+          cocktail.garnish = `${fixEncoding(garnish.name)}${garnish.optional ? " (optional)" : ""}`;
         }
 
         exactMatches.push(cocktail);
@@ -558,15 +595,56 @@ export function loadRecipes(): RecipeSpec[] {
 
 // Small helper to build UI shape your schema expects
 export function toUICocktail(r: RecipeSpec, source: "exact"|"twist", notes = "") {
+  // Helper function to fix character encoding
+  const fixEncoding = (text: string): string => {
+    if (!text) return text;
+    return text
+      .replace(/\uFFFD/g, '-')
+      .replace(/'/g, "'")
+      .replace(/'/g, "'")
+      .replace(/"/g, '"')
+      .replace(/"/g, '"')
+      .replace(/…/g, '...')
+      .replace(/–/g, '-')
+      .replace(/—/g, '-')
+      .replace(/â€™/g, "'")
+      .replace(/â€œ/g, '"')
+      .replace(/â€\u009d/g, '"')
+      .replace(/Ã¢â‚¬â„¢/g, "'")
+      .replace(/Ã¢â‚¬Å"/g, '"')
+      .replace(/Ã¢â‚¬\u009d/g, '"')
+      .replace(/Ã¨/g, 'è')
+      .replace(/Ã©/g, 'é')
+      .replace(/Ã¡/g, 'á')
+      .replace(/Ã­/g, 'í')
+      .replace(/Ã³/g, 'ó')
+      .replace(/Ãº/g, 'ú')
+      .replace(/Ã±/g, 'ñ')
+      .replace(/Ã¤/g, 'ä')
+      .replace(/Ã¶/g, 'ö')
+      .replace(/Ã¼/g, 'ü')
+      .replace(/Ã§/g, 'ç')
+      .replace(/BÃ©nÃ©dictine/g, 'Bénédictine')
+      .replace(/CrÃ¨me/g, 'Crème')
+      .replace(/Ã\u0080/g, 'À')
+      .replace(/Ã\u0081/g, 'Á')
+      .replace(/Ã\u0082/g, 'Â')
+      .replace(/Ã\u0083/g, 'Ã');
+  };
+
   return {
-    name: r.name,
+    name: fixEncoding(r.name),
     ingredients: r.ingredients
       .filter(i => i.role !== "garnish") // Exclude garnish from ingredients list
-      .map(i => ({ ingredient: i.name, amount: String(i.amount), unit: i.unit })),
-    instructions: r.steps,
-    notes,
-    glassware: r.glass,
-    garnish: r.ingredients.find(i => i.role === "garnish")?.name ?? "",
+      .map(i => ({ 
+        ingredient: fixEncoding(i.name), 
+        amount: String(i.amount), 
+        unit: i.unit 
+      })),
+    instructions: r.steps.map(step => fixEncoding(step)),
+    notes: fixEncoding(notes),
+    glassware: fixEncoding(r.glass),
+    garnish: fixEncoding(r.ingredients.find(i => i.role === "garnish")?.name ?? ""),
     tags: r.tags,
     source
   };

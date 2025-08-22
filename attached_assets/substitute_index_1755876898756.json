@@ -31,6 +31,12 @@
       "confidence": 0.75,
       "note": "Milder, works in bold recipes",
       "context": "Complex or spicy recipes"
+    },
+    {
+      "using": "Scotch Whisky (Single Malt)",
+      "confidence": 0.8,
+      "note": "both whiskeys, similar flavor profile",
+      "context": "Auto-learned from Little Italy recipe"
     }
   ],
   "London Dry Gin": [
@@ -493,6 +499,14 @@
       "confidence": 0.8,
       "note": "both sparkling wines, similar function",
       "context": "Auto-learned from Aperol Spritz recipe"
+    }
+  ],
+  "Lillet Rouge": [
+    {
+      "using": "Sweet Vermouth (Rosso)",
+      "confidence": 0.8,
+      "note": "both sweet red fortified wines, similar flavor profile",
+      "context": "Auto-learned from La Louche recipe"
     }
   ]
 }
