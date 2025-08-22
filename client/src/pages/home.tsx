@@ -1055,18 +1055,6 @@ export default function Home() {
               )}
             </Card>
             
-            {/* Total Count */}
-            <div className="text-center">
-              <p className="text-lg text-cream font-medium">
-                We found a total of <span className="text-brass font-bold">{filterCocktails(cocktails.exactMatches).length + filterCocktails(cocktails.twists).length}</span> cocktails possible with your ingredients
-                {(selectedBaseSpirits.size > 0 || selectedFlavors.size > 0 || selectedDifficulty.size > 0 || showLowCalorieOnly) && (
-                  <span className="text-muted text-base ml-2">
-                    (filtered from {cocktails.exactMatches.length + cocktails.twists.length} total)
-                  </span>
-                )}
-              </p>
-            </div>
-            
             {/* Exact Matches */}
             {filterCocktails(cocktails.exactMatches).length > 0 && (
               <div>
