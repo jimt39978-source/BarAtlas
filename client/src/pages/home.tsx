@@ -949,7 +949,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-medium mb-2 text-brass text-base">Base Spirit</h4>
                       <div className="space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
-                        {baseSpirits.map((spirit: string) => (
+                        {baseSpirits.map((spirit: string | undefined) => spirit ? (
                           <label key={spirit} className="flex items-center space-x-2 cursor-pointer group">
                             <div className="relative">
                               <input
@@ -970,7 +970,7 @@ export default function Home() {
                             </div>
                             <span className="text-sm text-cream">{spirit}</span>
                           </label>
-                        ))}
+                        ) : null)}
                       </div>
                     </div>
 
@@ -1007,7 +1007,7 @@ export default function Home() {
                     <div>
                       <h4 className="font-medium mb-2 text-brass text-base">Difficulty</h4>
                       <div className="space-y-1">
-                        {difficulties.map((difficulty: string) => (
+                        {difficulties.map((difficulty: string | undefined) => difficulty ? (
                           <label key={difficulty} className="flex items-center space-x-2 cursor-pointer group">
                             <div className="relative">
                               <input
@@ -1028,7 +1028,7 @@ export default function Home() {
                             </div>
                             <span className="text-sm text-cream">{difficulty}</span>
                           </label>
-                        ))}
+                        ) : null)}
                       </div>
                     </div>
                   </div>
@@ -1039,7 +1039,7 @@ export default function Home() {
                       <button
                         onClick={() => setShowLowCalorieOnly(!showLowCalorieOnly)}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2 ${
-                          showLowCalorieOnly ? 'bg-amber-600' : 'bg-gray-600'
+                          showLowCalorieOnly ? 'bg-amber-700' : 'bg-gray-600'
                         }`}
                       >
                         <span
@@ -1127,35 +1127,12 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
-                            {/* New Tag System */}
-                            <div className="flex flex-wrap gap-2 mb-3">
-                              {cocktail.strength && (
-                                <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
-                                  {cocktail.strength}
-                                </span>
-                              )}
-                              {cocktail.base_spirit && (
-                                <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
-                                  {cocktail.base_spirit}
-                                </span>
-                              )}
-                              {cocktail.complexity && (
-                                <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
-                                  {cocktail.complexity}
-                                </span>
-                              )}
-                              {cocktail.low_calorie === "Yes" && (
-                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
-                                  Low Calorie
-                                </span>
-                              )}
-                            </div>
                             {/* Flavor Palette */}
                             {cocktail.flavor_palette && (
                               <div className="mb-3">
                                 <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
                                 <div className="flex flex-wrap gap-1">
-                                  {cocktail.flavor_palette.split(';').map((flavor, i) => (
+                                  {cocktail.flavor_palette.split(';').map((flavor: string, i: number) => (
                                     <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
                                       {flavor.trim()}
                                     </span>
@@ -1174,7 +1151,7 @@ export default function Home() {
                             <div>
                               <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">
-                                {cocktail.ingredients.map((ing, i) => (
+                                {cocktail.ingredients.map((ing: any, i: number) => (
                                   <li key={i}>
                                     {ing.amount} {ing.unit} {ing.ingredient}
                                   </li>
@@ -1189,7 +1166,7 @@ export default function Home() {
                             <div>
                               <h4 className="font-medium mb-2 text-cream">Instructions:</h4>
                               <ol className="text-sm space-y-1 list-decimal list-inside text-cream">
-                                {cocktail.instructions.map((step, i) => (
+                                {cocktail.instructions.map((step: string, i: number) => (
                                   <li key={i}>{step}</li>
                                 ))}
                               </ol>
@@ -1269,35 +1246,12 @@ export default function Home() {
                         </CardHeader>
                         {isExpanded && (
                           <CardContent className="space-y-3 py-3">
-                            {/* New Tag System */}
-                            <div className="flex flex-wrap gap-2 mb-3">
-                              {cocktail.strength && (
-                                <span className="text-xs bg-burgundy-20 text-burgundy px-2 py-1 rounded-full font-medium">
-                                  {cocktail.strength}
-                                </span>
-                              )}
-                              {cocktail.base_spirit && (
-                                <span className="text-xs bg-brass-20 text-brass px-2 py-1 rounded-full font-medium">
-                                  {cocktail.base_spirit}
-                                </span>
-                              )}
-                              {cocktail.complexity && (
-                                <span className="text-xs bg-cream-20 text-hunter-green px-2 py-1 rounded-full font-medium">
-                                  {cocktail.complexity}
-                                </span>
-                              )}
-                              {cocktail.low_calorie === "Yes" && (
-                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">
-                                  Low Calorie
-                                </span>
-                              )}
-                            </div>
                             {/* Flavor Palette */}
                             {cocktail.flavor_palette && (
                               <div className="mb-3">
                                 <h4 className="font-medium mb-1 text-brass text-sm">Flavor Profile:</h4>
                                 <div className="flex flex-wrap gap-1">
-                                  {cocktail.flavor_palette.split(';').map((flavor, i) => (
+                                  {cocktail.flavor_palette.split(';').map((flavor: string, i: number) => (
                                     <span key={i} className="text-xs bg-brass-10 text-cream px-2 py-1 rounded">
                                       {flavor.trim()}
                                     </span>
@@ -1316,7 +1270,7 @@ export default function Home() {
                             <div>
                               <h4 className="font-medium mb-1 text-cream">Ingredients:</h4>
                               <ul className="text-sm space-y-1 text-cream">
-                                {cocktail.ingredients.map((ing, i) => (
+                                {cocktail.ingredients.map((ing: any, i: number) => (
                                   <li key={i}>
                                     {ing.amount} {ing.unit} {ing.ingredient}
                                   </li>
@@ -1331,7 +1285,7 @@ export default function Home() {
                             <div>
                               <h4 className="font-medium mb-2 text-cream">Instructions:</h4>
                               <ol className="text-sm space-y-1 list-decimal list-inside text-cream">
-                                {cocktail.instructions.map((step, i) => (
+                                {cocktail.instructions.map((step: string, i: number) => (
                                   <li key={i}>{step}</li>
                                 ))}
                               </ol>

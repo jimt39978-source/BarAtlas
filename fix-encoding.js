@@ -1,35 +1,20 @@
 import fs from 'fs';
 
-// Read the file and check the actual bytes
+// Read the file and fix all encoding issues
 const content = fs.readFileSync('attached_assets/recipes_library.json_1755722657521.json', 'utf-8');
 
-// Find the problematic line
-const lines = content.split('\n');
-const problematicLine = lines.find(line => line.includes('10') && line.includes('13'));
+// Fix all encoding issues
+let fixedContent = content
+  .replace(/\uFFFD/g, '-') // Replace replacement characters with dashes
+  .replace(/â€™/g, "'") // Fix curly apostrophes
+  .replace(/â€œ/g, '"') // Fix left curly quotes
+  .replace(/â€/g, '"') // Fix right curly quotes  
+  .replace(/â€"/g, '-') // Fix em dashes
+  .replace(/â€¦/g, '...') // Fix ellipsis
+  .replace(/[^\x20-\x7E\r\n\t]/g, '-'); // Replace any remaining non-ASCII with dash
 
-if (problematicLine) {
-  console.log('Found problematic line:');
-  console.log(problematicLine);
-  
-  // Convert to bytes to see what's actually there
-  const bytes = Buffer.from(problematicLine, 'utf-8');
-  console.log('\nBytes around the character:');
-  console.log(bytes);
-  
-  // Find the byte pattern around "10" and "13"
-  const str = problematicLine;
-  const index10 = str.indexOf('10');
-  const index13 = str.indexOf('13');
-  
-  if (index10 !== -1 && index13 !== -1) {
-    const problematicSection = str.substring(index10, index13 + 2);
-    console.log('\nProblematic section:', JSON.stringify(problematicSection));
-    
-    // Try different replacement strategies
-    const fixed1 = problematicSection.replace(/\uFFFD/g, '-');
-    const fixed2 = problematicSection.replace(/[^\x20-\x7E]/g, '-'); // Replace non-ASCII
-    
-    console.log('Fixed with \\uFFFD:', JSON.stringify(fixed1));
-    console.log('Fixed with non-ASCII:', JSON.stringify(fixed2));
-  }
-}
+// Write the fixed content back
+fs.writeFileSync('attached_assets/recipes_library.json_1755722657521.json', fixedContent, 'utf-8');
+
+console.log('✅ Fixed encoding issues in recipe library');
+console.log('Replaced replacement characters and non-ASCII characters with proper symbols');
